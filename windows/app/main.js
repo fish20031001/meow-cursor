@@ -2,16 +2,18 @@ const {app,BrowserWindow,Tray,Menu,screen,ipcMain,globalShortcut,nativeImage}=re
 const fs=require('fs'),path=require('path'),os=require('os');
 const WIN=process.platform==='win32',HOTKEY='Control+Alt+M';
 const COATS={black:'黑貓',orange:'橘貓',calico:'三花貓',tux:'賓士貓',grey:'灰貓',white:'白貓',tabby:'虎斑貓',siamese:'暹羅貓',cow:'乳牛貓',blue:'藍貓',fold:'摺耳貓',leopard:'豹貓'};
-const TRICKS={ball:'搶球',swat:'出掌',roll:'打滾',purr:'呼嚕',dizzy:'暈倒',meow:'喵嗚',hiss:'生氣',startle:'嚇一跳',sad:'難過',tilt:'歪頭',groom:'洗臉',stretch:'伸懶腰'};
+const TRICKS={ball:'搶球',swat:'出掌',roll:'打滾',purr:'呼嚕',dizzy:'暈倒',meow:'喵嗚',hiss:'生氣',startle:'嚇一跳',sad:'難過',tilt:'歪頭',scratch:'磨爪',mill:'原地跑',knead:'踩踏',tug:'拔河',groom:'洗臉',stretch:'伸懶腰'};
+const PARTS=['b','s','p1','p2','w','pt','eye','ring'];
 const SIZES={0.7:'迷你',1:'小',1.3:'中',1.7:'大',2:'特大'};
-let overlay,panel,tray,file,hotkey=false,home=null,timer=null,last={x:NaN,y:NaN},down=false,clicked={t:0,x:0,y:0};
-const st={coats:['black','orange'],size:1,sound:false,ball:true,rest:false,noshot:true};
+let overlay,panel,tray,file,hotkey=false,home=null,timer=null,last={x:NaN,y:NaN},down=false,clicked={t:0,x:0,y:0},from=null,pulling=false;
+const st={coats:['black','orange'],size:1,sound:false,ball:true,rest:false,noshot:true,react:true,tint:{}};
 
 function clean(n){
   const r={};
   if(Array.isArray(n.coats)){const c=Object.keys(COATS).filter(k=>n.coats.includes(k));if(c.length)r.coats=c}
   if(Number.isFinite(n.size))r.size=Math.min(2,Math.max(.7,n.size));
-  for(const k of['sound','ball','rest','noshot'])if(typeof n[k]==='boolean')r[k]=n[k];
+  for(const k of['sound','ball','rest','noshot','react'])if(typeof n[k]==='boolean')r[k]=n[k];
+  if(n.tint&&typeof n.tint==='object'){r.tint={};for(const k of Object.keys(COATS)){const v=n.tint[k];if(!v||typeof v!=='object')continue;const c=Object.entries(v).filter(([p,x])=>PARTS.includes(p)&&typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x));if(c.length)r.tint[k]=Object.fromEntries(c)}}
   return r;
 }
 const load=()=>{try{Object.assign(st,clean(JSON.parse(fs.readFileSync(file,'utf8'))),{rest:false})}catch{}};
@@ -19,9 +21,9 @@ const save=()=>{try{fs.writeFileSync(file,JSON.stringify(st))}catch{}};
 const autoOn=()=>WIN&&app.isPackaged&&app.getLoginItemSettings({args:['--quiet']}).openAtLogin;
 const setAuto=v=>{if(WIN&&app.isPackaged)app.setLoginItemSettings({openAtLogin:v,args:['--quiet']})};
 
-/* ---------- mouse button: only asks "is the main button down right now" ---------- */
-let isDown=()=>false;
-if(WIN)try{const f=require('./button.node');if(typeof f==='function')isDown=f;
+/* ---------- mouse: is the main button down right now, and how far has the wheel turned since last time ---------- */
+let isDown=()=>false,wheel=()=>0,wheelOn=()=>{},wheelOff=()=>{};
+if(WIN)try{({isDown,wheel,wheelOn,wheelOff}=require('./button.node'));
 }catch(e){console.error('mouse button unavailable',e)}
 
 /* ---------- leave the cats out of screenshots ---------- */
@@ -47,11 +49,15 @@ function makeOverlay(){
 function tick(){
   const p=screen.getCursorScreenPoint(),now=Date.now(),d=screen.getDisplayNearestPoint(p);let press=0;
   const b=isDown();if(b&&!down){const two=now-clicked.t<450&&Math.hypot(p.x-clicked.x,p.y-clicked.y)<6;press=two?2:1;clicked=two?{t:0,x:0,y:0}:{t:now,x:p.x,y:p.y}}
-  const held=b;down=b;
+  const held=b;
+  if(b&&!down)from=p;else if(b&&from&&!pulling&&st.react&&Math.hypot(p.x-from.x,p.y-from.y)>14)send(overlay,'drag',pulling=true);else if(!b){from=null;if(pulling)send(overlay,'drag',pulling=false)}
+  down=b;
+  const turned=wheel();
   if(d.id!==home.id&&!held){const o=home.bounds;place(d);send(overlay,'shift',{x:o.x-d.bounds.x,y:o.y-d.bounds.y})}
   if(press||p.x!==last.x||p.y!==last.y){last=p;send(overlay,'pointer',{x:p.x-home.bounds.x,y:p.y-home.bounds.y,t:now,press})}
+  if(turned)send(overlay,'wheel',-turned/120);
 }
-function watch(on){clearInterval(timer);timer=on?setInterval(tick,15):null}
+function watch(on){clearInterval(timer);timer=on?setInterval(tick,15):null;if(on&&st.react)wheelOn();else wheelOff();if(pulling&&!(on&&st.react)){pulling=false;send(overlay,'drag',false)}from=null}
 
 /* ---------- settings ---------- */
 const view=()=>({...st,auto:autoOn(),canAuto:WIN&&app.isPackaged,hotkey,canHide});
@@ -74,6 +80,7 @@ function menu(){
     {label:'把戲',submenu:Object.entries(TRICKS).map(([k,l])=>({label:l,click:()=>trick(k)}))},
     {label:'叫聲',type:'checkbox',checked:st.sound,click:()=>apply({sound:!st.sound})},
     {label:'毛線球',type:'checkbox',checked:st.ball,click:()=>apply({ball:!st.ball})},
+    {label:'滾輪拖曳反應',type:'checkbox',checked:st.react,click:()=>apply({react:!st.react})},
     {label:'截圖不拍到貓',type:'checkbox',checked:st.noshot&&canHide,enabled:canHide,click:()=>apply({noshot:!st.noshot})},
     {type:'separator'},
     {label:'結束喵標',click:()=>app.quit()}
@@ -81,7 +88,7 @@ function menu(){
 }
 function openPanel(){
   if(panel&&!panel.isDestroyed()){if(panel.isMinimized())panel.restore();panel.show();panel.focus();return}
-  panel=new BrowserWindow({width:620,height:Math.min(698,screen.getPrimaryDisplay().workArea.height-48),useContentSize:true,resizable:false,maximizable:false,fullscreenable:false,autoHideMenuBar:true,show:false,title:'喵標',icon:path.join(__dirname,'icon.png'),
+  panel=new BrowserWindow({width:620,height:Math.min(746,screen.getPrimaryDisplay().workArea.height-48),useContentSize:true,resizable:false,maximizable:false,fullscreenable:false,autoHideMenuBar:true,show:false,title:'喵標',icon:path.join(__dirname,'icon.png'),
     webPreferences:{preload:path.join(__dirname,'preload.js')}});
   panel.removeMenu();panel.loadFile(path.join(__dirname,'panel.html'));
   panel.once('ready-to-show',()=>panel.show());panel.on('closed',()=>panel=null);
@@ -93,7 +100,7 @@ else{
   app.setAppUserModelId('app.meowcursor.desktop');
   app.on('second-instance',()=>{if(overlay)openPanel()});
   app.on('window-all-closed',()=>{});
-  app.on('will-quit',()=>globalShortcut.unregisterAll());
+  app.on('will-quit',()=>{wheelOff();globalShortcut.unregisterAll()});
   app.on('web-contents-created',(_,w)=>{w.on('will-navigate',e=>e.preventDefault());w.setWindowOpenHandler(()=>({action:'deny'}))});
   ipcMain.on('ready',e=>{if(overlay&&e.sender===overlay.webContents)apply(null,true);else send(panel,'state',view())});
   ipcMain.on('over-ball',(_,v)=>{if(!overlay.isDestroyed())overlay.setIgnoreMouseEvents(!v)});

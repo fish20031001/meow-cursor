@@ -1,6 +1,6 @@
 // 由 tools/make-cat.js 產生，貓的造型與動作和網頁版相同
 function catCursor(o){
-  o=Object.assign({coats:['black'],size:1,sound:false,ball:true},o);
+  o=Object.assign({coats:['black'],size:1,sound:false,ball:true,react:true,tint:{}},o);
   const TAU=Math.PI*2,{sin,cos,abs,min,max,PI,hypot,atan2,random}=Math,SP=.42,CP=.907;
   const W=250,H=240,OX=125,OY=172;
   const mix=(a,b,u)=>a+(b-a)*u,clamp=(v,a,b)=>max(a,min(b,v)),ease=u=>u*u*(3-2*u),turn=(a,b)=>atan2(sin(a-b),cos(a-b));
@@ -18,24 +18,35 @@ function catCursor(o){
     blue:{n:'藍貓',b:'#5f6e86',l:'#45526a',eye:'#f6b04a',m:'#1d2430'},
     fold:{n:'摺耳貓',b:'#f7dfba',l:'#d3b181',rim:'#e2c9a0',eye:'#fff8e6',m:'#5a3d20'},
     leopard:{n:'豹貓',b:'#dfa65a',l:'#a8702c',s:'#5a3413',spots:1,eye:'#e6f0a0',m:'#3a210b'}};
+  // which colours can be changed, and the ones that follow from them
+  const NAMES={b:'毛色',s:'花紋',p1:'花紋',p2:'第二色',w:'白毛',pt:'深色處',eye:'眼睛',ring:'眼睛'};
+  for(const n in COATS){const C=COATS[n];C.parts=Object.keys(NAMES).filter(k=>C[k]&&!(n=='cow'&&k=='p2')).map(k=>[k,NAMES[k],C[k]])}
+  const rgb=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),full=v=>v.length==4?'#'+[...v.slice(1)].map(x=>x+x).join(''):v,lum=v=>{const[r,g,b]=rgb(v);return(r*.3+g*.59+b*.11)/255},toward=(v,w,u)=>'#'+rgb(v).map((x,i)=>Math.round(x+(rgb(w)[i]-x)*u).toString(16).padStart(2,'0')).join('');
+  for(const n in COATS)for(const q of COATS[n].parts)q[2]=full(q[2]);
+  const skins={};
+  function skin(n){const C=COATS[n],d=o.tint&&o.tint[n];if(!d)return C;const key=JSON.stringify(d);if(skins[n]&&skins[n].key==key)return skins[n].C;
+    const r=Object.assign({},C);for(const[k]of C.parts)if(/^#[0-9a-f]{6}$/i.test(d[k]))r[k]=d[k];
+    if(r.b!=C.b){const y=lum(r.b);r.l=y<.22?toward(r.b,'#ffffff',.24):toward(r.b,'#000000',.24);r.rim=C.w?r.b:y>.8?toward(r.b,'#000000',.13):undefined;r.fold=toward(r.b,'#000000',.13)}
+    if(n=='cow')r.p2=r.p1;if(C.m){const f=full(r.pt||r.b);if(f!=full(C.pt||C.b))r.m=lum(f)<.4?toward(f,'#ffffff',.72):toward(f,'#000000',.68)}
+    skins[n]={key,C:r};return r}
   // build: z size, leg, fat, ear length, tail length, tail thickness
   const BUILD={black:{},orange:{z:1.06,fat:2.2,tl:.95},calico:{z:.95,ear:.95},tux:{leg:1.5,tl:1.08},grey:{z:.97},white:{z:.92,ear:1.06,tl:1.1,tw:1},tabby:{z:1.02,fat:.8},siamese:{leg:4,fat:-1.6,ear:1.14,tl:1.18,tw:-.5},cow:{z:.98,leg:1},blue:{z:1.08,leg:-1.5,fat:3.4,ear:.78,tl:.82,tw:1.2},fold:{z:.94,leg:-3.5,fat:2,fold:1,tl:.85,tw:.8},leopard:{z:1.05,leg:2.5,fat:-.8,ear:.9,tl:1.12,tw:.6}};
   /* temper: how each one moves and what it does when nobody bothers it
      top speed, acc grip, wait before setting off, from: how far the pointer must get, r: how close it sits, path, gait, f/wf stride length, seat, idle, nap,
-     fuse: how many pokes before it gets cross, keen: how likely it joins a ball game, soc: what it does with another cat */
+     wh: what it does while the wheel turns, fuse: how many pokes before it gets cross, keen: how likely it joins a ball game, soc: what it does with another cat */
   const TEMPER={
-    black:{fuse:4,keen:0.9,soc:['box','chase'],d:'衝第一，直直跑過去',top:1080,acc:8,wait:0,from:26,r:[52,75],gait:'gallop',f:17,wf:7.2,seat:['sit','sit','side'],idle:['stretch','meow','groom','chase'],nap:12},
-    orange:{fuse:6,keen:0.9,soc:['greet','box'],d:'一蹦一蹦，常常煞不住',top:900,acc:3,wait:.12,from:40,r:[55,90],gait:'bound',f:25,wf:7.5,seat:['side','sit','loaf'],idle:['roll','roll','meow','stroll'],nap:7},
-    calico:{fuse:2,keen:0.6,soc:['box'],d:'愛繞一大圈再過來',top:880,acc:7,wait:.2,from:45,r:[70,115],path:'arc',gait:'gallop',f:15,wf:6.6,seat:['sit','loaf'],idle:['groom','groom','stroll','meow'],nap:11},
-    tux:{fuse:4,keen:0.5,soc:['greet'],d:'小跑步，尾巴翹高高',top:600,acc:6,wait:.3,from:50,r:[60,100],gait:'trot',f:14,wf:7.4,seat:['sit'],idle:['groom','stretch','stroll'],nap:15},
-    grey:{fuse:3,keen:0.9,soc:['box','chase'],d:'先趴低扭屁股，再撲過來',top:1250,acc:10,wait:.1,from:80,r:[58,95],path:'stalk',gait:'gallop',f:19,wf:6,seat:['side','sit'],idle:['crouch','groom','chase'],nap:10},
-    white:{fuse:3,keen:0.35,soc:['cuddle','greet'],d:'怕生，躲遠遠地看',top:700,acc:6,wait:.45,from:80,r:[150,210],path:'arc',gait:'scurry',f:9,wf:6,seat:['sit','loaf'],idle:['groom','stroll','groom'],nap:13},
-    tabby:{fuse:4,keen:0.9,soc:['box','chase'],d:'左閃右閃，走 S 形',top:940,acc:7,wait:.08,from:36,r:[60,105],path:'zig',gait:'gallop',f:16,wf:7,seat:['sit','side'],idle:['chase','stretch','roll'],nap:9},
-    siamese:{fuse:3,keen:0.7,soc:['greet','greet','box'],d:'跑跑停停，話很多',top:1000,acc:11,wait:.05,from:40,r:[55,90],path:'dash',gait:'trot',f:18,wf:8.6,seat:['sit'],idle:['meow','meow','stroll','meow','stretch'],nap:16},
-    cow:{fuse:5,keen:1,soc:['box','chase'],d:'有點瘋，說衝就衝',top:1120,acc:4,wait:0,from:36,r:[75,135],path:'zig',gait:'bound',f:27,wf:7,seat:['sit','side'],idle:['zoom','roll','chase','zoom'],nap:14},
-    blue:{lids:1,fuse:3,keen:0.2,soc:['cuddle'],d:'懶得動，叫很久才來',top:330,acc:4,wait:.9,from:170,r:[80,140],gait:'trot',f:12,wf:7.6,seat:['loaf','loaf','side'],idle:['groom','stretch'],nap:4},
-    fold:{fuse:7,keen:0.8,soc:['cuddle','greet'],d:'短腿碎步，拼命追',top:520,acc:6,wait:.2,from:40,r:[55,100],gait:'scurry',f:7.5,wf:5,seat:['loaf','sit'],idle:['roll','stroll','purr'],nap:8},
-    leopard:{fuse:3,keen:0.9,soc:['chase','box'],d:'大步飛奔，跑弧線',top:1200,acc:9,wait:.15,from:60,r:[90,150],path:'arc',gait:'gallop',f:22,wf:8.4,seat:['side','sit'],idle:['stroll','crouch','zoom'],nap:12}};
+    black:{wh:'scratch',fuse:4,keen:0.9,soc:['box','chase'],d:'衝第一，直直跑過去',top:1080,acc:8,wait:0,from:26,r:[52,75],gait:'gallop',f:17,wf:7.2,seat:['sit','sit','side'],idle:['stretch','meow','groom','chase'],nap:12},
+    orange:{wh:'mill',fuse:6,keen:0.9,soc:['greet','box'],d:'一蹦一蹦，常常煞不住',top:900,acc:3,wait:.12,from:40,r:[55,90],gait:'bound',f:25,wf:7.5,seat:['side','sit','loaf'],idle:['roll','roll','meow','stroll'],nap:7},
+    calico:{wh:'scratch',fuse:2,keen:0.6,soc:['box'],d:'愛繞一大圈再過來',top:880,acc:7,wait:.2,from:45,r:[70,115],path:'arc',gait:'gallop',f:15,wf:6.6,seat:['sit','loaf'],idle:['groom','groom','stroll','meow'],nap:11},
+    tux:{wh:'scratch',fuse:4,keen:0.5,soc:['greet'],d:'小跑步，尾巴翹高高',top:600,acc:6,wait:.3,from:50,r:[60,100],gait:'trot',f:14,wf:7.4,seat:['sit'],idle:['groom','stretch','stroll'],nap:15},
+    grey:{wh:'mill',fuse:3,keen:0.9,soc:['box','chase'],d:'先趴低扭屁股，再撲過來',top:1250,acc:10,wait:.1,from:80,r:[58,95],path:'stalk',gait:'gallop',f:19,wf:6,seat:['side','sit'],idle:['crouch','groom','chase'],nap:10},
+    white:{wh:'knead',fuse:3,keen:0.35,soc:['cuddle','greet'],d:'怕生，躲遠遠地看',top:700,acc:6,wait:.45,from:80,r:[150,210],path:'arc',gait:'scurry',f:9,wf:6,seat:['sit','loaf'],idle:['groom','stroll','groom'],nap:13},
+    tabby:{wh:'scratch',fuse:4,keen:0.9,soc:['box','chase'],d:'左閃右閃，走 S 形',top:940,acc:7,wait:.08,from:36,r:[60,105],path:'zig',gait:'gallop',f:16,wf:7,seat:['sit','side'],idle:['chase','stretch','roll'],nap:9},
+    siamese:{wh:'mill',fuse:3,keen:0.7,soc:['greet','greet','box'],d:'跑跑停停，話很多',top:1000,acc:11,wait:.05,from:40,r:[55,90],path:'dash',gait:'trot',f:18,wf:8.6,seat:['sit'],idle:['meow','meow','stroll','meow','stretch'],nap:16},
+    cow:{wh:'mill',fuse:5,keen:1,soc:['box','chase'],d:'有點瘋，說衝就衝',top:1120,acc:4,wait:0,from:36,r:[75,135],path:'zig',gait:'bound',f:27,wf:7,seat:['sit','side'],idle:['zoom','roll','chase','zoom'],nap:14},
+    blue:{lids:1,wh:'knead',fuse:3,keen:0.2,soc:['cuddle'],d:'懶得動，叫很久才來',top:330,acc:4,wait:.9,from:170,r:[80,140],gait:'trot',f:12,wf:7.6,seat:['loaf','loaf','side'],idle:['groom','stretch'],nap:4},
+    fold:{wh:'knead',fuse:7,keen:0.8,soc:['cuddle','greet'],d:'短腿碎步，拼命追',top:520,acc:6,wait:.2,from:40,r:[55,100],gait:'scurry',f:7.5,wf:5,seat:['loaf','sit'],idle:['roll','stroll','purr'],nap:8},
+    leopard:{wh:'scratch',fuse:3,keen:0.9,soc:['chase','box'],d:'大步飛奔，跑弧線',top:1200,acc:9,wait:.15,from:60,r:[90,150],path:'arc',gait:'gallop',f:22,wf:8.4,seat:['side','sit'],idle:['stroll','crouch','zoom'],nap:12}};
 
   /* ---------- poses: joints in the cat's own space, [forward, side, up] ---------- */
   const R0={hip:[-15,0,23],chest:[12,0,24],head:[22,0,43],look:[0,0,0],fl:[13,6,5],fr:[13,-6,5],hl:[-16,7,5],hr:[-16,-7,5],tail:[1.15,.12,0],roll:0,lift:0,arch:0,eyes:1,mouth:0,yaw:0,fat:0,ears:0,puff:0};
@@ -66,13 +77,20 @@ function catCursor(o){
     sulk:(t,p)=>({hip:[-10,0,14],chest:[2,0,27],head:[6,0,48],look:[-.5*seg(p,.45,.55)*(1-seg(p,.75,.85)),-.05,0],yaw:-2.5*seg(p,0,.12)*(1-seg(p,.9,1)),fl:[11,5,5],fr:[11,-5,5],hl:[4,12,5],hr:[4,-12,5],tail:[-.5,.12+max(0,sin(t*7))*.1,sin(t*7)*.22],fat:4,ears:.55,mood:'angry'}),
     tilt(t,p){const a=seg(p,.05,.2)*(1-seg(p,.85,1)),d=p<.5?1:-1,w=seg(p,.42,.58);return{hip:[-10,0,14],chest:[3,0,28],head:[9,mix(2,-2,w)*a,50],look:[0,.05,mix(.5,-.5,w)*a],fl:[12,5,5],fr:[12,-5,5],hl:[4,12,5],hr:[4,-12,5],tail:[-.8,.14,.26+sin(t*2.6)*.16],fat:4,mood:'curious'}},
     yawn(t,p){const m=sin(clamp((p-.1)/.75,0,1)*PI);return{hip:[-10,0,14],chest:[3,0,28+m*2],head:[8-m*2,0,50+m*2],look:[0,m*.4,0],fl:[12,5,5],fr:[12,-5,5],hl:[4,12,5],hr:[4,-12,5],tail:[-.8,.14,.26],fat:4,mouth:m,eyes:1-min(1,m*2.2),ears:m*.35,mood:'lid'}},
+    // up on its hind legs, claws going down one after the other
+    scratch(t){const w=sin(t*9),v=cos(t*9);return{hip:[-7,w*.8,17],chest:[2,-w*1.4,36],head:[1,-w*1.2,58+abs(w)],look:[w*.12,.2,w*.1],fl:[32+2*max(0,v),7,48+12*w],fr:[32+2*max(0,-v),-7,48-12*w],hl:[-5,10,5],hr:[-5,-10,5],tail:[-.55,.16,sin(t*4.5)*.14],fat:2,ears:.18}},
+    // running on the spot, as if the page were a treadmill
+    mill(t,p,h,g){const r=P.run(t,p,t*12,g);r.lift=(r.lift||0)*.6;return r},
+    knead(t){const w=sin(t*7);return{hip:[-13,w*1.2,13.5],chest:[5,-w*1.8,19],head:[14,-w*1.4,39+cos(t*14)*.7],look:[0,-.08,w*.13],fl:[17+w*2,6,5+max(0,w)*8],fr:[17-w*2,-6,5+max(0,-w)*8],hl:[-7,9,5],hr:[-7,-9,5],tail:[-.3,.1,.2+sin(t*3)*.12],eyes:.1,fat:3}},
+    // hanging on to a thread; u is how hard it is being towed
+    tug(t,p,u){u=clamp(u||0,0,1);const w=sin(t*8)*(1-u),q=(a,b)=>mix(a,b,u);return{hip:[q(-15,-19)-w*2,0,q(13,12)],chest:[q(1,7)-w*2.4,0,q(20,13.5)],head:[q(6,18)-w*3,w*.8,q(38,28)],look:[0,q(.12,.1),w*.08],fl:[q(23,33)-w*2,3.5,q(19,15)],fr:[q(23,33)-w*2,-3.5,q(16,13)],hl:[q(0,-37),q(10,6),5],hr:[q(0,-37),q(-10,-6),5],tail:[q(.5,.12),q(.12,.01),sin(t*(8+u*12))*.12],ears:q(.35,.75),mood:u>.72?'shock':null}},
     stretch(t,p){const m=sin(clamp(p,0,1)*PI),q=(a,b)=>mix(a,b,min(1,m*1.5));return{hip:[q(-15,-17),0,q(23,30)],chest:[q(12,12),0,q(24,13)],head:[q(22,27),0,q(43,27)],look:[0,q(0,.35),0],fl:[q(13,33),6,5],fr:[q(13,33),-6,5],eyes:1-min(1,m*2),mouth:m*.9,arch:-m*5,tail:[q(1.15,1.75),.12,sin(t*14)*.08*m]}},
     purr(t){const w=sin(t*5);return{hip:[-15,w*1.5,23],chest:[12,-w*1.5+sin(t*50)*.4,25],head:[21,w*2,45],look:[w*.3,.12,w*.22],yaw:t*3.1,eyes:0,tail:[1.55,-.06,w*.1]}},
     dizzy(t,p){const f=seg(p,.55,.68);return{yaw:(1-(1-min(1,p/.55))**2)*TAU*3,roll:f*1.35*(1-seg(p,.92,1)),hip:[-14,0,mix(23,14,f)],chest:[12,0,mix(24,14,f)],head:[23,sin(t*8)*2,mix(43,20,f)],look:[sin(t*6)*.2,0,sin(t*7)*.25],eyes:2,fl:[16,6,5],fr:[16,-6,5],tail:[.6,.05,sin(t*5)*.2]}}
   };
   for(const n in COATS){COATS[n].z=BUILD[n];COATS[n].d=TEMPER[n].d}
   const KEYS=Object.keys(R0),pose=(n,t,p,h,g)=>Object.assign({},R0,P[n](t,p,h,g));
-  const flip=k=>{const r={};for(const n of KEYS){const v=k[n];r[n]=n=='look'?[-v[0],v[1],-v[2]]:n=='tail'?[v[0],v[1],-v[2]]:n=='roll'||n=='yaw'?-v:Array.isArray(v)?[v[0],-v[1],v[2]]:v}[r.fl,r.fr,r.hl,r.hr]=[r.fr,r.fl,r.hr,r.hl];return r},SAME={walk:1,run:1,purr:1,dizzy:1};
+  const flip=k=>{const r={};for(const n of KEYS){const v=k[n];r[n]=n=='look'?[-v[0],v[1],-v[2]]:n=='tail'?[v[0],v[1],-v[2]]:n=='roll'||n=='yaw'?-v:Array.isArray(v)?[v[0],-v[1],v[2]]:v}[r.fl,r.fr,r.hl,r.hr]=[r.fr,r.fl,r.hr,r.hl];return r},SAME={walk:1,run:1,purr:1,dizzy:1,mill:1,tug:1},WHEEL={scratch:1,mill:1,knead:1};
   const blend=(a,b,u)=>{const r={};for(const k of KEYS)r[k]=k=='eyes'&&b.eyes==2?2:Array.isArray(a[k])?a[k].map((v,i)=>mix(v,b[k][i],u)):mix(min(k=='eyes'?1:1e9,a[k]),b[k],u);return r};
 
   /* ---------- drawing: a small 3D skeleton, projected and inked flat ---------- */
@@ -152,7 +170,7 @@ function catCursor(o){
           if(C.p1){spot(q,1,1.9,11,C.p1);spot(q,1,.7,9,C.p1);spot(q,6,1.5,8.5,C.p2)}
           if(C.w){const g=pt([k.chest[0]+7,k.chest[1],k.chest[2]-1]);if(cam(dir([1,0,.1]))>.35){const r=pr(g);el(r[0],r[1],8,12,C.w)}}})
       }else{
-        const ear=e=>{c.fillStyle=C.p1?(e.s>0?C.p1:C.p2):C.pt||C.b;c.fill(e.p);if(Q.fold){const w=new Path2D;cap(w,[e.v[1][0],e.v[1][1],4.6],e.v[2]);c.fillStyle='#e6bd84';c.fill(w)}};
+        const ear=e=>{c.fillStyle=C.p1?(e.s>0?C.p1:C.p2):C.pt||C.b;c.fill(e.p);if(Q.fold){const w=new Path2D;cap(w,[e.v[1][0],e.v[1][1],4.6],e.v[2]);c.fillStyle=C.fold||'#e6bd84';c.fill(w)}};
         for(const e of ears)if(e.z<q.z-6)ear(e);
         c.fillStyle=C.b;c.fill(q.p);for(const e of ears)if(e.z>=q.z-6)ear(e);
         // one thin line where the head overlaps the body
@@ -190,7 +208,7 @@ function catCursor(o){
   }
   const FONT='Huninn,"PingFang TC","Microsoft JhengHei",sans-serif',INK='#222026';
   function draw(cv,st,s){const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(s,0,0,s,OX*s,OY*s);
-    const z=(COATS[st.coat].z||{}).z||1;c.scale(z,z);body(c,st.k,st.h,COATS[st.coat],st.t,st.lag,s*z);fx(c,st)}
+    const z=(COATS[st.coat].z||{}).z||1;c.scale(z,z);body(c,st.k,st.h,skin(st.coat),st.t,st.lag,s*z);fx(c,st)}
   function fx(c,st){const{n,t,p}=st,k=st.k,h=st.h+k.yaw,hx=k.head[0]*cos(h)-k.head[1]*sin(h),hy=-k.head[2]*CP+(k.head[0]*sin(h))*SP;c.lineCap=c.lineJoin='round';
     const T=(s,x,y,z,a,r)=>{c.save();c.globalAlpha=clamp(a,0,1);c.translate(x,y);c.rotate(r||0);c.font=z+'px '+FONT;c.textAlign='center';c.lineWidth=5;c.strokeStyle='#fff';c.strokeText(s,0,0);c.fillStyle=INK;c.fillText(s,0,0);c.restore()};
     if(n=='meow'){const a=seg(p,.04,.16)*(1-seg(p,.88,1));if(a>.02){const w=Math.floor(t*9)%3;c.save();c.translate(hx,hy-50);c.scale(a,a);c.rotate(-.05+w*.025);c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=2.4;
@@ -203,6 +221,9 @@ function catCursor(o){
     if(M=='curious')T('？',hx+side*20,hy-30+sin(t*4)*1.5,24*pop,1.5,side*.2);
     if(M=='smug')T('哼',hx-side*24,hy-26+sin(t*3),15*pop,1.5,-side*.16);
     if(M=='star')for(let i=0;i<3;i++){const u=(t*.9+i/3)%1,z=5*sin(u*PI);c.fillStyle='#ffc21a';c.strokeStyle='#fff';c.lineWidth=1.6;c.beginPath();for(let j=0;j<8;j++){const r=j%2?z*.34:z;c.lineTo(hx+[-25,3,27][i]+sin(j*PI/4)*r,hy-[20,36,18][i]-cos(j*PI/4)*r)}c.closePath();c.stroke();c.fill()}
+    if(n=='scratch'){const e=st.h,X=cos(e)*45,Y=sin(e)*45*SP;for(const q of[1,-1]){const w=sin(t*9)*q,v=cos(t*9)*q;c.globalAlpha=v<0?.85:.85*max(0,1-v*2.2);c.strokeStyle='#fff';for(const lw of[4.6,2]){c.lineWidth=lw;if(lw==2)c.strokeStyle='#8a8790';for(let i=-1;i<2;i++){const x=X-sin(e)*q*7+i*4.2,y=Y-42;c.beginPath();c.moveTo(x,y-10);c.lineTo(x-1.5,y-10+(1-w)*10+1);c.stroke()}}}c.globalAlpha=1}
+    if(n=='tug'){const a=(k.fl[0]+k.fr[0])/2+3,y0=(k.fl[1]+k.fr[1])/2,z0=(k.fl[2]+k.fr[2])/2,x=a*cos(h)-y0*sin(h),y=(a*sin(h)+y0*cos(h))*SP-z0*CP,[rx,ry]=st.rope||[x+cos(h)*34,y+sin(h)*34*SP-6],sag=max(0,34-hypot(rx-x,ry-y))*.5+2,mx=(x+rx)/2,my=(y+ry)/2+sag;
+      for(const[w,col]of[[5.4,'#fff'],[2.6,'#ff5c7a']]){c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.moveTo(rx,ry);c.quadraticCurveTo(mx,my,x,y);c.quadraticCurveTo(x-cos(h)*5,y+10,x-cos(h)*2+sin(t*9)*2,y+17);c.stroke();c.beginPath();c.arc(x,y,2.4,0,TAU);c.stroke()}}
     if(n=='nap')for(let i=0;i<3;i++){const u=(t*.38+i/3)%1;T('z',hx+12+sin(u*5)*4+u*14,hy-24-u*44,11+u*13,sin(u*PI)*1.5,sin(u*6)*.2)}
     if(n=='purr'||M=='love'){c.strokeStyle='#8a8790';c.lineWidth=2;if(n=='purr'){const v=sin(t*40)*1.2;for(const s of[-1,1])for(const r of[40,46]){c.beginPath();c.arc(v,-28,r,s>0?-.25:PI-.25,s>0?.25:PI+.25);c.stroke()}}
       for(let i=0;i<4;i++){const u=(t*.7+i/4)%1,x=sin(i*2.4)*24+sin(u*6+i)*4,y=-58-u*46,z=(3+i%2*1.4)*sin(u*PI)**.5;if(z<1)continue;c.save();c.translate(x,y);c.scale(z,z);c.fillStyle='#ff5c7a';c.strokeStyle='#fff';c.lineWidth=.8;c.beginPath();c.moveTo(0,1.6);c.bezierCurveTo(-3,-.6,-1.4,-2.6,0,-1);c.bezierCurveTo(1.4,-2.6,3,-.6,0,1.6);c.stroke();c.fill();c.restore()}}
@@ -217,7 +238,7 @@ function catCursor(o){
     else{s.type='triangle';b.type='lowpass';b.frequency.value=900;s.frequency.setValueAtTime(260*j,n);s.frequency.exponentialRampToValueAtTime(80,n+.09);g.gain.linearRampToValueAtTime(.3,n+.008);g.gain.linearRampToValueAtTime(0,n+.12);s.start(n);s.stop(n+.14)}}catch(e){}}
 
   /* ---------- behaviour ---------- */
-  const DUR={swat:.5,meow:1.5,roll:2.6,groom:3.2,stretch:1.7,purr:2.05,dizzy:2.9,crouch:.75,hiss:1.7,startle:.95,sad:3.2,sulk:4.2,tilt:2.2,yawn:1.7},REST={sit:1,loaf:1,side:1};
+  const DUR={swat:.5,meow:1.5,roll:2.6,groom:3.2,stretch:1.7,purr:2.05,dizzy:2.9,crouch:.75,hiss:1.7,startle:.95,sad:3.2,sulk:4.2,tilt:2.2,yawn:1.7,scratch:2.1,mill:1.9,knead:2.4,tug:2.2},REST={sit:1,loaf:1,side:1};
   const Z=2147483000,mouse={x:null,y:0,at:0},layer='position:fixed;left:0;top:0;pointer-events:none;will-change:transform;';
   let now=0,cats=[],dpr=1,off=false,raf=0,prev=0;
   class Cat{
@@ -257,45 +278,53 @@ function catCursor(o){
       if(way)[tx,ty]=way.at();
       else if(!toy&&mouse.x!=null){tx=mouse.x+this.q[0]*s;ty=mouse.y+this.q[1]*s+20*s;tx=clamp(tx,34*s,innerWidth-34*s);ty=clamp(ty,74*s,innerHeight-10)}
       if(this.out){tx=this.out[0];ty=this.out[1]}
+      const tg=tug.c==this,seek=tg&&!tug.hold,L=52*s;
+      if(tg&&(this.act&&this.act.n!='tug'&&this.act.n!='swat'||toy)){tug.c=null}
+      else if(seek){const a=atan2(this.y-mouse.y,this.x-mouse.x);tx=mouse.x+cos(a)*L*.8;ty=mouse.y+sin(a)*L*.8+14*s;this.rest=0;if(hypot(tx-this.x,ty-this.y)<46*s){tug.hold=true;tug.t=now;this.act={n:'tug',t:0};this.moving=false}}
+      const held=tug.c==this&&tug.hold;
       const G=this.g;if(this.act&&this.act.idle&&tx!=null&&hypot(tx-this.x,ty-this.y)>max(260,G.from*1.5)*s)this.act=null;
       const busy=this.act&&this.act.n!='swat';let d=0;
       if(tx!=null&&!busy){let ex=tx-this.x,ey=ty-this.y;d=hypot(ex,ey);
-        if(!this.moving){if(d>(this.act?1e9:(toy||way?26:G.from)*s)){if(this.hold==null)this.hold=toy||way?0:G.wait*(.6+random()*.8);
-              if((this.hold-=dt)<=0){this.hold=null;this.moving=true;this.bend=random()<.5?-1:1;if(!toy&&!way&&!this.out)this.spot();
-                if(this.n=='nap'&&!toy&&d<420){this.moving=false;this.go(random()<.4?'startle':'stretch')}else if(G.path=='stalk'&&!toy&&!way&&d>120*s)this.go('crouch')}}
+        if(!this.moving){if(d>(this.act&&!seek?1e9:(toy||way||seek?26:G.from)*s)){if(this.hold==null)this.hold=toy||way||seek?0:G.wait*(.6+random()*.8);
+              if((this.hold-=dt)<=0){this.hold=null;this.moving=true;this.bend=random()<.5?-1:1;if(!toy&&!way&&!seek&&!this.out)this.spot();
+                if(this.n=='nap'&&!toy&&d<420){this.moving=false;this.go(random()<.4?'startle':'stretch')}else if(G.path=='stalk'&&!toy&&!way&&!seek&&d>120*s)this.go('crouch')}}
             else this.hold=null}
         if(d<(G.acc<5?13:5)*s)this.moving=false;
-        const top=(mine?clamp(G.top*.62,330,620):toy?clamp(G.top*.85,430,900):way?(way.fast?min(G.top,560):120):G.top)*Math.sqrt(s),far=clamp((d-60*s)/(220*s),0,1);let v=this.moving?min(top,50+d*4.6):0,bend=0;
-        if(!toy&&!way&&this.x>0&&this.x<innerWidth&&this.y>40&&this.y<innerHeight){if(G.path=='arc')bend=.8*this.bend*far;else if(G.path=='zig')bend=sin(this.t*5.2+this.i)*.85*far;else if(G.path=='dash'&&d>150*s&&(this.t*.95)%1>.7)v=0}
+        const top=(mine?clamp(G.top*.62,330,620):toy?clamp(G.top*.85,430,900):way&&!seek?(way.fast?min(G.top,560):120):seek?max(G.top,820):G.top)*Math.sqrt(s),far=clamp((d-60*s)/(220*s),0,1);let v=this.moving?min(top,50+d*4.6):0,bend=0;
+        if(!toy&&!way&&!seek&&this.x>0&&this.x<innerWidth&&this.y>40&&this.y<innerHeight){if(G.path=='arc')bend=.8*this.bend*far;else if(G.path=='zig')bend=sin(this.t*5.2+this.i)*.85*far;else if(G.path=='dash'&&d>150*s&&(this.t*.95)%1>.7)v=0}
         if(bend){const a=atan2(ey,ex)+bend;ex=cos(a)*d;ey=sin(a)*d}
-        const g=1-Math.exp(-dt*(v?(way||toy?8:G.acc):13));this.vx+=((d?ex/d*v:0)-this.vx)*g;this.vy+=((d?ey/d*v:0)-this.vy)*g}
+        const g=1-Math.exp(-dt*(v?(way||toy||seek?8:G.acc):13));this.vx+=((d?ex/d*v:0)-this.vx)*g;this.vy+=((d?ey/d*v:0)-this.vy)*g}
       else{const g=1-Math.exp(-dt*12);this.vx-=this.vx*g;this.vy-=this.vy*g}
+      if(held){ // towed along by the pointer, like the far end of a rope
+        const mx=mouse.x,my=mouse.y+14*s,x=this.x-mx,y=(this.y-my)/.72,r=hypot(x,y)||1,want=L*(1+max(0,y/r)*.55),g=r>want?1-Math.exp(-dt*22):1-Math.exp(-dt*3),nx=this.x+(mx+x/r*want-this.x)*g,ny=this.y+(my+y/r*want*.72-this.y)*g;
+        this.vx=clamp((nx-this.x)/max(dt,.004),-1600*s,1600*s);this.vy=clamp((ny-this.y)/max(dt,.004),-1600*s,1600*s);this.tow=(this.tow||0)+(clamp((hypot(this.vx,this.vy)/s-60)/420,0,1)-(this.tow||0))*min(1,dt*7);this.act.t=min(this.act.t,.5)}
       this.x+=this.vx*dt;this.y+=this.vy*dt;const sp=hypot(this.vx,this.vy)/s;
       const fc=way&&way.face,see=toy&&!mine||game&&!way,fx=see?ball.x:fc?fc.x:mouse.x,fy=see?ball.y:fc?fc.y-30*s:mouse.y;if(fc&&!this.moving&&d<32*s)this.meet(dt);let goal,rate=9;
       if(sp>30)goal=atan2(this.vy/.62,this.vx);else{const right=fx==null?this.i%2==0:fx>this.x;goal=toy?atan2((fy-this.y)/.5,fx-this.x):right?.95:PI-.95;rate=6}
+      if(held){goal=atan2((mouse.y+14*s-this.y)/.62,mouse.x-this.x);rate=14}
       this.h+=clamp(turn(goal,this.h),-1,1)*min(1,dt*rate)*(abs(turn(goal,this.h))>2?1.5:1);
       let n='sit',p=0;
-      if(this.act){const a=this.act;a.t+=dt;p=a.t/DUR[a.n];if(p>=1){this.act=null;p=0;if(a.n=='dizzy'&&random()<.45)this.then='hiss';if(this.then){const q=this.then;this.then=null;this.go(q);n=q}}else n=a.n}
+      if(this.act){const a=this.act;a.t+=dt;if(WHEEL[a.n]){if(a.wh)a.t=now-wheel.at<.32?min(a.t,.5):max(a.t,DUR[a.n]-.4);this.turn=(this.turn||0)+dt*(a.wh?wheel.v:1)}p=a.t/DUR[a.n];if(p>=1){this.act=null;p=0;if(a.n=='dizzy'&&random()<.45)this.then='hiss';if(this.then){const q=this.then;this.then=null;this.go(q);n=q}}else n=a.n}
       if(!this.act){if(sp>215)n='run';else if(sp>14)n='walk';else{this.rest+=dt;n=this.rest<.35?'stand':this.seat;
           if(this.rest>this.nap+this.dream){this.rest=0;this.settle();this.go('stretch');n='stretch';p=0}else if(this.rest>this.nap)n='nap';else if(this.rest>1&&(this.next-=dt)<0){this.next=3+random()*7;const l=G.idle,a=l[random()*l.length|0];if(cats.length>1&&random()<.36&&(e=>e=='chase'?(this.outing(e),true):this.pair(e))(G.soc[random()*G.soc.length|0]));else if(a=='stroll'||a=='zoom'||a=='chase')this.outing(a);else{const r=this.rest;this.go(random()<.24?(random()<.7?'tilt':'yawn'):a);this.act.idle=1;this.rest=r;n=this.act.n;p=0}}}}
       if(sp>14&&this.rest){this.rest=0;this.settle()}
       this.ph+=sp*dt/(n=='run'?G.f:G.wf);
       if(n!=this.n){this.mir=!SAME[n]&&cos(goal)<0;this.from=this.k;this.w=0;this.n=n;this.nt=0}
       this.w=min(1,this.w+dt/(n=='run'||n=='walk'||n=='swat'?.12:.26));
-      const key=n=='purr'?this.act.t:this.t;let k=pose(n,key,p,this.ph,G);const pm=k.mood;if(this.mir)k=flip(k);if(this.from&&this.w<1){const f=Object.assign({},this.from);if(f.yaw)f.yaw=turn(f.yaw,0);f.roll=turn(f.roll,0);k=blend(f,k,ease(this.w))}
+      const key=n=='purr'?this.act.t:WHEEL[n]?this.turn:this.t;let k=pose(n,key,p,n=='tug'?(held?this.tow:0):this.ph,G);const pm=k.mood;if(this.mir)k=flip(k);if(this.from&&this.w<1){const f=Object.assign({},this.from);if(f.yaw)f.yaw=turn(f.yaw,0);f.roll=turn(f.roll,0);k=blend(f,k,ease(this.w))}
       if((REST[n]||n=='crouch'||n=='stand'||n=='walk'||n=='run'||n=='swat')&&fx!=null){const g=atan2((fy-this.y+30*s)/.6,fx-this.x),want=sp>30?clamp(turn(PI/2,this.h),-.45,.45):clamp(turn(g,this.h),-.75,.75);this.hy=(this.hy||0)+(want-(this.hy||0))*min(1,dt*9);k.look=[k.look[0]+this.hy,k.look[1]+(sp>30?0:clamp((this.y-55*s-fy)/300,-.25,.3)),k.look[2]];k.lx=(fx-this.x)/60;k.ly=(fy-this.y+50*s)/60;if(toy||n=='run'||n=='crouch')k.pup=4.3}
       const md=pm||this.mood||(n=='purr'||n=='nap'?null:G.lids&&REST[n]||n!='run'&&!this.act&&this.rest>this.nap-3&&REST[n]?'lid':null);if(!this.mood&&pm&&this.pm!=pm)this.pt=0;this.pm=pm;this.pt=(this.pt||0)+dt;k.mood=md;
       const ew=pm?0:md=='angry'?.7:md=='sad'?.6:md=='shock'?.15:0;this.ew=(this.ew||0)+(ew-(this.ew||0))*min(1,dt*10);k.ears=max(k.ears,this.ew);if(this.ew<.01&&!pm&&k.ears<.01)k.ears=0;
       this.k=k;let ref=this.h+k.yaw;for(let i=0;i<8;i++){this.lh[i]+=turn(ref,this.lh[i])*min(1,dt*(15-i*1.1));this.lag[i]=clamp(turn(ref,this.lh[i])*-1,-1.2,1.2);ref=this.lh[i]}
-      if(n=='run'&&random()<dt*14)this.dust.push({x:-cos(this.h)*22,y:2+random()*3,a:0});for(const q of this.dust){q.a+=dt*2.4;q.x-=this.vx*dt/s;q.y-=this.vy*dt/s}this.dust=this.dust.filter(q=>q.a<1);
+      if((n=='run'||n=='tug'&&sp>90||n=='mill'&&abs(wheel.v)>.5)&&random()<dt*14)this.dust.push({x:-cos(this.h)*22,y:2+random()*3,a:0});for(const q of this.dust){q.a+=dt*2.4;q.x-=this.vx*dt/s;q.y-=this.vy*dt/s}this.dust=this.dust.filter(q=>q.a<1);
       if(toy&&!mine&&!this.act&&now>this.cool&&hypot(ball.x-this.x,(ball.y-this.y)*1.3)<62*s&&ball.fast<560){
         const mates=[...ball.team].filter(c=>c!=this),w=ball.own;this.cool=now+.55+random()*.7;
         const bat=(x,y)=>{this.go('swat');setTimeout(()=>{if(!ball.team.size||ball.held||ball.own&&ball.own!=w)return;ball.own=null;ball.kick(x,y);ball.hits--},190)};
         if(w){if(now-ball.got<.5)this.cool=now+.15;else{const a=random()*TAU;bat(cos(a)*(300+random()*260),sin(a)*(220+random()*160));w.cool=now+1.1;const u=random();setTimeout(()=>{if(ball.own==w)return;if(u<.34)w.go('hiss');else if(u<.5)w.go('roll');else w.feel(u<.75?'sad':'angry',2.5)},230);this.feel('smug',1.6)}} // steal it
         else if(mates.length&&random()<.42){ball.own=this;ball.got=now;this.flee=null} // grab it and run
         else{const m=mates.length&&random()<.5?mates[random()*mates.length|0]:null,a=(m?atan2(m.y-ball.y,m.x-ball.x):atan2(ball.y-this.y,ball.x-this.x))+(random()-.5)*1.1,v=330+random()*300;bat(cos(a)*v,sin(a)*v*.75)}}
-      draw(this.c,{coat:this.coat,k,h:this.h,t:this.t,lag:this.lag,n,p,dust:this.dust,mt:pm?this.pt:this.mt},s*dpr);
-      this.c.style.transform=`translate(${this.x-OX*s}px,${this.y-OY*s}px)`;this.c.style.zIndex=Z+Math.round(this.y)}
+      const zz=(COATS[this.coat].z||{}).z||1;draw(this.c,{coat:this.coat,k,h:this.h,t:n=='scratch'?this.turn:this.t,rope:held?[(mouse.x-this.x)/s/zz,(mouse.y-this.y)/s/zz]:null,lag:this.lag,n,p,dust:this.dust,mt:pm?this.pt:this.mt},s*dpr);
+      this.c.style.transform=`translate(${this.x-OX*s}px,${this.y-OY*s}px)`;this.c.style.zIndex=Z+Math.round(this.y)+(held?innerHeight:0)}
   }
   /* ---------- the ball of yarn: drag it and let go ---------- */
   const ball={on:o.ball,x:innerWidth*.3,y:innerHeight*.78,vx:0,vy:0,r:0,hits:0,fast:0,team:new Set,own:null,got:0,until:0,held:false,kick(x,y){this.vx=x;this.vy=y;this.fast=hypot(x,y)}};
@@ -318,8 +347,19 @@ function catCursor(o){
   // the cat the pointer is really on, front one first
   const under=()=>cats.filter(c=>hypot((c.x-mouse.x)/42,(c.y-34*o.size-mouse.y)/47)<o.size).sort((a,b)=>b.y-a.y)[0];
   let onCat=false;
+  // the wheel: cats sitting nearby join in, each in its own way, at the speed of the scrolling. n is notches, down is positive
+  const wheel={at:-9,v:0,who:new Set};
+  function scroll(n){if(off||!o.react||!n||tug.c)return;
+    if(now-wheel.at>.7){wheel.v=0;const l=cats.slice().sort((a,b)=>hypot(a.x-mouse.x,a.y-mouse.y)-hypot(b.x-mouse.x,b.y-mouse.y));wheel.who=new Set(l.filter((c,i)=>!i||random()<.85))}
+    wheel.at=now;wheel.v=clamp(wheel.v+clamp(n,-3,3)*.42,-2,2);
+    for(const c of wheel.who)if(cats.includes(c)&&!c.moving&&!ball.team.has(c)&&c.n!='nap'&&!(c.way&&c.way.face)&&(!c.act||c.act.idle)){c.act={n:c.g.wh,t:0,wh:1};c.rest=0}}
+  // dragging something: the keenest cat nearby grabs a thread and hangs on until you let go
+  const tug={c:null,hold:false,t:0};
+  function drag(v){
+    if(v){if(off||!o.react||ball.held||tug.c)return;const d=c=>hypot(c.x-mouse.x,c.y-mouse.y)-c.g.keen*220;tug.c=cats.filter(c=>!ball.team.has(c)&&!(c.act&&!c.act.idle&&!WHEEL[c.act.n]&&c.act.n!='swat')).sort((a,b)=>d(a)-d(b))[0]||null;tug.hold=false;if(tug.c){const c=tug.c;c.way=null;if(c.act&&c.act.n!='swat')c.act=null;c.tow=0;if(c.n=='nap')c.rest=0}return}
+    const c=tug.c,was=tug.hold;tug.c=null;tug.hold=false;if(!c||!cats.includes(c)||!was)return;if(c.act&&c.act.n=='tug')c.act=null;c.spot();c.rest=0;if(now-tug.t>.5){const u=random();if(u<.4)c.go('roll');else c.feel(u<.75?'smug':'star',2.4)}}
   const poked=c=>{if(c.act&&/dizzy|hiss|sulk/.test(c.act.n))return;if(ball.team.has(c)){c.poke();return}if(hypot(c.x-mouse.x,c.y-28*o.size-mouse.y)<95*o.size&&c.poke())return;c.go('swat')};
-  function point(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.at=now;if(ball.held)return;const d=e.clientX-lastx;if(abs(d)>5){const g=Math.sign(d);if(g!=sx){flips.push(e.timeStamp);sx=g}lastx=e.clientX}flips=flips.filter(f=>e.timeStamp-f<900);
+  function point(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.at=now;if(ball.held)return;if(tug.c){flips=[];lastx=e.clientX;return}const d=e.clientX-lastx;if(abs(d)>5){const g=Math.sign(d);if(g!=sx){flips.push(e.timeStamp);sx=g}lastx=e.clientX}flips=flips.filter(f=>e.timeStamp-f<900);
     if(flips.length>=5){const hard=flips.length>=9;for(const c of cats)if(hard?!(c.act&&c.act.n=='dizzy'):!c.act||c.act.n!='purr'&&c.act.n!='dizzy')c.go(hard?'dizzy':'purr');if(hard)flips=[]}}
   // desktop: the main process reports the system-wide pointer
   const near=()=>cats.filter(c=>!ball.team.has(c)).sort((a,b)=>hypot(a.x-mouse.x,a.y-mouse.y)-hypot(b.x-mouse.x,b.y-mouse.y))[0];
@@ -327,7 +367,7 @@ function catCursor(o){
   let odd=0;
   function frame(ms){raf=requestAnimationFrame(frame);
     // half rate while everyone is sitting still, to go easy on the battery
-    if((odd^=1)&&!ball.held&&ball.fast<5&&cats.every(c=>!c.act&&!c.moving&&!c.way&&!c.mood&&(c.n=='sit'||c.n=='loaf'||c.n=='side'||c.n=='nap')&&c.w>=1))return;const dt=min(.04,(ms-prev)/1000||0);prev=ms;now+=dt;
+    if((odd^=1)&&!ball.held&&ball.fast<5&&cats.every(c=>!c.act&&!c.moving&&!c.way&&!c.mood&&(c.n=='sit'||c.n=='loaf'||c.n=='side'||c.n=='nap')&&c.w>=1))return;const dt=min(.04,(ms-prev)/1000||0);prev=ms;now+=dt;wheel.v*=Math.exp(-dt*(now-wheel.at<.12?.6:4));
     if(ball.on){rollBall(dt);if(!ball.hits&&!ball.held&&cats.length&&now-mouse.at>5&&random()<dt/14){play(3)}}
     for(const c of cats)c.step(dt)}
   function fit(){dpr=min(2,devicePixelRatio||1);for(const c of cats)c.fit()}
@@ -336,13 +376,13 @@ function catCursor(o){
     press(double){if(off||overBall())return;const u=under();if(double&&!u){for(const q of cats)q.go('roll');return}const c=u||near();if(c)poked(c)},
     // the pointer went to another screen: keep everyone where they were on the desktop, so they run in from that side
     shift(dx,dy){for(const c of cats){c.x+=dx;c.y+=dy;c.way=null}ball.own=null;ball.team=new Set;lastx+=dx;flips=[];ball.vx=ball.vy=0;ball.hits=0;ball.x=innerWidth*.8;ball.y=innerHeight*.8},
-    toy(v){ball.on=v;ball.held=false;ball.hits=0;ball.own=null;ball.team=new Set;ball.c.style.display=v&&!off?'':'none'},
+    toy(v){ball.on=v;ball.held=false;ball.hits=0;ball.own=null;ball.team=new Set;ball.c.style.display=v&&!off?'':'none'},scroll,drag,
     set(n){Object.assign(o,n);fit();
       if(n.coats){const keep=cats.filter(c=>n.coats.includes(c.coat));for(const c of cats)if(!keep.includes(c))c.c.remove();for(const k of n.coats)if(!keep.some(c=>c.coat==k)){const i=[...Array(12).keys()].find(j=>!keep.some(c=>c.i==j)),a=n.at&&n.at[k];const c=new Cat(k,i,a?a[0]:i%2?innerWidth+60:-60,a?a[1]:innerHeight*.7);keep.push(c);if(!a&&mouse.x==null){c.out=[innerWidth*(.14+.065*c.i),innerHeight*(.5+random()*.38)];setTimeout(()=>c.out=null,2500)}}
         cats.length=0;cats.push(...keep)}},
-    play,run(n){for(const c of cats)c.go(n)},go(x,y){mouse.x=x;mouse.y=y},
-    portrait(cv,n,t,coat,h,s,m){const d=DUR[n]||1,p=n=='purr'?0:(t%(d+.6))/d,q=p>1?'stand':n,r=pose(q,t,min(1,p),t*(n=='run'?13:8),TEMPER[coat]),k=!SAME[q]&&cos(h)<0?flip(r):r;k.mood=m||r.mood;draw(cv,{coat,k,h,t,lag:null,n:q,p:min(1,p)},s)},
-    pause(v){off=v;cancelAnimationFrame(raf);for(const c of cats)c.c.style.display=v?'none':'';if(ball.c)ball.c.style.display=v||!ball.on?'none':'';if(!v){prev=performance.now();raf=requestAnimationFrame(frame)}}};
+    play,run(n){for(const c of cats)if(c!=tug.c)c.go(n)},go(x,y){mouse.x=x;mouse.y=y},
+    portrait(cv,n,t,coat,h,s,m){const d=DUR[n]||1,p=n=='purr'?0:(t%(d+.6))/d,q=p>1?'stand':n,r=pose(q,t,min(1,p),n=='tug'?0:t*(n=='run'?13:8),TEMPER[coat]),k=!SAME[q]&&cos(h)<0?flip(r):r;k.mood=m||r.mood;draw(cv,{coat,k,h,t,lag:null,n:q,p:min(1,p)},s)},
+    pause(v){if(v)drag(false);off=v;cancelAnimationFrame(raf);for(const c of cats)c.c.style.display=v?'none':'';if(ball.c)ball.c.style.display=v||!ball.on?'none':'';if(!v){prev=performance.now();raf=requestAnimationFrame(frame)}}};
   if(document.fonts)document.fonts.load('20px Huninn','喵嗚！');
   addEventListener('resize',fit);fit();api.set({coats:o.coats,at:o.at});api.pause(false);return api;
 }
