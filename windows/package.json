@@ -1,0 +1,55 @@
+{
+  "name": "meow-cursor",
+  "productName": "喵標",
+  "version": "1.4.1",
+  "description": "在整個 Windows 桌面上追著游標跑的貓",
+  "author": "meow-cursor",
+  "private": true,
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "cat": "node tools/make-cat.js ../index.html app/cat.js",
+    "icons": "electron tools/icons.js",
+    "dist": "electron-builder --win --x64",
+    "native": "x86_64-w64-mingw32-gcc -O2 -s -shared -static-libgcc -o app/button.node native/button.c -luser32"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.meowcursor.desktop",
+    "electronLanguages": [
+      "zh-TW",
+      "en-US"
+    ],
+    "compression": "maximum",
+    "publish": null,
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png",
+      "executableName": "MeowCursor"
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "language": "1028",
+      "installerLanguages": [
+        "zh_TW"
+      ],
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "喵標",
+      "artifactName": "MeowCursor-Setup.exe",
+      "deleteAppDataOnUninstall": true
+    },
+    "asarUnpack": [
+      "app/button.node"
+    ]
+  }
+}

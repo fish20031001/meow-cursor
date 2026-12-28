@@ -1,0 +1,112 @@
+const {app,BrowserWindow,Tray,Menu,screen,ipcMain,globalShortcut,nativeImage}=require('electron');
+const fs=require('fs'),path=require('path'),os=require('os');
+const WIN=process.platform==='win32',HOTKEY='Control+Alt+M';
+const COATS={black:'黑貓',orange:'橘貓',calico:'三花貓',tux:'賓士貓',grey:'灰貓',white:'白貓',tabby:'虎斑貓',siamese:'暹羅貓',cow:'乳牛貓',blue:'藍貓',fold:'摺耳貓',leopard:'豹貓'};
+const TRICKS={ball:'搶球',swat:'出掌',roll:'打滾',purr:'呼嚕',dizzy:'暈倒',meow:'喵嗚',hiss:'生氣',startle:'嚇一跳',sad:'難過',tilt:'歪頭',groom:'洗臉',stretch:'伸懶腰'};
+const SIZES={0.7:'迷你',1:'小',1.3:'中',1.7:'大',2:'特大'};
+let overlay,panel,tray,file,hotkey=false,home=null,timer=null,last={x:NaN,y:NaN},down=false,clicked={t:0,x:0,y:0};
+const st={coats:['black','orange'],size:1,sound:false,ball:true,rest:false,noshot:true};
+
+function clean(n){
+  const r={};
+  if(Array.isArray(n.coats)){const c=Object.keys(COATS).filter(k=>n.coats.includes(k));if(c.length)r.coats=c}
+  if(Number.isFinite(n.size))r.size=Math.min(2,Math.max(.7,n.size));
+  for(const k of['sound','ball','rest','noshot'])if(typeof n[k]==='boolean')r[k]=n[k];
+  return r;
+}
+const load=()=>{try{Object.assign(st,clean(JSON.parse(fs.readFileSync(file,'utf8'))),{rest:false})}catch{}};
+const save=()=>{try{fs.writeFileSync(file,JSON.stringify(st))}catch{}};
+const autoOn=()=>WIN&&app.isPackaged&&app.getLoginItemSettings({args:['--quiet']}).openAtLogin;
+const setAuto=v=>{if(WIN&&app.isPackaged)app.setLoginItemSettings({openAtLogin:v,args:['--quiet']})};
+
+/* ---------- mouse button: only asks "is the main button down right now" ---------- */
+let isDown=()=>false;
+if(WIN)try{const f=require('./button.node');if(typeof f==='function')isDown=f;
+}catch(e){console.error('mouse button unavailable',e)}
+
+/* ---------- leave the cats out of screenshots ---------- */
+// Windows 10 2004 (build 19041) and later can drop a window from captures; older ones would paint it black, so leave them alone
+const canHide=WIN&&+os.release().split('.')[2]>=19041;
+const guard=()=>{if(canHide&&overlay&&!overlay.isDestroyed())overlay.setContentProtection(st.noshot)};
+const reveal=()=>{overlay.showInactive();guard()}; // again after every show, because hiding a window can clear it
+
+/* ---------- the see-through window the cats live in ---------- */
+const send=(w,c,v)=>{if(w&&!w.isDestroyed())w.webContents.send(c,v)};
+// one pixel short of the screen, so Windows does not take it for a full-screen app
+const area=d=>({x:d.bounds.x,y:d.bounds.y,width:d.bounds.width,height:d.bounds.height-1});
+function place(d){home=d;overlay.setBounds(area(d));overlay.setBounds(area(d));overlay.setAlwaysOnTop(true,'screen-saver')} // twice: the first call can still use the old screen's scale
+function makeOverlay(){
+  home=screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+  overlay=new BrowserWindow({...area(home),transparent:true,backgroundColor:'#00000000',frame:false,thickFrame:false,hasShadow:false,resizable:false,movable:false,minimizable:false,maximizable:false,focusable:false,skipTaskbar:true,show:false,title:'喵標',
+    webPreferences:{preload:path.join(__dirname,'preload.js'),backgroundThrottling:false,autoplayPolicy:'no-user-gesture-required'}});
+  overlay.setIgnoreMouseEvents(true);
+  overlay.loadFile(path.join(__dirname,'overlay.html'));
+  overlay.once('ready-to-show',()=>{guard();place(home);if(!st.rest)reveal()});
+  overlay.webContents.on('render-process-gone',()=>setTimeout(()=>{if(!overlay.isDestroyed()){overlay.setIgnoreMouseEvents(true);overlay.reload()}},1000));
+}
+function tick(){
+  const p=screen.getCursorScreenPoint(),now=Date.now(),d=screen.getDisplayNearestPoint(p);let press=0;
+  const b=isDown();if(b&&!down){const two=now-clicked.t<450&&Math.hypot(p.x-clicked.x,p.y-clicked.y)<6;press=two?2:1;clicked=two?{t:0,x:0,y:0}:{t:now,x:p.x,y:p.y}}
+  const held=b;down=b;
+  if(d.id!==home.id&&!held){const o=home.bounds;place(d);send(overlay,'shift',{x:o.x-d.bounds.x,y:o.y-d.bounds.y})}
+  if(press||p.x!==last.x||p.y!==last.y){last=p;send(overlay,'pointer',{x:p.x-home.bounds.x,y:p.y-home.bounds.y,t:now,press})}
+}
+function watch(on){clearInterval(timer);timer=on?setInterval(tick,15):null}
+
+/* ---------- settings ---------- */
+const view=()=>({...st,auto:autoOn(),canAuto:WIN&&app.isPackaged,hotkey,canHide});
+function apply(n,first){
+  if(n){if(typeof n.auto==='boolean')setAuto(n.auto);Object.assign(st,clean(n));save()}
+  send(overlay,'state',st);send(panel,'state',view());menu();
+  if(!first){if(st.rest){overlay.setIgnoreMouseEvents(true);overlay.hide()}else if(!overlay.isVisible()){place(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()));reveal()}guard()}
+  watch(!st.rest);
+}
+function trick(n){if(!Object.hasOwn(TRICKS,n))return;if(st.rest||n==='ball'&&!st.ball)apply(n==='ball'?{rest:false,ball:true}:{rest:false});send(overlay,'trick',n)}
+function menu(){
+  if(!tray)return;
+  const flip=k=>COATS[k]&&(()=>{const has=st.coats.includes(k),c=has?st.coats.filter(x=>x!==k):[...st.coats,k];apply(c.length?{coats:c}:{})});
+  tray.setContextMenu(Menu.buildFromTemplate([
+    {label:'打開設定',click:openPanel},
+    {label:'讓貓休息',type:'checkbox',checked:st.rest,accelerator:hotkey?HOTKEY:undefined,registerAccelerator:false,click:()=>apply({rest:!st.rest})},
+    {type:'separator'},
+    {label:'哪幾隻上場',submenu:Object.entries(COATS).map(([k,l])=>({label:l,type:'checkbox',checked:st.coats.includes(k),click:flip(k)}))},
+    {label:'大小',submenu:Object.entries(SIZES).map(([v,l])=>({label:l,type:'radio',checked:Math.abs(st.size-v)<.05,click:()=>apply({size:+v})}))},
+    {label:'把戲',submenu:Object.entries(TRICKS).map(([k,l])=>({label:l,click:()=>trick(k)}))},
+    {label:'叫聲',type:'checkbox',checked:st.sound,click:()=>apply({sound:!st.sound})},
+    {label:'毛線球',type:'checkbox',checked:st.ball,click:()=>apply({ball:!st.ball})},
+    {label:'截圖不拍到貓',type:'checkbox',checked:st.noshot&&canHide,enabled:canHide,click:()=>apply({noshot:!st.noshot})},
+    {type:'separator'},
+    {label:'結束喵標',click:()=>app.quit()}
+  ]));
+}
+function openPanel(){
+  if(panel&&!panel.isDestroyed()){if(panel.isMinimized())panel.restore();panel.show();panel.focus();return}
+  panel=new BrowserWindow({width:620,height:Math.min(698,screen.getPrimaryDisplay().workArea.height-48),useContentSize:true,resizable:false,maximizable:false,fullscreenable:false,autoHideMenuBar:true,show:false,title:'喵標',icon:path.join(__dirname,'icon.png'),
+    webPreferences:{preload:path.join(__dirname,'preload.js')}});
+  panel.removeMenu();panel.loadFile(path.join(__dirname,'panel.html'));
+  panel.once('ready-to-show',()=>panel.show());panel.on('closed',()=>panel=null);
+}
+
+/* ---------- start ---------- */
+if(!app.requestSingleInstanceLock())app.quit();
+else{
+  app.setAppUserModelId('app.meowcursor.desktop');
+  app.on('second-instance',()=>{if(overlay)openPanel()});
+  app.on('window-all-closed',()=>{});
+  app.on('will-quit',()=>globalShortcut.unregisterAll());
+  app.on('web-contents-created',(_,w)=>{w.on('will-navigate',e=>e.preventDefault());w.setWindowOpenHandler(()=>({action:'deny'}))});
+  ipcMain.on('ready',e=>{if(overlay&&e.sender===overlay.webContents)apply(null,true);else send(panel,'state',view())});
+  ipcMain.on('over-ball',(_,v)=>{if(!overlay.isDestroyed())overlay.setIgnoreMouseEvents(!v)});
+  ipcMain.on('change',(_,n)=>{if(n&&typeof n==='object')apply(n)});
+  ipcMain.on('trick',(_,n)=>trick(n));
+  ipcMain.on('quit',()=>app.quit());
+  app.whenReady().then(()=>{
+    file=path.join(app.getPath('userData'),'settings.json');load();
+    try{hotkey=globalShortcut.register(HOTKEY,()=>apply({rest:!st.rest}))}catch{}
+    tray=new Tray(nativeImage.createFromPath(path.join(__dirname,'tray.png')));tray.setToolTip('喵標');tray.on('click',openPanel);
+    menu();makeOverlay();
+    screen.on('display-metrics-changed',(_,d)=>{if(d.id===home.id)place(d)});
+    screen.on('display-removed',()=>place(screen.getDisplayNearestPoint(screen.getCursorScreenPoint())));
+    if(!process.argv.includes('--quiet'))openPanel();
+  });
+}
