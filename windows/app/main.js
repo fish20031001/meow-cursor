@@ -5,7 +5,7 @@ const COATS={black:'黑貓',orange:'橘貓',calico:'三花貓',tux:'賓士貓',g
 const TRICKS={ball:'搶球',swat:'出掌',roll:'打滾',purr:'呼嚕',dizzy:'暈倒',meow:'喵嗚',hiss:'生氣',startle:'嚇一跳',sad:'難過',tilt:'歪頭',scratch:'磨爪',mill:'原地跑',knead:'踩踏',tug:'拔河',groom:'洗臉',stretch:'伸懶腰'};
 const PARTS=['b','s','p1','p2','w','pt','eye','ring'];
 const SIZES={0.7:'迷你',1:'小',1.3:'中',1.7:'大',2:'特大'};
-let overlay,panel,tray,file,hotkey=false,home=null,timer=null,last={x:NaN,y:NaN},down=false,clicked={t:0,x:0,y:0},from=null,pulling=false;
+let taking=false,overlay,panel,tray,file,hotkey=false,home=null,timer=null,last={x:NaN,y:NaN},down=false,clicked={t:0,x:0,y:0},from=null,pulling=false;
 const st={coats:['black','orange'],size:1,sound:false,ball:true,rest:false,noshot:true,react:true,tint:{}};
 
 function clean(n){
@@ -44,17 +44,17 @@ function makeOverlay(){
   overlay.setIgnoreMouseEvents(true);
   overlay.loadFile(path.join(__dirname,'overlay.html'));
   overlay.once('ready-to-show',()=>{guard();place(home);if(!st.rest)reveal()});
-  overlay.webContents.on('render-process-gone',()=>setTimeout(()=>{if(!overlay.isDestroyed()){overlay.setIgnoreMouseEvents(true);overlay.reload()}},1000));
+  overlay.webContents.on('render-process-gone',()=>setTimeout(()=>{if(!overlay.isDestroyed()){taking=false;overlay.setIgnoreMouseEvents(true);overlay.reload()}},1000));
 }
 function tick(){
   const p=screen.getCursorScreenPoint(),now=Date.now(),d=screen.getDisplayNearestPoint(p);let press=0;
   const b=isDown();if(b&&!down){const two=now-clicked.t<450&&Math.hypot(p.x-clicked.x,p.y-clicked.y)<6;press=two?2:1;clicked=two?{t:0,x:0,y:0}:{t:now,x:p.x,y:p.y}}
-  const held=b;
+  const held=b,freed=down&&!b;
   if(b&&!down)from=p;else if(b&&from&&!pulling&&st.react&&Math.hypot(p.x-from.x,p.y-from.y)>14)send(overlay,'drag',pulling=true);else if(!b){from=null;if(pulling)send(overlay,'drag',pulling=false)}
   down=b;
   const turned=wheel();
   if(d.id!==home.id&&!held){const o=home.bounds;place(d);send(overlay,'shift',{x:o.x-d.bounds.x,y:o.y-d.bounds.y})}
-  if(press||p.x!==last.x||p.y!==last.y){last=p;send(overlay,'pointer',{x:p.x-home.bounds.x,y:p.y-home.bounds.y,t:now,press})}
+  if(press||freed||p.x!==last.x||p.y!==last.y){last=p;send(overlay,'pointer',{x:p.x-home.bounds.x,y:p.y-home.bounds.y,t:now,press,down:b})}
   if(turned)send(overlay,'wheel',-turned/120);
 }
 function watch(on){clearInterval(timer);timer=on?setInterval(tick,15):null;if(on&&st.react)wheelOn();else wheelOff();if(pulling&&!(on&&st.react)){pulling=false;send(overlay,'drag',false)}from=null}
@@ -64,7 +64,7 @@ const view=()=>({...st,auto:autoOn(),canAuto:WIN&&app.isPackaged,hotkey,canHide}
 function apply(n,first){
   if(n){if(typeof n.auto==='boolean')setAuto(n.auto);Object.assign(st,clean(n));save()}
   send(overlay,'state',st);send(panel,'state',view());menu();
-  if(!first){if(st.rest){overlay.setIgnoreMouseEvents(true);overlay.hide()}else if(!overlay.isVisible()){place(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()));reveal()}guard()}
+  if(!first){if(st.rest){taking=false;overlay.setIgnoreMouseEvents(true);overlay.hide()}else if(!overlay.isVisible()){place(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()));reveal()}guard()}
   watch(!st.rest);
 }
 function trick(n){if(!Object.hasOwn(TRICKS,n))return;if(st.rest||n==='ball'&&!st.ball)apply(n==='ball'?{rest:false,ball:true}:{rest:false});send(overlay,'trick',n)}
@@ -103,7 +103,7 @@ else{
   app.on('will-quit',()=>{wheelOff();globalShortcut.unregisterAll()});
   app.on('web-contents-created',(_,w)=>{w.on('will-navigate',e=>e.preventDefault());w.setWindowOpenHandler(()=>({action:'deny'}))});
   ipcMain.on('ready',e=>{if(overlay&&e.sender===overlay.webContents)apply(null,true);else send(panel,'state',view())});
-  ipcMain.on('over-ball',(_,v)=>{if(!overlay.isDestroyed())overlay.setIgnoreMouseEvents(!v)});
+  ipcMain.on('over-ball',(_,v)=>{if(overlay.isDestroyed()||v&&st.rest||!v&&!taking||v&&taking&&down)return;const was=taking;taking=!!v;overlay.setIgnoreMouseEvents(!v);if(was!==taking)guard()});
   ipcMain.on('change',(_,n)=>{if(n&&typeof n==='object')apply(n)});
   ipcMain.on('trick',(_,n)=>trick(n));
   ipcMain.on('quit',()=>app.quit());

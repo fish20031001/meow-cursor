@@ -1,7 +1,7 @@
 {
   "name": "meow-cursor",
   "productName": "喵標",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "在整個 Windows 桌面上追著游標跑的貓",
   "author": "meow-cursor",
   "private": true,

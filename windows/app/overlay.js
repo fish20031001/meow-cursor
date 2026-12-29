@@ -6,8 +6,10 @@ meow.on('state',s=>{
   if(s.ball!==cat.ball.on)cat.toy(s.ball);
   cat.pause(s.rest);
 });
-const hover=()=>{const v=!!cat&&cat.overBall();if(v!==over)meow.send('over-ball',over=v)};
-meow.on('pointer',p=>{if(!cat)return;cat.point(p.x,p.y,p.t);if(p.press)cat.press(p.press===2);hover()});
+// said again now and then, in case the window and this page ever disagree
+let said=0;
+const hover=()=>{const v=!!cat&&cat.overBall(),t=performance.now();if(v!==over||t-said>700){said=t;meow.send('over-ball',over=v)}};
+meow.on('pointer',p=>{if(!cat)return;cat.point(p.x,p.y,p.t,p.down);if(p.press)cat.press(p.press===2);hover()});
 meow.on('drag',v=>cat&&cat.drag(v&&!cat.overBall()));
 meow.on('wheel',n=>cat&&cat.scroll(n));
 meow.on('shift',d=>cat&&cat.shift(d.x,d.y));

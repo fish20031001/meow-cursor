@@ -281,6 +281,7 @@ function catCursor(o){
       const tg=tug.c==this,seek=tg&&!tug.hold,L=52*s;
       if(tg&&(this.act&&this.act.n!='tug'&&this.act.n!='swat'||toy)){tug.c=null}
       else if(seek){const a=atan2(this.y-mouse.y,this.x-mouse.x);tx=mouse.x+cos(a)*L*.8;ty=mouse.y+sin(a)*L*.8+14*s;this.rest=0;if(hypot(tx-this.x,ty-this.y)<46*s){tug.hold=true;tug.t=now;this.act={n:'tug',t:0};this.moving=false}}
+      if(tug.c==this&&tug.hold&&!(this.act&&this.act.n=='tug')){tug.c=null;tug.hold=false}
       const held=tug.c==this&&tug.hold;
       const G=this.g;if(this.act&&this.act.idle&&tx!=null&&hypot(tx-this.x,ty-this.y)>max(260,G.from*1.5)*s)this.act=null;
       const busy=this.act&&this.act.n!='swat';let d=0;
@@ -329,14 +330,20 @@ function catCursor(o){
   /* ---------- the ball of yarn: drag it and let go ---------- */
   const ball={on:o.ball,x:innerWidth*.3,y:innerHeight*.78,vx:0,vy:0,r:0,hits:0,fast:0,team:new Set,own:null,got:0,until:0,held:false,kick(x,y){this.vx=x;this.vy=y;this.fast=hypot(x,y)}};
   if(o.ball){const b=ball.c=document.createElement('canvas');b.width=b.height=168;b.style.cssText=layer+'width:56px;height:56px;pointer-events:auto;touch-action:none;cursor:grab;border-radius:50%';b.title='拖一下，丟出去';document.body.append(b);
-    let lx,ly,lt;b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);ball.held=true;ball.own=null;b.style.cursor='grabbing';lx=e.clientX;ly=e.clientY;lt=e.timeStamp;ball.vx=ball.vy=0;e.stopPropagation();e.preventDefault()});
-    b.addEventListener('pointermove',e=>{if(!ball.held)return;const d=max(8,e.timeStamp-lt)/1000;ball.vx=mix(ball.vx,(e.clientX-lx)/d,.5);ball.vy=mix(ball.vy,(e.clientY-ly)/d,.5);ball.x+=e.clientX-lx;ball.y+=e.clientY-ly;ball.r+=(e.clientX-lx)/22;lx=e.clientX;ly=e.clientY;lt=e.timeStamp});
-    const drop=e=>{if(!ball.held)return;ball.held=false;b.style.cursor='grab';const f=hypot(ball.vx,ball.vy),m=f>1500?1500/f:1;ball.kick(ball.vx*m,ball.vy*m);throwIt()};b.addEventListener('pointerup',drop);b.addEventListener('pointercancel',drop)}
+    b.addEventListener('pointerdown',e=>{if(e.button)return;try{b.setPointerCapture(e.pointerId)}catch(x){}if(!ball.held)ball.seen=false;grab(e.clientX,e.clientY);e.stopPropagation();e.preventDefault()});
+    b.addEventListener('pointermove',e=>{if(!ball.held)return;if(e.buttons&1)carry(e.clientX,e.clientY);else if(!ball.seen)letFall()});
+    for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>{if(!ball.seen)letFall()})}
+  function grab(x,y){if(ball.held||!ball.on||off)return;ball.held=true;ball.own=null;ball.vx=ball.vy=ball.fast=0;ball.at=[ball.x-x,ball.y-y];ball.was=[ball.x,ball.y];ball.c.style.cursor='grabbing'}
+  function carry(x,y){if(ball.held){ball.x=x+ball.at[0];ball.y=y+ball.at[1]}}
+  function letFall(quiet){if(!ball.held)return;ball.held=false;ball.c.style.cursor='grab';if(quiet){ball.kick(0,0);return}const f=hypot(ball.vx,ball.vy),m=f>1500?1500/f:1;ball.kick(ball.vx*m,ball.vy*m);throwIt()}
   // who plays: the nearest cat always, the rest if they feel like it
-  function play(n){const near=cats.slice().sort((a,b)=>hypot(a.x-ball.x,a.y-ball.y)-hypot(b.x-ball.x,b.y-ball.y));ball.team=new Set(near.filter((c,i)=>i<2||random()<c.g.keen).slice(0,7));ball.own=null;ball.hits=n+ball.team.size;ball.until=now+16;for(const c of ball.team){c.way=null;c.cool=now+random()*.3;c.rest=0;if(c.act&&c.act.n!='dizzy')c.act=null}}
+  function play(n){if(tug.c){if(tug.c.act&&tug.c.act.n=='tug')tug.c.act=null;tug.c=null;tug.hold=false}const near=cats.slice().sort((a,b)=>hypot(a.x-ball.x,a.y-ball.y)-hypot(b.x-ball.x,b.y-ball.y));ball.team=new Set(near.filter((c,i)=>i<2||random()<c.g.keen).slice(0,7));ball.own=null;ball.hits=n+ball.team.size;ball.until=now+16;for(const c of ball.team){c.way=null;c.cool=now+random()*.3;c.rest=0;if(c.act&&c.act.n!='dizzy')c.act=null}}
   function throwIt(){play(9)}
   function gameOver(){const l=ball.own||[...ball.team].filter(c=>cats.includes(c)).sort((a,b)=>hypot(a.x-ball.x,a.y-ball.y)-hypot(b.x-ball.x,b.y-ball.y))[0],lost=[...ball.team];ball.own=null;ball.hits=0;ball.team=new Set;if(l){for(const c of lost)if(c!=l&&cats.includes(c)){const u=random();if(u<.18)c.go('sad');else if(u<.34)c.go('sulk');else if(u<.55)c.feel('angry',3)}l.go('meow');l.feel('star',4)}}
-  function rollBall(dt){const w=ball.own;if(w&&!cats.includes(w))ball.own=null;
+  function rollBall(dt){
+    if(![ball.x,ball.y,ball.vx,ball.vy,ball.r].every(isFinite)){ball.x=innerWidth/2;ball.y=innerHeight/2;ball.r=0;ball.kick(0,0);ball.held=false}
+    if(ball.held&&dt>0){const u=1-Math.exp(-dt*28);ball.vx+=((ball.x-ball.was[0])/dt-ball.vx)*u;ball.vy+=((ball.y-ball.was[1])/dt-ball.vy)*u;ball.r+=(ball.x-ball.was[0])/22;ball.was=[ball.x,ball.y]}
+    const w=ball.own;if(w&&!cats.includes(w))ball.own=null;
     if(ball.team.size&&!ball.held&&(ball.hits<=0||now>ball.until))gameOver();
     if(ball.own){const s=o.size;ball.x=w.x+cos(w.h)*25*s;ball.y=w.y+sin(w.h)*11*s-17*s;ball.vx=ball.vy=ball.fast=0;ball.r=cos(w.h)*.5+sin(w.ph)*.12;if(now-ball.got>2.2+w.i%3*.5){ball.own=null;ball.y=w.y;ball.hits--;w.cool=now+.8;ball.kick(cos(w.h)*300,sin(w.h)*220)}}
     else if(!ball.held){ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.r+=ball.vx*dt/22;const f=Math.exp(-dt*1.5);ball.vx*=f;ball.vy*=f;const m=28;if(ball.x<m&&ball.vx<0||ball.x>innerWidth-m&&ball.vx>0)ball.vx*=-.8;if(ball.y<m+60&&ball.vy<0||ball.y>innerHeight-m&&ball.vy>0)ball.vy*=-.8;ball.x=clamp(ball.x,m,innerWidth-m);ball.y=clamp(ball.y,m+60,innerHeight-m);ball.fast=hypot(ball.vx,ball.vy)}
@@ -363,7 +370,7 @@ function catCursor(o){
     if(flips.length>=5){const hard=flips.length>=9;for(const c of cats)if(hard?!(c.act&&c.act.n=='dizzy'):!c.act||c.act.n!='purr'&&c.act.n!='dizzy')c.go(hard?'dizzy':'purr');if(hard)flips=[]}}
   // desktop: the main process reports the system-wide pointer
   const near=()=>cats.filter(c=>!ball.team.has(c)).sort((a,b)=>hypot(a.x-mouse.x,a.y-mouse.y)-hypot(b.x-mouse.x,b.y-mouse.y))[0];
-  const overBall=()=>ball.on&&!off&&(ball.held||hypot(mouse.x-ball.x,mouse.y-ball.y)<24);
+  const overBall=()=>ball.on&&!off&&(ball.held||hypot(mouse.x-ball.x,mouse.y-ball.y)<28);
   let odd=0;
   function frame(ms){raf=requestAnimationFrame(frame);
     // half rate while everyone is sitting still, to go easy on the battery
@@ -372,17 +379,18 @@ function catCursor(o){
     for(const c of cats)c.step(dt)}
   function fit(){dpr=min(2,devicePixelRatio||1);for(const c of cats)c.fit()}
   const api={all:COATS,cats,ball,overBall,
-    point(x,y,t){point({clientX:x,clientY:y,timeStamp:t})},
-    press(double){if(off||overBall())return;const u=under();if(double&&!u){for(const q of cats)q.go('roll');return}const c=u||near();if(c)poked(c)},
+    // down: the main button, as the system reports it. The ball is carried by this, so a click the window never got still counts
+    point(x,y,t,down){if(ball.held){if(down)ball.seen=true;if(down||!ball.seen)carry(x,y);else letFall()}point({clientX:x,clientY:y,timeStamp:t})},
+    press(double){if(off)return;if(overBall()){ball.seen=true;grab(mouse.x,mouse.y);return}const u=under();if(double&&!u){for(const q of cats)q.go('roll');return}const c=u||near();if(c)poked(c)},
     // the pointer went to another screen: keep everyone where they were on the desktop, so they run in from that side
-    shift(dx,dy){for(const c of cats){c.x+=dx;c.y+=dy;c.way=null}ball.own=null;ball.team=new Set;lastx+=dx;flips=[];ball.vx=ball.vy=0;ball.hits=0;ball.x=innerWidth*.8;ball.y=innerHeight*.8},
+    shift(dx,dy){for(const c of cats){c.x+=dx;c.y+=dy;c.way=null}letFall(true);ball.own=null;ball.team=new Set;lastx+=dx;flips=[];ball.vx=ball.vy=0;ball.hits=0;ball.x=innerWidth*.8;ball.y=innerHeight*.8},
     toy(v){ball.on=v;ball.held=false;ball.hits=0;ball.own=null;ball.team=new Set;ball.c.style.display=v&&!off?'':'none'},scroll,drag,
     set(n){Object.assign(o,n);fit();
       if(n.coats){const keep=cats.filter(c=>n.coats.includes(c.coat));for(const c of cats)if(!keep.includes(c))c.c.remove();for(const k of n.coats)if(!keep.some(c=>c.coat==k)){const i=[...Array(12).keys()].find(j=>!keep.some(c=>c.i==j)),a=n.at&&n.at[k];const c=new Cat(k,i,a?a[0]:i%2?innerWidth+60:-60,a?a[1]:innerHeight*.7);keep.push(c);if(!a&&mouse.x==null){c.out=[innerWidth*(.14+.065*c.i),innerHeight*(.5+random()*.38)];setTimeout(()=>c.out=null,2500)}}
         cats.length=0;cats.push(...keep)}},
     play,run(n){for(const c of cats)if(c!=tug.c)c.go(n)},go(x,y){mouse.x=x;mouse.y=y},
     portrait(cv,n,t,coat,h,s,m){const d=DUR[n]||1,p=n=='purr'?0:(t%(d+.6))/d,q=p>1?'stand':n,r=pose(q,t,min(1,p),n=='tug'?0:t*(n=='run'?13:8),TEMPER[coat]),k=!SAME[q]&&cos(h)<0?flip(r):r;k.mood=m||r.mood;draw(cv,{coat,k,h,t,lag:null,n:q,p:min(1,p)},s)},
-    pause(v){if(v)drag(false);off=v;cancelAnimationFrame(raf);for(const c of cats)c.c.style.display=v?'none':'';if(ball.c)ball.c.style.display=v||!ball.on?'none':'';if(!v){prev=performance.now();raf=requestAnimationFrame(frame)}}};
+    pause(v){if(v){drag(false);letFall(true)}off=v;cancelAnimationFrame(raf);for(const c of cats)c.c.style.display=v?'none':'';if(ball.c)ball.c.style.display=v||!ball.on?'none':'';if(!v){prev=performance.now();raf=requestAnimationFrame(frame)}}};
   if(document.fonts)document.fonts.load('20px Huninn','喵嗚！');
   addEventListener('resize',fit);fit();api.set({coats:o.coats,at:o.at});api.pause(false);return api;
 }
