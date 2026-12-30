@@ -1,5 +1,7 @@
 # Meow Cursor 喵標
 
+**[▶ Play in your browser 立即試玩](https://fish20031001.github.io/meow-cursor/)** · **[Download for Windows 下載 Windows 版](../../releases/latest)**
+
 Cats that chase your mouse pointer. They live on your Windows desktop, fight over a ball of yarn, squabble, curl up to sleep together, and get cross if you poke them too often. Scroll or drag something and they come over to join in. There is also a web version if you would rather not install anything.
 
 一群會追著滑鼠游標跑的貓。牠們住在你的 Windows 桌面上，會搶毛線球、會吵架、會窩在一起睡，戳太多下還會生氣。捲動滾輪和拖東西的時候，牠們也會跑來湊熱鬧。不想安裝的話，也有網頁版。
@@ -178,9 +180,9 @@ All of this code is in [`windows/native/button.c`](windows/native/button.c), so 
 
 ![The web version / 網頁版的畫面](docs/preview.png)
 
-Download this project and open `index.html` in a browser. There is nothing to install, and the cats are the same ones. You can also knock over the big title: the letters fall when a cat runs into them too fast or the ball hits them hard. It works on phones too, where the cats run to wherever you tap.
+[Open it here](https://fish20031001.github.io/meow-cursor/) and play. There is nothing to install, and the cats are the same ones. You can also knock over the big title: the letters fall when a cat runs into them too fast or the ball hits them hard. It works on phones too, where the cats run to wherever you tap.
 
-下載這個專案，用瀏覽器打開 `index.html` 就能玩，不用安裝。貓跟桌面版是同一群。網頁上的大標題也可以撞倒，貓跑太快或球丟太大力，字就會被打翻。手機也能玩，點哪裡牠們就衝到哪裡。
+[點這裡打開](https://fish20031001.github.io/meow-cursor/)就能玩，不用安裝。貓跟桌面版是同一群。網頁上的大標題也可以撞倒，貓跑太快或球丟太大力，字就會被打翻。手機也能玩，點哪裡牠們就衝到哪裡。
 
 ### Put them on your own site 放到你的網站
 
