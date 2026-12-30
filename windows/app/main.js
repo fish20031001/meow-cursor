@@ -5,15 +5,26 @@ const COATS={black:'Black cat',orange:'Orange cat',calico:'Calico',tux:'Tuxedo c
 const TRICKS={ball:'Ball',swat:'Swat',roll:'Roll',purr:'Purr',dizzy:'Dizzy',meow:'Meow',hiss:'Hiss',startle:'Startle',sad:'Sad',tilt:'Tilt',scratch:'Scratch',mill:'Jog',knead:'Knead',tug:'Tug',groom:'Groom',stretch:'Stretch'};
 const PARTS=['b','s','p1','p2','w','pt','eye','ring'];
 const SIZES={0.7:'Mini',1:'Small',1.3:'Medium',1.7:'Large',2:'Extra large'};
-let taking=false,overlay,panel,tray,file,hotkey=false,home=null,timer=null,last={x:NaN,y:NaN},down=false,clicked={t:0,x:0,y:0},from=null,pulling=false,away=false,seen=0;
-const st={coats:['black','orange'],size:1,sound:false,ball:true,rest:false,noshot:true,react:true,full:true,tint:{}};
+// what a cat may wear; must match the lists in the cat code (npm test checks)
+const LOOKS={ears:['own','point','round','fold','one'],face:['own','grumpy','sleepy','blep','fang'],
+  hat:['','bow','party','crown','beanie','daisy','sprout','egg','straw','frog','mushroom','orange','witch','halo','phones','prop','chef','santa','chick','antler','boba'],
+  neck:['','bell','scarf','tie','bandana','pearls','lei','medal','camera','necktie'],
+  specs:['','round','shades','patch','tache','hearts','nose','mask','monocle','plaster'],
+  back:['','knit','cape','wings','pack','shell','sushi','jet','balloon','spikes'],
+  tip:['','ribbon','rings','pom','jingle','lantern']};
+const SHAPE=['tall','fat','len','head','ear','tail','fluff','cute'],DYES=['hatc','neckc','specsc','backc','tipc'],HEX=/^#[0-9a-f]{6}$/i;
+let taking=false,overlay,panel,maker,wanted='',tray,file,hotkey=false,home=null,timer=null,last={x:NaN,y:NaN},down=false,clicked={t:0,x:0,y:0},from=null,pulling=false,away=false,seen=0;
+const st={coats:['black','orange'],size:1,sound:false,ball:true,rest:false,noshot:true,react:true,full:true,tint:{},look:{}};
 
 function clean(n){
   const r={};
   if(Array.isArray(n.coats)){const c=Object.keys(COATS).filter(k=>n.coats.includes(k));if(c.length)r.coats=c}
   if(Number.isFinite(n.size))r.size=Math.min(2,Math.max(.7,n.size));
   for(const k of['sound','ball','rest','noshot','react','full'])if(typeof n[k]==='boolean')r[k]=n[k];
-  if(n.tint&&typeof n.tint==='object'){r.tint={};for(const k of Object.keys(COATS)){const v=n.tint[k];if(!v||typeof v!=='object')continue;const c=Object.entries(v).filter(([p,x])=>PARTS.includes(p)&&typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x));if(c.length)r.tint[k]=Object.fromEntries(c)}}
+  if(n.tint&&typeof n.tint==='object'){r.tint={};for(const k of Object.keys(COATS)){const v=n.tint[k];if(!v||typeof v!=='object')continue;const c=Object.entries(v).filter(([p,x])=>PARTS.includes(p)&&typeof x==='string'&&HEX.test(x));if(c.length)r.tint[k]=Object.fromEntries(c)}}
+  if(n.look&&typeof n.look==='object'){r.look={};for(const k of Object.keys(COATS)){const v=n.look[k];if(!v||typeof v!=='object')continue;
+    const c=Object.entries(v).map(([p,x])=>SHAPE.includes(p)?Number.isFinite(x)&&[p,Math.max(-1,Math.min(1,x))]:Object.hasOwn(LOOKS,p)?LOOKS[p].includes(x)&&[p,x]:DYES.includes(p)&&typeof x==='string'&&HEX.test(x)&&[p,x]).filter(Boolean);
+    if(c.length)r.look[k]=Object.fromEntries(c)}}
   return r;
 }
 // up to 1.6 the app had a Chinese name, and Windows kept its settings in a folder of that name
@@ -71,7 +82,7 @@ setInterval(()=>{if(!overlay||st.rest)return;const v=st.full&&isFull();if(v===aw
 const view=()=>({...st,auto:autoOn(),canAuto:WIN&&app.isPackaged,canFull:WIN,hotkey,canHide});
 function apply(n,first){
   if(n){if(typeof n.auto==='boolean')setAuto(n.auto);Object.assign(st,clean(n));save()}
-  send(overlay,'state',{...st,rest:off()});send(panel,'state',view());menu();
+  send(overlay,'state',{...st,rest:off()});send(panel,'state',view());send(maker,'state',{...view(),pick:wanted});wanted='';menu();
   if(!first){if(off()){taking=false;overlay.setIgnoreMouseEvents(true);overlay.hide()}else if(!overlay.isVisible()){place(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()));reveal()}guard()}
   watch(!off());
 }
@@ -81,6 +92,7 @@ function menu(){
   const flip=k=>COATS[k]&&(()=>{const has=st.coats.includes(k),c=has?st.coats.filter(x=>x!==k):[...st.coats,k];apply(c.length?{coats:c}:{})});
   tray.setContextMenu(Menu.buildFromTemplate([
     {label:'Open settings',click:openPanel},
+    {label:'Dress up the cats',click:()=>openMaker()},
     {label:'Rest the cats',type:'checkbox',checked:st.rest,accelerator:hotkey?HOTKEY:undefined,registerAccelerator:false,click:()=>apply({rest:!st.rest})},
     {type:'separator'},
     {label:'Cats',submenu:Object.entries(COATS).map(([k,l])=>({label:l,type:'checkbox',checked:st.coats.includes(k),click:flip(k)}))},
@@ -97,10 +109,26 @@ function menu(){
 }
 function openPanel(){
   if(panel&&!panel.isDestroyed()){if(panel.isMinimized())panel.restore();panel.show();panel.focus();return}
-  panel=new BrowserWindow({width:620,height:Math.min(746,screen.getPrimaryDisplay().workArea.height-48),useContentSize:true,resizable:false,maximizable:false,fullscreenable:false,autoHideMenuBar:true,show:false,title:'Meow Cursor',icon:path.join(__dirname,'icon.png'),
+  panel=new BrowserWindow({width:620,height:Math.min(802,screen.getPrimaryDisplay().workArea.height-48),useContentSize:true,resizable:false,maximizable:false,fullscreenable:false,autoHideMenuBar:true,show:false,title:'Meow Cursor',icon:path.join(__dirname,'icon.png'),
     webPreferences:{preload:path.join(__dirname,'preload.js')}});
   panel.removeMenu();panel.loadFile(path.join(__dirname,'panel.html'));
   panel.once('ready-to-show',()=>panel.show());panel.on('closed',()=>panel=null);
+}
+
+/* ---------- the dressing room ---------- */
+function openMaker(k){
+  wanted=Object.hasOwn(COATS,k)?k:'';
+  if(maker&&!maker.isDestroyed()){if(maker.isMinimized())maker.restore();maker.show();maker.focus();if(wanted){send(maker,'state',{...view(),pick:wanted});wanted=''}return}
+  const a=screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea,w=Math.min(1080,a.width-40),h=Math.min(760,a.height-60);
+  maker=new BrowserWindow({width:w,height:h,x:Math.round(a.x+(a.width-w)/2),y:Math.round(a.y+(a.height-h)/2),minWidth:420,minHeight:560,useContentSize:true,fullscreenable:false,autoHideMenuBar:true,show:false,title:'Dress up the cats',icon:path.join(__dirname,'icon.png'),
+    webPreferences:{preload:path.join(__dirname,'preload.js')}});
+  maker.removeMenu();maker.loadFile(path.join(__dirname,'dress.html'));
+  maker.once('ready-to-show',()=>maker.show());for(const e of['blur','hide','minimize'])maker.on(e,()=>stay(null));maker.on('closed',()=>{maker=null;stay(null)});
+}
+// while the pointer is on its controls the cats wait beside the big cat, instead of standing on the buttons
+function stay(r){
+  if(r&&maker&&!maker.isDestroyed()&&Array.isArray(r)&&r.length===4&&r.every(Number.isFinite)){const b=maker.getContentBounds(),o=home.bounds;send(overlay,'stay',[r[0]+b.x-o.x,r[1]+b.y-o.y,r[2]+b.x-o.x,r[3]+b.y-o.y])}
+  else send(overlay,'stay',null);
 }
 
 /* ---------- start ---------- */
@@ -111,10 +139,12 @@ else{
   app.on('window-all-closed',()=>{});
   app.on('will-quit',()=>{wheelOff();globalShortcut.unregisterAll()});
   app.on('web-contents-created',(_,w)=>{w.on('will-navigate',e=>e.preventDefault());w.setWindowOpenHandler(()=>({action:'deny'}))});
-  ipcMain.on('ready',e=>{if(overlay&&e.sender===overlay.webContents)apply(null,true);else send(panel,'state',view())});
+  ipcMain.on('ready',e=>{if(overlay&&e.sender===overlay.webContents)apply(null,true);else if(maker&&e.sender===maker.webContents){send(maker,'state',{...view(),pick:wanted});wanted=''}else send(panel,'state',view())});
   ipcMain.on('over-ball',(_,v)=>{if(overlay.isDestroyed()||v&&off()||!v&&!taking||v&&taking&&down)return;const was=taking;taking=!!v;overlay.setIgnoreMouseEvents(!v);if(was!==taking)guard()});
   ipcMain.on('change',(_,n)=>{if(n&&typeof n==='object')apply(n)});
   ipcMain.on('trick',(_,n)=>trick(n));
+  ipcMain.on('dress',(_,k)=>openMaker(k));
+  ipcMain.on('stay',(e,r)=>{if(maker&&!maker.isDestroyed()&&e.sender===maker.webContents)stay(r)});
   ipcMain.on('quit',()=>app.quit());
   app.whenReady().then(()=>{
     file=path.join(app.getPath('userData'),'settings.json');load();

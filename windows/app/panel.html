@@ -25,11 +25,13 @@ label{display:flex;align-items:center;gap:16px}input{flex:1;accent-color:var(--p
 h2{margin:0 0 6px;font-weight:400;font-size:16px}
 footer{flex:none;padding:8px 28px 20px;font-size:14px}
 footer div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:16px}
+#dress{width:100%;background:#8fd6bd;color:var(--coal)}
 #rest{background:var(--pink);color:var(--coal)}
 </style></head><body>
 <header><h1>Meow Cursor</h1><p id="who" aria-live="polite"></p><button id="next">Next cat</button><div id="tint" role="group" aria-label="Change colors"></div><canvas id="show" width="750" height="720" aria-hidden="true"></canvas></header>
 <main>
 <div id="coats" role="group" aria-label="Which cats come out"></div>
+<button id="dress">Dress up the cats</button>
 <label>Size<input type="range" id="size" min="0.7" max="2" step="0.1"></label>
 <div class="three"><button data-t="sound">Sound</button><button data-t="ball">Yarn ball</button><button data-t="react" title="Cats react when you scroll the wheel or drag something">Scroll and drag</button><button data-t="full" title="Cats step aside while a video, game or slide show fills the screen, then come back">Hide in full screen</button><button data-t="noshot" title="Cats stay visible to you but are left out of screenshots">Hide from screenshots</button><button data-t="auto">Start with Windows</button></div>
 <div><h2>Ask for a trick</h2><div class="seven" id="tricks"></div></div>

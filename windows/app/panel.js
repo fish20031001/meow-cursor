@@ -1,8 +1,8 @@
 const $=i=>document.getElementById(i);
 const cat=catCursor({coats:[],ball:false});cat.pause(true); // only used to draw portraits
 const TRICKS=[['ball','Ball'],['swat','Swat'],['roll','Roll'],['purr','Purr'],['dizzy','Dizzy'],['meow','Meow'],['hiss','Hiss'],['startle','Startle'],['sad','Sad'],['tilt','Tilt'],['scratch','Scratch'],['mill','Jog'],['knead','Knead'],['tug','Tug'],['groom','Groom'],['stretch','Stretch']];
-let s=null,play='sit',from=0,mine={};const icons={},big=document.createElement('canvas');big.width=1000;big.height=960;
-const icon=k=>{const g=icons[k].getContext('2d');cat.portrait(big,'sit',1,k,1.2,4);g.clearRect(0,0,216,216);g.drawImage(big,385,k==='fold'?375:325,262,262,0,0,216,216)};
+let s=null,play='sit',from=0,mine={};let look={};const icons={};
+const icon=k=>cat.icon(icons[k].getContext('2d'),k,216);
 for(const[k,c]of Object.entries(cat.all)){
   const b=document.createElement('button'),v=document.createElement('canvas');b.dataset.k=k;b.title=c.n+': '+c.d;b.setAttribute('aria-label',c.n);v.width=v.height=216;icons[k]=v;icon(k);b.append(v);$('coats').append(b);
   b.onclick=()=>{const has=s.coats.includes(k),n=has?s.coats.filter(x=>x!==k):[...s.coats,k];if(n.length)meow.send('change',{coats:n});front=has?front:k};
@@ -23,9 +23,9 @@ const who=()=>{const k=now();$('who').textContent=cat.all[k].n+': '+cat.all[k].d
 for(const[k,l]of TRICKS){const b=document.createElement('button');b.textContent=l;b.onclick=()=>{meow.send('trick',k);play=k==='ball'?'swat':k;from=performance.now()};$('tricks').append(b)}
 $('size').oninput=e=>meow.send('change',{size:+e.target.value});
 for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>meow.send('change',{[b.dataset.t]:!s[b.dataset.t]});
-$('rest').onclick=()=>meow.send('change',{rest:!s.rest});$('quit').onclick=()=>meow.send('quit');
+$('dress').onclick=()=>meow.send('dress',now());$('rest').onclick=()=>meow.send('change',{rest:!s.rest});$('quit').onclick=()=>meow.send('quit');
 meow.on('state',n=>{s=n;
-  if(!late&&JSON.stringify(s.tint)!==JSON.stringify(mine)){mine=s.tint||{};cat.set({tint:mine});Object.keys(icons).forEach(icon)}
+  if(!late&&JSON.stringify([s.tint,s.look])!==JSON.stringify([mine,look])){mine=s.tint||{};look=s.look||{};cat.set({tint:mine,look});Object.keys(icons).forEach(icon)}
   for(const b of $('coats').children)b.setAttribute('aria-pressed',s.coats.includes(b.dataset.k));
   for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',!!s[b.dataset.t]);
   document.querySelector('[data-t=auto]').disabled=!s.canAuto;

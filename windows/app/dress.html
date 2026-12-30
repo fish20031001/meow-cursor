@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dress up the cats</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="maker.css">
+<style>
+@font-face{font-family:Huninn;src:url(huninn.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#24222c);--ink:light-dark(#222026,#fff6e4);--sun:#ffd23f;--coal:#222026;--pink:#ff5c7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Huninn,"Segoe UI",sans-serif;user-select:none}
+:focus-visible{outline:3px solid var(--pink)}
+@media(min-width:821px){.mk{height:100vh;min-height:0}}
+</style></head><body><div id="make"></div>
+<script src="cat.js"></script><script src="maker.js"></script><script src="dress.js"></script></body></html>

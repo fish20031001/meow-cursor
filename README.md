@@ -2,9 +2,9 @@
 
 **[▶ Play in your browser 立即試玩](https://fish20031001.github.io/meow-cursor/)** · **[Download for Windows 下載 Windows 版](../../releases/latest)**
 
-Cats that chase your mouse pointer. They live on your Windows desktop, fight over a ball of yarn, squabble, curl up to sleep together, and get cross if you poke them too often. Scroll or drag something and they come over to join in. There is also a web version if you would rather not install anything.
+Cats that chase your mouse pointer. They live on your Windows desktop, fight over a ball of yarn, squabble, curl up to sleep together, and get cross if you poke them too often. Scroll or drag something and they come over to join in. You can reshape them and dress them up too. There is also a web version if you would rather not install anything.
 
-一群會追著滑鼠游標跑的貓。牠們住在你的 Windows 桌面上，會搶毛線球、會吵架、會窩在一起睡，戳太多下還會生氣。捲動滾輪和拖東西的時候，牠們也會跑來湊熱鬧。不想安裝的話，也有網頁版。
+一群會追著滑鼠游標跑的貓。牠們住在你的 Windows 桌面上，會搶毛線球、會吵架、會窩在一起睡，戳太多下還會生氣。捲動滾輪和拖東西的時候，牠們也會跑來湊熱鬧。你還可以自己捏牠們的體型，幫牠們打扮。不想安裝的話，也有網頁版。
 
 ![A group of cats fighting over a ball of yarn / 一群貓在搶毛線球](docs/play.gif)
 
@@ -13,6 +13,7 @@ Cats that chase your mouse pointer. They live on your Windows desktop, fight ove
 - [Between cats 貓跟貓之間](#between-cats-貓跟貓之間)
 - [Expressions 表情](#expressions-表情)
 - [Colors 換顏色](#colors-換顏色)
+- [Dress up your cats 捏貓和裝扮](#dress-up-your-cats-捏貓和裝扮)
 - [Windows app 桌面版](#windows-app-桌面版)
 - [Web version 網頁版](#web-version-網頁版)
 - [Build it yourself 自己打包](#build-it-yourself-自己打包)
@@ -110,6 +111,25 @@ You can change each cat's fur, markings and eyes, in both the Windows app and th
 
 每隻貓的毛色、花紋和眼睛都可以自己改，桌面版和網頁版都有。每隻貓分開記，按「Reset」就會變回原本的樣子。
 
+## Dress up your cats 捏貓和裝扮
+
+![Eight reshaped and dressed-up cats / 八隻捏過和打扮過的貓](docs/dressup.png)
+
+Give each of the 12 cats its own look. On Windows, press Dress up the cats in the settings window. On the web page, press Dress up.
+
+12 隻貓都可以有自己的造型。桌面版在設定視窗按「Dress up the cats」，網頁版按「Dress up」。
+
+- **Body:** tall or short, chubby or skinny, long or compact, cute or ugly, plus head, ear and tail size. Pick a preset or move the sliders.<br>**體型**：高矮、胖瘦、長短、可愛或醜，還有頭、耳朵和尾巴的大小。可以選現成的，也可以自己拉。
+- **Ears and face:** pointy, round, folded or one-down ears, and grumpy, sleepy, blep or fanged faces.<br>**耳朵和臉**：尖耳、圓耳、摺耳、單邊垂耳，還有臭臉、想睡、吐舌頭和露尖牙。
+- **52 accessories** for the head, face, neck, back and tail, such as a frog hat, bubble tea, heart glasses, a turtle shell, salmon sushi and a jetpack. You can change their colors.<br>**52 種飾品**：戴在頭上、臉上、脖子、背上和尾巴，例如青蛙帽、珍珠奶茶、愛心眼鏡、龜殼、鮭魚壽司和噴射背包，顏色也能改。
+- **Surprise me** makes a random outfit, and **Undo** and **Start over** take it back.<br>**Surprise me** 隨機搭配，**Undo** 回到上一步，**Start over** 重新來過。
+
+![The dress-up window / 捏貓視窗](docs/dress-up-window.png)
+
+Drag the big cat to turn it around. Every cat you change comes out by itself, and your designs are saved on your own computer.
+
+拖著大貓可以轉方向看。改過的貓會自動跑出來，造型只存在你自己的電腦裡。
+
 ## Windows app 桌面版
 
 ### Install 安裝
@@ -133,6 +153,7 @@ Click the cat icon in the notification area at the bottom right to open the sett
 | --- | --- | --- |
 | Cats<br>貓 | the 12 portraits<br>12 個頭像 | Click to choose who comes out, from 1 to 12 cats<br>點頭像選誰上場，1 到 12 隻都可以 |
 | Colors<br>顏色 | the round swatches at the top<br>最上面的圓形色塊 | Change the colors of the cat shown. Next cat moves on to another one<br>改目前這隻貓的顏色，按「Next cat」改別隻 |
+| Dress up<br>捏貓和裝扮 | Dress up the cats | Opens the window where you change body shapes and accessories<br>打開捏貓視窗，改體型和飾品 |
 | Size<br>大小 | Size | From tiny to extra large<br>從迷你到特大 |
 | Sound<br>叫聲 | Sound | Meows, purrs and hisses. Off by default<br>喵叫、呼嚕和哈氣聲，預設關閉 |
 | Ball of yarn<br>毛線球 | Yarn ball | Hide the ball if you don't want it around<br>不想看到球可以收起來 |
@@ -193,7 +214,7 @@ All of this code is in [`windows/native/button.c`](windows/native/button.c), so 
 
 ### Put them on your own site 放到你的網站
 
-1. On the page, choose your cats, their colors and size, and whether they make a sound.<br>在網頁上選好要哪幾隻貓、什麼顏色、多大、要不要叫聲。
+1. On the page, choose your cats, their looks, colors and size, and whether they make a sound.<br>在網頁上選好要哪幾隻貓、什麼造型和顏色、多大、要不要叫聲。
 2. Press Copy code near the bottom of the page.<br>按頁面下方的「Copy code」。
 3. Paste the code just before `</body>` in your page.<br>貼到你網頁的 `</body>` 前面。
 
@@ -219,9 +240,10 @@ npm run dist     # build the Windows installer / 打包 Windows 安裝檔
 | `index.html` | The web version, and the source of the cats' looks, movements and personalities<br>網頁版，也是貓的造型、動作和個性的來源 |
 | `windows/app/main.js` | Main program of the Windows app: see-through window, tray icon, shortcut<br>桌面版主程式：透明視窗、系統匣、快速鍵 |
 | `windows/app/panel.html`, `panel.js` | Settings window<br>設定視窗 |
-| `windows/app/cat.js` | Generated from `index.html`; please don't edit it directly<br>從 `index.html` 自動產生，請不要直接改 |
+| `windows/app/dress.html`, `dress.js` | Dress-up window<br>捏貓視窗 |
+| `windows/app/cat.js`, `maker.js`, `maker.css` | Generated from `index.html`; please don't edit it directly<br>從 `index.html` 自動產生，請不要直接改 |
 | `windows/native/button.c` | Reads the main mouse button and the wheel, and spots full-screen windows<br>讀取滑鼠主鍵和滾輪，偵測全螢幕視窗 |
-| `windows/tools/` | Tools that generate `cat.js` and the icons<br>產生 `cat.js` 和圖示的工具 |
+| `windows/tools/` | Tools that generate the files above and the icons, and a check for the accessory list (`npm test`)<br>產生上面那些檔案和圖示的工具，還有檢查飾品清單的測試（`npm test`） |
 
 To change the cats, edit `COATS` (colors), `BUILD` (body shape) and `TEMPER` (personality) in `index.html`, then run `npm run cat` in `windows` to update the Windows app.
 
@@ -239,6 +261,7 @@ Ideas, bugs, or a cat you would like to see? Comments are very welcome: [leave m
 
 ## Changelog 更新紀錄
 
+- **1.9:** Reshape your cats and dress them up with 52 accessories, on the web and on Windows.<br>**1.9**：可以自己捏貓的體型，還有 52 種飾品，網頁版和桌面版都有。
 - **1.8:** On Windows, cats step aside while a video, game or slide show is in full screen, then come back.<br>**1.8**：桌面版在影片、遊戲或簡報全螢幕時，貓會自動躲起來，結束後再回來。
 - **1.7:** The whole interface is now in English, on the web and on Windows. Cats keep much closer to the pointer, and having many of them out at once is smoother.<br>**1.7**：網頁版和桌面版的介面都改成英文。貓跟游標跟得更緊，同時養很多隻也更順。
 - **1.5.1:** You can now grab the ball even if you click the moment the pointer reaches it. Fixed cats ignoring the ball if they were sent to rest while you were dragging it, and a cat sometimes freezing during a tug-of-war.<br>**1.5.1**：滑鼠一碰到毛線球就馬上按，也抓得到球了。修好拖著球時讓貓休息，貓回來後不追球的問題，以及拔河時貓可能定住不動的問題。
