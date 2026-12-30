@@ -1,187 +1,195 @@
-# 喵標
+# Meow Cursor (喵標)
 
-一群會追著滑鼠游標跑的貓。牠們住在你的 Windows 桌面上，會搶毛線球、會吵架、會窩在一起睡，戳太多下還會生氣。捲動滾輪和拖東西的時候，牠們也會跑來湊熱鬧。不想安裝的話，也有網頁版。
+English | [繁體中文](README.zh-TW.md)
 
-![一群貓在搶毛線球](docs/play.gif)
+Cats that chase your mouse pointer. They live on your Windows desktop, fight over a ball of yarn, squabble, curl up to sleep together, and get cross if you poke them too often. Scroll or drag something and they come over to join in. There is also a web version if you would rather not install anything.
 
-- [認識 12 隻貓](#認識-12-隻貓)
-- [怎麼跟牠們玩](#怎麼跟牠們玩)
-- [貓跟貓之間](#貓跟貓之間)
-- [表情](#表情)
-- [換顏色](#換顏色)
-- [Windows 桌面版](#windows-桌面版)
-- [網頁版](#網頁版)
-- [自己打包](#自己打包)
-- [更新紀錄](#更新紀錄)
+![A group of cats fighting over a ball of yarn](docs/play.gif)
 
-## 認識 12 隻貓
+> The app and the web page are currently in Traditional Chinese only. This page gives the Chinese label next to each setting, so you can find your way around.
 
-牠們不是同一隻貓換顏色。每一隻的體型、跑法、坐姿、耐心和閒著時的習慣都不一樣。可以只養一隻，也可以 12 隻全部叫出來。
+- [Meet the 12 cats](#meet-the-12-cats)
+- [How to play with them](#how-to-play-with-them)
+- [Between cats](#between-cats)
+- [Expressions](#expressions)
+- [Colours](#colours)
+- [Windows app](#windows-app)
+- [Web version](#web-version)
+- [Build it yourself](#build-it-yourself)
+- [Changelog](#changelog)
 
-| | 名字 | 個性 | 愛搶球嗎 | 戳幾下會生氣 |
+## Meet the 12 cats
+
+These are not one cat in 12 colours. Each has its own build, way of running, favourite sitting pose, patience and idle habits. Keep just one, or bring out all 12.
+
+| | Name | Personality | Likes ball games? | Pokes until angry |
 |:-:|---|---|---|:-:|
-| <img src="docs/cats/black.png" width="96" alt="黑貓"> | **黑貓** | 永遠衝第一，直直跑過去。停下來會伸懶腰、找別的貓追著跑。 | 很愛 | 4 |
-| <img src="docs/cats/orange.png" width="96" alt="橘貓"> | **橘貓** | 圓滾滾，一蹦一蹦地跑，常常煞不住。沒事就在地上打滾。 | 很愛 | 6 |
-| <img src="docs/cats/calico.png" width="96" alt="三花貓"> | **三花貓** | 不走直線，愛繞一大圈再過來。脾氣最差，很容易翻臉。 | 看心情 | 2 |
-| <img src="docs/cats/tux.png" width="96" alt="賓士貓"> | **賓士貓** | 踩著小跑步，尾巴翹高高。坐姿端正，常常在洗臉。 | 看心情 | 4 |
-| <img src="docs/cats/grey.png" width="96" alt="灰貓"> | **灰貓** | 獵人。先趴低扭屁股，再整隻撲過來，衝刺速度全場最快。 | 很愛 | 3 |
-| <img src="docs/cats/white.png" width="96" alt="白貓"> | **白貓** | 怕生，會跟游標保持距離，躲遠遠地看。喜歡窩到睡著的貓旁邊。 | 不太愛 | 3 |
-| <img src="docs/cats/tabby.png" width="96" alt="虎斑貓"> | **虎斑貓** | 左閃右閃，走 S 形過來。閒下來就去追別的貓。 | 很愛 | 4 |
-| <img src="docs/cats/siamese.png" width="96" alt="暹羅貓"> | **暹羅貓** | 長腿、瘦高，跑跑停停。話很多，沒人理牠也會自己喵。 | 喜歡 | 3 |
-| <img src="docs/cats/cow.png" width="96" alt="乳牛貓"> | **乳牛貓** | 有點瘋，說衝就衝，會突然自己繞圈暴衝。每一場搶球都到。 | 每場都到 | 5 |
-| <img src="docs/cats/blue.png" width="96" alt="藍貓"> | **藍貓** | 又胖又懶，眼睛半開，叫很久才慢慢走來。最快睡著的也是牠。 | 懶得動 | 3 |
-| <img src="docs/cats/fold.png" width="96" alt="摺耳貓"> | **摺耳貓** | 腿最短，用小碎步拼命追。脾氣最好，怎麼戳都忍很久。 | 喜歡 | 7 |
-| <img src="docs/cats/leopard.png" width="96" alt="豹貓"> | **豹貓** | 腿長、步伐大，沿著弧線飛奔。坐不住，常常自己去巡邏。 | 很愛 | 3 |
+| <img src="docs/cats/black.png" width="96" alt="Black cat"> | **Black**<br>黑貓 | Always first, always in a straight line. Stretches when it stops, then looks for another cat to chase. | Loves them | 4 |
+| <img src="docs/cats/orange.png" width="96" alt="Orange cat"> | **Orange**<br>橘貓 | Round and bouncy, and often can't brake in time. Rolls on the floor when bored. | Loves them | 6 |
+| <img src="docs/cats/calico.png" width="96" alt="Calico cat"> | **Calico**<br>三花貓 | Never walks straight; takes a big loop to reach you. The shortest temper of all. | Depends on its mood | 2 |
+| <img src="docs/cats/tux.png" width="96" alt="Tuxedo cat"> | **Tuxedo**<br>賓士貓 | Trots along with its tail held high. Sits up properly and washes its face a lot. | Depends on its mood | 4 |
+| <img src="docs/cats/grey.png" width="96" alt="Grey cat"> | **Grey**<br>灰貓 | The hunter. Crouches, wiggles, then pounces. The fastest sprinter here. | Loves them | 3 |
+| <img src="docs/cats/white.png" width="96" alt="White cat"> | **White**<br>白貓 | Shy. Keeps its distance and watches from afar. Likes to snuggle up to a sleeping cat. | Not really | 3 |
+| <img src="docs/cats/tabby.png" width="96" alt="Tabby cat"> | **Tabby**<br>虎斑貓 | Dodges left and right and arrives in an S-shape. Chases other cats in its spare time. | Loves them | 4 |
+| <img src="docs/cats/siamese.png" width="96" alt="Siamese cat"> | **Siamese**<br>暹羅貓 | Tall, slim and long-legged. Runs in bursts, and meows even when nobody asked. | Likes them | 3 |
+| <img src="docs/cats/cow.png" width="96" alt="Cow cat"> | **Cow cat**<br>乳牛貓 | A little crazy. Bolts without warning and runs laps for no reason. | Never misses one | 5 |
+| <img src="docs/cats/blue.png" width="96" alt="Blue cat"> | **Blue**<br>藍貓 | Chubby and lazy, with half-closed eyes. Takes ages to come over, and is the first to fall asleep. | Can't be bothered | 3 |
+| <img src="docs/cats/fold.png" width="96" alt="Fold-eared cat"> | **Fold**<br>摺耳貓 | The shortest legs, scurrying as fast as they can. The most patient cat of all. | Likes them | 7 |
+| <img src="docs/cats/leopard.png" width="96" alt="Leopard cat"> | **Leopard**<br>豹貓 | Long legs and big strides, always in a curve. Can't sit still and often goes on patrol. | Loves them | 3 |
 
-戳的次數會隨時間慢慢消掉，所以隔很久才戳一下，牠們不會記仇。
+Pokes wear off over time, so an occasional poke won't be held against you.
 
-## 怎麼跟牠們玩
+## How to play with them
 
-| 你做什麼 | 牠們會怎樣 |
+| What you do | What they do |
 |---|---|
-| 移動滑鼠 | 追過來，各自找位置坐下，眼睛盯著游標看 |
-| 點一下 | 最近的那隻揮拳 |
-| 一直戳同一隻 | 揮拳幾次之後炸毛哈氣，有時還會背對你，用尾巴拍地板 |
-| 在空白處連點兩下 | 場上全部的貓一起打滾 |
-| 左右輕輕甩滑鼠 | 蹭來蹭去，發出呼嚕聲，冒愛心 |
-| 左右用力甩滑鼠 | 頭暈轉圈，然後倒下。站起來之後可能會生氣 |
-| 拖著毛線球丟出去 | 開始搶球 |
-| 捲動滾輪 | 旁邊的貓跟著捲動的速度磨爪、原地跑或踩踏 |
-| 按住滑鼠拖東西 | 附近最愛玩的那隻跑來咬住一條線，跟你拔河 |
-| 放著不管 | 洗臉、伸懶腰、打哈欠、散步，最後睡著 |
+| Move the mouse | Run over, each find a place to sit, and keep their eyes on the pointer |
+| Click once | The nearest cat swats |
+| Keep poking the same cat | It swats a few times, then puffs up and hisses. Sometimes it turns its back and slaps the floor with its tail |
+| Double-click on empty space | Every cat rolls over |
+| Shake the mouse gently from side to side | They rub around, purr and give off hearts |
+| Shake the mouse hard | They spin, get dizzy and fall over. They may be angry when they get up |
+| Drag the ball of yarn and throw it | A ball game starts |
+| Scroll the wheel | Nearby cats scratch, run on the spot or knead, at the speed you scroll |
+| Hold the button and drag something | The most playful cat nearby grabs a thread and plays tug-of-war with you |
+| Leave them alone | They wash, stretch, yawn, stroll about and finally fall asleep |
 
-**搶球規則：** 最多 7 隻一起追。有的貓會把球拍給別隻，有的會叼了就跑，其他貓可以追上去搶走。你也可以直接從牠身邊把球拖回來。一場最長約 16 秒，最後拿到球的那隻會得意地喵一聲。滑鼠停久了，牠們偶爾會自己開一場。
+**Ball game rules:** up to 7 cats join in. Some bat the ball to each other, and some grab it and run until another cat steals it. You can pull the ball away from them too. A game lasts about 16 seconds at most, and the cat that ends up with the ball gives a proud meow. If the mouse stays still for a while, they sometimes start a game on their own.
 
-### 滾輪和拔河
+### Scrolling and tug-of-war
 
-![四種反應：磨爪、原地跑、踩踏、拔河](docs/reactions.png)
+![Four reactions: scratching, running on the spot, kneading, tug-of-war](docs/en/reactions.png)
 
-捲動滾輪時，每種貓的反應不一樣，捲得越快，牠們動得越快：
+Each kind of cat reacts to the wheel in its own way. The faster you scroll, the faster they go:
 
-- **磨爪**：黑貓、三花貓、賓士貓、虎斑貓、豹貓
-- **原地跑**：橘貓、灰貓、暹羅貓、乳牛貓
-- **踩踏**：白貓、藍貓、摺耳貓
+- **Scratching:** Black, Calico, Tuxedo, Tabby, Leopard
+- **Running on the spot:** Orange, Grey, Siamese, Cow cat
+- **Kneading:** White, Blue, Fold
 
-拔河的時候，拖得太快，貓會整隻被拉著滑。放手之後，牠可能打滾，也可能很得意。你拖的東西不會受影響。
+If you drag too fast in a tug-of-war, the cat gets towed along the floor. When you let go, it may roll over or look very pleased with itself. Whatever you are dragging is not affected.
 
-## 貓跟貓之間
+## Between cats
 
-同時養兩隻以上，滑鼠停著的時候，牠們會自己互動：
+With two or more cats out and the mouse at rest, they get on with their own lives:
 
-- **打架**：先哈氣，再面對面輪流揮拳。輸的那隻會跑掉或打滾。
-- **打招呼**：走到對方面前蹭一蹭，冒出愛心。
-- **追逐**：一隻跑，另一隻在後面追。
-- **一起睡**：看到有貓睡著了，走過去窩在旁邊。
+- **Fighting:** a hiss first, then they take turns swatting. The loser runs off or rolls over.
+- **Greeting:** they walk up to each other, rub, and give off hearts.
+- **Chasing:** one runs and the other follows.
+- **Sleeping together:** a cat that spots a sleeping friend curls up beside it.
 
-誰會做哪一種也看個性。三花只想打架，藍貓只想找人一起睡。
+This depends on personality too. Calico only wants to fight, and Blue only wants someone to nap with.
 
-## 表情
+## Expressions
 
-![八種表情：生氣、嚇一跳、難過、得意、贏了、喜歡、歪頭、頭暈](docs/moods.png)
+![Eight expressions: angry, startled, sad, smug, winner, in love, puzzled, dizzy](docs/en/moods.png)
 
-表情跟著發生的事出現。球被搶走會難過或生氣，搶到別隻的球會得意，睡到一半被吵醒會嚇一跳。
+Expressions follow what happens. A cat that loses the ball gets sad or angry, one that steals it looks smug, and one that is woken from a nap can jump with fright.
 
-## 換顏色
+## Colours
 
-![同一隻橘貓換成不同顏色](docs/colours.png)
+![The same orange cat in different colours](docs/en/colours.png)
 
-每隻貓的毛色、花紋和眼睛都可以自己改，桌面版和網頁版都有。每隻貓分開記，按「還原」就會變回原本的樣子。
+You can change each cat's fur, markings and eyes, in both the Windows app and the web version. Every cat keeps its own colours, and the reset button (還原) brings back the original look.
 
-## Windows 桌面版
+## Windows app
 
-### 安裝
+### Install
 
-1. 到 [Releases](../../releases) 下載最新的 `MeowCursor-Setup` 安裝檔。
-2. 雙擊安裝，裝好會自動打開，貓就會跑到桌面上。
+1. Download the latest `MeowCursor-Setup` file from [Releases](../../releases).
+2. Double-click it. The app opens by itself when it is done, and the cats run onto your desktop.
 
-需要 64 位元的 Windows 10 或 11。安裝檔沒有數位簽章，Windows 可能會跳出「Windows 已保護您的電腦」。
+You need 64-bit Windows 10 or 11. The installer is not digitally signed, so Windows may show a "Windows protected your PC" message.
 
-### 設定
+### Settings
 
-<img src="docs/settings.png" width="420" alt="喵標的設定視窗">
+<img src="docs/settings.png" width="420" alt="The Meow Cursor settings window, in Traditional Chinese">
 
-點右下角工作列的貓咪圖示，就會打開設定視窗。
+Click the cat icon in the notification area at the bottom right to open the settings window.
 
-- **哪幾隻上場**：點頭像，1 到 12 隻都可以。
-- **換顏色**：點視窗上方的圓形色塊來改顏色。要改別隻，按「換下一隻」。
-- **大小**：從迷你到特大。
-- **叫聲**：喵叫、呼嚕和哈氣聲，預設關閉。
-- **毛線球**：不想看到球可以收起來。
-- **滾輪拖曳反應**：捲動滾輪和拖東西時，貓會不會跟著動。預設開啟。
-- **截圖不拍到貓**：你看得到貓，但截圖和螢幕錄影不會拍到。預設開啟，需要 Windows 10 2004 以上的版本。
-- **開機自動啟動**：預設關閉。
-- **叫牠們表演**：搶球、打滾、磨爪、拔河等 16 種動作，按了馬上做。
+| Setting | Label in the app | What it does |
+|---|---|---|
+| Cats | the 12 portraits | Click to choose who comes out, from 1 to 12 cats |
+| Colours | the round swatches at the top | Change the colours of the cat shown. 換下一隻 moves to the next cat |
+| Size | 大小 | From tiny to extra large |
+| Sound | 叫聲 | Meows, purrs and hisses. Off by default |
+| Ball of yarn | 毛線球 | Hide the ball if you don't want it around |
+| Scroll and drag reactions | 滾輪拖曳反應 | Whether cats react to scrolling and dragging. On by default |
+| Hide from screenshots | 截圖不拍到貓 | You see the cats, but screenshots and screen recordings don't. On by default. Needs Windows 10 version 2004 or later |
+| Start with Windows | 開機自動啟動 | Off by default |
+| Tricks | 叫牠們表演 | 16 actions, such as a ball game, rolling, scratching and tug-of-war, on demand |
+| Rest | 讓貓休息 | Send the cats away for now. 叫貓回來 calls them back |
+| Quit | 結束喵標 | Close the app completely |
 
-### 平常使用
+### Everyday use
 
-- 貓不會擋到滑鼠，可以照常點牠們底下的東西。只有毛線球可以拖。
-- `Ctrl+Alt+M` 讓貓休息，再按一次叫牠們回來。
-- 有好幾個螢幕時，貓會跟著游標跑到另一個螢幕。
-- 關掉設定視窗，貓還是會繼續跑。要完全關閉，請按「結束喵標」。
-- 更新時直接安裝新版，會蓋過舊版。解除安裝時，設定也會一起刪除。
+- The cats never block your mouse, so you can click whatever is underneath them. Only the ball can be dragged.
+- Press `Ctrl+Alt+M` to let the cats rest, and again to call them back.
+- With several screens, the cats follow the pointer from one to another.
+- Closing the settings window doesn't stop the cats. To close the app completely, press 結束喵標.
+- To update, quit the app and install the new version over the old one. Uninstalling also removes your settings.
 
-### 隱私
+### Privacy
 
-喵標只看三件事：
+Meow Cursor looks at three things only:
 
-- 游標在哪裡
-- 滑鼠主鍵有沒有按著
-- 滾輪轉了多少
+- where the pointer is
+- whether the main mouse button is down
+- how far the wheel has turned
 
-它不讀鍵盤輸入，不看螢幕內容，不知道你在拖什麼或捲動哪個視窗，也不會上傳任何資料。設定只存在你的電腦裡。
+It doesn't read the keyboard or the contents of your screen, doesn't know what you are dragging or which window you are scrolling, and doesn't upload anything. Your settings stay on your computer.
 
-**關於滾輪偵測：** 為了在整個桌面都能感應滾輪，喵標會安裝一個 Windows 的低階滑鼠掛鉤（`WH_MOUSE_LL`）。它只把滾輪的轉動量加總，不記錄其他東西，也不會改變滑鼠的動作。防毒軟體可能會因此多問一次。
+**About the wheel:** to notice scrolling anywhere on the desktop, the app installs a low-level Windows mouse hook (`WH_MOUSE_LL`). It only adds up how far the wheel turns. It records nothing else and doesn't change what your mouse does. Antivirus software may ask about it.
 
-**不想要的話：** 在設定視窗關掉「滾輪拖曳反應」，或是右鍵點工作列的貓咪圖示取消勾選，掛鉤就會移除。讓貓休息時也會移除。
+**If you don't want it:** turn off 滾輪拖曳反應 in the settings window, or right-click the cat icon in the notification area and untick it there. That removes the hook. It is also removed while the cats are resting.
 
-這些程式都在 [`windows/native/button.c`](windows/native/button.c)，可以自己打開來看。
+All of this code is in [`windows/native/button.c`](windows/native/button.c), so you can check it yourself.
 
-## 網頁版
+## Web version
 
-![網頁版的畫面](docs/preview.png)
+![The web version](docs/preview.png)
 
-下載這個專案，用瀏覽器打開 `index.html` 就能玩，不用安裝。貓跟桌面版是同一群。網頁上的大標題也可以撞倒，貓跑太快或球丟太大力，字就會被打翻。手機也能玩，點哪裡牠們就衝到哪裡。
+Download this project and open `index.html` in a browser. There is nothing to install, and the cats are the same ones. You can also knock over the big title: the letters fall when a cat runs into them too fast or the ball hits them hard. It works on phones too, where the cats run to wherever you tap.
 
-### 放到你的網站
+### Put them on your own site
 
-1. 在網頁上選好要哪幾隻貓、什麼顏色、多大、要不要叫聲。
-2. 按頁面下方的「複製程式碼」。
-3. 貼到你網頁的 `</body>` 前面。
+1. On the page, choose your cats, their colours and size, and whether they make a sound.
+2. Press the copy button (複製程式碼) near the bottom of the page.
+3. Paste the code just before `</body>` in your page.
 
-那段程式碼是完整的，不需要安裝其他套件，也不需要圖片檔。
+The code is complete. It needs no other packages and no image files.
 
-## 自己打包
+## Build it yourself
 
-需要 Node.js。
+You need Node.js.
 
 ```sh
 cd windows
 npm install
-npm start        # 直接執行
-npm run dist     # 打包 Windows 安裝檔
+npm start        # run it
+npm run dist     # build the Windows installer
 ```
 
-| 位置 | 內容 |
+| Where | What |
 |---|---|
-| `index.html` | 網頁版，也是貓的造型、動作和個性的來源 |
-| `windows/app/main.js` | 桌面版主程式：透明視窗、系統匣、快速鍵 |
-| `windows/app/panel.html`、`panel.js` | 設定視窗 |
-| `windows/app/cat.js` | 從 `index.html` 自動產生，請不要直接改 |
-| `windows/native/button.c` | 讀取滑鼠主鍵和滾輪 |
-| `windows/tools/` | 產生 `cat.js` 和圖示的工具 |
+| `index.html` | The web version, and the source of the cats' looks, movements and personalities |
+| `windows/app/main.js` | Main program of the Windows app: see-through window, tray icon, shortcut |
+| `windows/app/panel.html`, `panel.js` | Settings window |
+| `windows/app/cat.js` | Generated from `index.html`; please don't edit it directly |
+| `windows/native/button.c` | Reads the main mouse button and the wheel |
+| `windows/tools/` | Tools that generate `cat.js` and the icons |
 
-想改貓的話，改 `index.html` 裡的 `COATS`（花色）、`BUILD`（體型）和 `TEMPER`（個性），再到 `windows` 執行 `npm run cat`，桌面版就會跟著更新。
+To change the cats, edit `COATS` (colours), `BUILD` (body shape) and `TEMPER` (personality) in `index.html`, then run `npm run cat` in `windows` to update the Windows app.
 
-貓沒有用任何圖片。每一隻都是一副小小的立體骨架，即時畫成平面的剪影，所以可以轉向任何角度。叫聲也是程式即時合成的。
+The cats use no image files. Each one is a small 3D skeleton drawn live as a flat silhouette, which is why it can turn in any direction. Their voices are synthesised live too.
 
-## 更新紀錄
+## Changelog
 
-- **1.5.1**：滑鼠一碰到毛線球就馬上按，也抓得到球了。修好拖著球時讓貓休息，貓回來後不追球的問題，以及拔河時貓可能定住不動的問題。
-- **1.5**：貓會對滾輪和拖東西有反應，也可以換顏色。
-- **1.4.1**：第一次公開的版本。
+- **1.5.1:** You can now grab the ball even if you click the moment the pointer reaches it. Fixed cats ignoring the ball if they were sent to rest while you were dragging it, and a cat sometimes freezing during a tug-of-war.
+- **1.5:** Cats react to scrolling and dragging, and you can change their colours.
+- **1.4.1:** First public version.
 
-## 來源
+## Credits
 
-靈感來自 Bitan 的 [Cat cursor](http://catcursor.space/)。這裡的貓、動畫和程式碼都是重新製作的，與原作者無關。
+Inspired by [Cat cursor](http://catcursor.space/) by Bitan. The cats, animations and code here were all made from scratch, and this project is not affiliated with the original author.
 
-字型是 [Huninn 粉圓](https://github.com/justfont/Huninn)，採用 [SIL Open Font License 1.1](windows/app/huninn-OFL.txt)。
+The font is [Huninn](https://github.com/justfont/Huninn), used under the [SIL Open Font License 1.1](windows/app/huninn-OFL.txt).
