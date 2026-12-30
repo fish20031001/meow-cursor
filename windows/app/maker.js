@@ -10,12 +10,15 @@ const SETS={ears:[['own','As born'],['point','Pointy'],['round','Round'],['fold'
  hat:[['','None'],['bow','Bow','#ff5c7a'],['party','Party hat','#5b8def'],['crown','Crown','#ffc52e'],['beanie','Beanie','#3f86c9'],['daisy','Flower','#ff8fb0'],['sprout','Sprout','#5fae3c'],['egg','Fried egg','#ffb21f'],['straw','Straw hat','#e8364f']],
  neck:[['','None'],['bell','Bell','#e8364f'],['scarf','Scarf','#e8364f'],['tie','Bow tie','#3b6fd6'],['bandana','Bandana','#e8364f']],
  specs:[['','None'],['round','Glasses','#3b6fd6'],['shades','Shades','#ff5c7a'],['patch','Eye patch','#3a3640'],['tache','Mustache','#5a3a24']],
- back:[['','None'],['knit','Sweater','#e2574c'],['cape','Cape','#d8343f'],['wings','Wings','#ffd86b'],['pack','Backpack','#3f9e8f']]};
+ back:[['','None'],['knit','Sweater','#e2574c'],['tang','Festive jacket','#dc2b35'],['cape','Cape','#d8343f'],['wings','Wings','#ffd86b'],['pack','Backpack','#3f9e8f']]};
 SETS.tip=[['','None']];const SLOTS=['hat','neck','specs','back','tip'];for(const s of SLOTS)for(const k in cat.wear[s])SETS[s].push([k,cat.wear[s][k].n,cat.wear[s][k].c]);
 const POSES=[['sit','Sit'],['walk','Walk'],['run','Run'],['meow','Meow'],['roll','Roll'],['groom','Groom'],['nap','Nap']];
 root.className='mk';root.innerHTML=`<section class="mk-stage" aria-label="Your cat"><header><h2>${o.title}</h2><p>${o.hint}</p></header><canvas class="mk-big" id="mk-big" role="img" aria-label="Preview of your cat"></canvas>
-<div><div class="mk-bar" id="mk-poses" role="group" aria-label="What the big cat is doing"></div><div class="mk-bar"><button class="hot" id="mk-dice">Surprise me</button><button id="mk-undo" disabled>Undo</button><button id="mk-clear">Start over</button></div></div></section>
-<div class="mk-panel" id="mk-panel" tabindex="-1">${[['cat','Cat','<div class="mk-tint" id="mk-tint"></div>'],['shape','Body','<div class="mk-sl" id="mk-sliders"></div>'],['ears','Ears'],['face','Face'],['hat','On the head'],['neck','Around the neck'],['specs','On the nose'],['back','On the back'],['tip','On the tail']].map(([k,l,x])=>`<section><div class="mk-head"><h3>${l}</h3>${SLOTS.includes(k)?`<label>Color<input type="color" id="mk-${k}c" aria-label="${l}: color"></label>`:''}</div><div class="mk-grid" id="mk-g-${k}" role="group" aria-label="${l}"></div>${x||''}</section>`).join('')}</div>`;
+<div><div class="mk-bar" id="mk-poses" role="group" aria-label="What the big cat is doing"></div><div class="mk-bar"><button class="mk-go" id="mk-share">Share this cat</button><button class="hot" id="mk-dice">Surprise me</button><button id="mk-undo" disabled>Undo</button><button id="mk-clear">Start over</button></div></div></section>
+<div class="mk-panel" id="mk-panel" tabindex="-1">${[['cat','Cat','<div class="mk-tint" id="mk-tint"></div>'],['shape','Body','<div class="mk-sl" id="mk-sliders"></div>'],['ears','Ears'],['face','Face'],['hat','On the head'],['neck','Around the neck'],['specs','On the nose'],['back','On the back'],['tip','On the tail']].map(([k,l,x])=>`<section><div class="mk-head"><h3>${l}</h3>${SLOTS.includes(k)?`<label>Color<input type="color" id="mk-${k}c" aria-label="${l}: color"></label>`:''}</div><div class="mk-grid" id="mk-g-${k}" role="group" aria-label="${l}"></div>${x||''}</section>`).join('')}</div>
+<dialog class="mk-share" id="mk-sheet" aria-labelledby="mk-sh"><img id="mk-card" alt=""><div class="mk-side"><h3 id="mk-sh" tabindex="-1" autofocus>Share this cat</h3><label for="mk-name">Its name (optional)<input type="text" id="mk-name" maxlength="32" autocomplete="off" spellcheck="false" placeholder="My cat"></label>
+<div class="mk-dots" id="mk-dots" role="group" aria-label="Card color and pose">${[['Mint','#8fd6bd'],['Sun','#ffd23f'],['Pink','#ff9db0'],['Sky','#8cc8f5'],['Cream','#fff0cf'],['Night','#35313f']].map(([n,c])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('')}<button class="mk-pose">Change pose</button></div>
+<div class="mk-acts"><button class="hot" id="mk-send" hidden>Share…</button><button class="hot" id="mk-link">Copy link</button><button id="mk-save">Save picture</button></div><p class="mk-note" id="mk-note" aria-live="polite"></p><button class="mk-shut" id="mk-shut">Back to dressing up</button></div></dialog>`;
 const $=i=>document.getElementById('mk-'+i),st={pick:o.pick,look:o.look||{},tint:o.tint||{},pose:'sit'},small=()=>innerWidth<=820;
 if(!cat.all[st.pick])st.pick='orange';
 const look=()=>({...cat.look0,...st.look[st.pick]}),press=(b,v)=>b.setAttribute('aria-pressed',!!v);
@@ -72,8 +75,66 @@ function show(t){cat.portrait(big,st.pose,t,st.pick,turn,S,null,look())}
 let run=false;function loop(n){if(!run)return;turn+=(goal-turn)*.2;show(calm?1:(n-t0)/1000+.01);requestAnimationFrame(loop)}
 // turn the big cat so the new thing can be seen
 function aim(s){if(calm)return;if(s=='back'||s=='tip'){goal=.45;if(st.pose!='walk'){st.pose='walk';t0=performance.now()}}else if(s!='ears'){goal=1.05;if(st.pose=='nap'||st.pose=='roll'||st.pose=='run')st.pose='sit'}}
+// ---------- sharing: the whole cat is written into the link, so no server is needed ----------
+// cat-<check>-<coat>-<8 sliders>-<parts>. Parts: e ears, f face, h n s b t things worn + colour, c fur colours, 0 name (always last).
+// Things are written by name, never by number, so old links keep working when the list grows; what a page doesn't know is left off.
+const HOME='https://fish20031001.github.io/meow-cursor/',SITE='fish20031001.github.io/meow-cursor',DIG='0123456789abcdefghijklmnopqrstuvwxyzABCDE',WORN={h:'hat',n:'neck',s:'specs',b:'back',t:'tip'},HEX=/^[0-9a-f]{6}$/i;
+const sum=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h.toString(36).padStart(2,'0')};
+const tidy=s=>[...String(s).normalize().replace(/[\p{Cc}\p{Co}\p{Cs}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/gu,'').replace(/\s+/g,' ').trimStart()].slice(0,16).join('');
+function write(k,name){const v={...cat.look0,...st.look[k]},d=st.tint[k]||{},a=[k,SL.map(([s])=>DIG[Math.round((Math.max(-1,Math.min(1,+v[s]||0))+1)*20)]).join('')];
+  if(v.ears!='own')a.push('e'+v.ears);if(v.face!='own')a.push('f'+v.face);
+  for(const s in WORN)if(v[WORN[s]])a.push(s+v[WORN[s]]+v[WORN[s]+'c'].slice(1));
+  for(const[p]of cat.all[k].parts)if(HEX.test((d[p]||'').slice(1)))a.push('c'+p+d[p].slice(1));
+  if(name)a.push('0'+btoa(String.fromCharCode(...new TextEncoder().encode(name))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
+  const s=a.join('-');return'cat-'+sum(s)+'-'+s}
+// a cat from a link, or null. Everything in it is checked, since anybody can write a link
+function read(hash){try{const m=/^#?cat-(\w\w)-(.+)$/.exec(hash);if(!m||sum(m[2])!=m[1])return null;
+  const n=m[2].split('-'),k=n.shift(),sl=n.shift()||'',i=n.findIndex(q=>q[0]=='0'),code=i<0?'':n.splice(i).join('-').slice(1);if(!Object.hasOwn(cat.all,k)||sl.length!=SL.length)return null;
+  const look={},tint={},has=(s,id)=>SETS[s].some(q=>q[0]==id);let name='';
+  SL.forEach(([s],j)=>{const x=DIG.indexOf(sl[j]);if(x>=0)look[s]=+(x/20-1).toFixed(2)});
+  for(const q of n){const t=q[0],id=q.slice(1),c=q.slice(-6),w=q.slice(1,-6);if(t=='e'&&has('ears',id))look.ears=id;else if(t=='f'&&has('face',id))look.face=id;
+    else if(HEX.test(c)&&Object.hasOwn(WORN,t)&&has(WORN[t],w)){look[WORN[t]]=w;look[WORN[t]+'c']='#'+c.toLowerCase()}
+    else if(HEX.test(c)&&t=='c'&&cat.all[k].parts.some(p=>p[0]==w))tint[w]='#'+c.toLowerCase()}
+  if(code)name=tidy(new TextDecoder().decode(Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))).trim();
+  return{pick:k,look,tint,name}}catch(e){return null}}
+const link=()=>(location.protocol=='https:'&&!self.claude?location.href.split(/[?#]/)[0]:HOME)+'#'+write(st.pick,name());
+// the picture: the cat as it stands on the stage, under its name in letters it has already bumped into
+const BGS=[['Mint','#8fd6bd'],['Sun','#ffd23f'],['Pink','#ff9db0'],['Sky','#8cc8f5'],['Cream','#fff0cf'],['Night','#35313f']],STILL={sit:1,walk:.2,run:.02,meow:.6,roll:1.2,groom:1.5,nap:1};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),shade=(h,u)=>'rgb('+rgb(h).map(x=>Math.round(x*u))+')';
+let names={},bg='',bgOf='',file=null,url='',turnNo=0;try{names=JSON.parse(localStorage.getItem('meow-cursor-names'))||{}}catch(e){}
+const name=()=>$('name').value.trim();
+const bits=s=>/[\u0590-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s)?[s]:self.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):[...s];
+function backdrop(){const f=rgb((st.tint[st.pick]||{}).b||cat.all[st.pick].parts.find(p=>p[0]=='b')[2]),far=h=>{const c=rgb(h);return Math.hypot((c[0]-f[0])*.8,c[1]-f[1],(c[2]-f[2])*.8)};return BGS.slice(0,4).sort((a,b)=>far(b[1])-far(a[1]))[0][1]}
+function poster(cv){const W=1080,H=1350,g=cv.getContext('2d'),dark=bg=='#35313f',ink=dark?'#fff6e4':'#222026',font=z=>`${z}px Huninn,"Segoe UI","Microsoft JhengHei",sans-serif`;cv.width=W;cv.height=H;
+  g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=dark?'#28252f':shade(bg,.9);g.fillRect(0,960,W,H-960);g.fillStyle=ink;g.textBaseline='middle';
+  // name
+  const l=bits(name()||'My cat');g.font=font(200);const w=l.map(x=>g.measureText(x).width),z=Math.min(290,200*930/w.reduce((a,b)=>a+b)),r=z/200;g.font=font(z);g.textAlign='center';
+  let x=W/2-w.reduce((a,b)=>a+b)*r/2;l.forEach((c,i)=>{const fell=l.length>2&&i==l.length-1;g.save();g.translate(x+w[i]*r/2+(fell?z*.05:0),205+[-.03,.035,-.015,.03][i%4]*z+(fell?z*.05:0));g.rotate(fell?.3:l.length>1?[-.05,.04,-.02,.06][i%4]:0);g.fillText(c,0,0);g.restore();x+=w[i]*r});
+  // cat: measured first, so that a tall one with a balloon fits as well as a flat one
+  const t=document.createElement('canvas'),pose=st.pose,shot=s=>{t.width=250*s;t.height=240*s;cat.portrait(t,pose,STILL[pose],st.pick,goal==1.05&&(pose=='walk'||pose=='run')?.55:goal,s,null,look());return t};shot(2);
+  const d=t.getContext('2d',{willReadFrequently:true}).getImageData(0,0,500,480).data;let a=500,b=480,e=0,f=0;for(let y=0;y<480;y++)for(let x=0;x<500;x++)if(d[(y*500+x)*4+3]>60){if(x<a)a=x;if(x>e)e=x;if(y<b)b=y;if(y>f)f=y}
+  a/=2;b/=2;e=(e+1)/2;f=(f+1)/2;const s=Math.min(930/(e-a),750/(f-b),8.5);g.drawImage(shot(s),W/2-(a+e)/2*s,1100-f*s);
+  // words
+  const fit=(q,z,y)=>{g.font=font(z);const m=g.measureText(q).width;if(m>960)g.font=font(z*960/m);g.fillText(q,W/2,y)};g.fillStyle=ink;fit(cat.all[st.pick].n+': '+cat.all[st.pick].d,44,1178);fit('Make your own at '+SITE,36,1262)}
+const say=s=>$('note').textContent=s,TIP='Post the picture and the link together. The link opens your cat, but its preview only shows the general Meow Cursor picture.';
+async function print(){const my=++turnNo,need=(name()||'My cat')+'aM',F='200px Huninn';for(const b of $('dots').children)if(b.dataset.c)press(b,b.dataset.c==bg);
+  ink(my);if(!document.fonts.check(F,need)){try{await document.fonts.load(F,need)}catch(e){}if(my==turnNo)ink(my)}}
+function ink(my){const cv=document.createElement('canvas');poster(cv);
+  // not toBlob: it waits for a quiet moment, which a page full of running cats may not have
+  const b=new Blob([Uint8Array.from(atob(cv.toDataURL('image/png').split(',')[1]),c=>c.charCodeAt(0))],{type:'image/png'});file=new File([b],(name().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'my-cat')+'.png',{type:'image/png'});URL.revokeObjectURL(url);url=URL.createObjectURL(b);const i=$('card');i.src=url;i.alt=`Picture card of ${name()||'your cat'}: ${cat.all[st.pick].n}`;
+    $('send').hidden=!!self.claude||!(navigator.canShare&&navigator.canShare({files:[file]}))}
+let saver=self.claude&&self.claude.use?self.claude.use('downloads'):null;if(saver){$('save').hidden=true;saver.then(v=>{saver=v;$('save').hidden=!v},()=>{})}
+$('share').onclick=()=>{$('name').value=names[st.pick]||o.nameOf&&o.nameOf(st.pick)||'';if(bgOf!=st.pick||!bg){bgOf=st.pick;bg=backdrop()}say(TIP);$('card').removeAttribute('src');$('sheet').showModal();print()};
+$('shut').onclick=()=>$('sheet').close();$('sheet').addEventListener('click',e=>{if(e.target==$('sheet'))$('sheet').close()});
+let typed=0;$('name').addEventListener('input',e=>{const v=tidy(e.target.value);if(v!=e.target.value&&!e.isComposing)e.target.value=v;names[st.pick]=name();try{localStorage.setItem('meow-cursor-names',JSON.stringify(names))}catch(e){}clearTimeout(typed);typed=setTimeout(print,180)});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)bg=b.dataset.c;else{st.pose=POSES[(POSES.findIndex(p=>p[0]==st.pose)+1)%POSES.length][0];t0=performance.now();for(const q of $('poses').children)press(q,q.dataset.k==st.pose);if(calm)show(1)}print()});
+$('link').onclick=async()=>{const u=link();try{await navigator.clipboard.writeText(u);say('Link copied. Whoever opens it meets your cat.')}catch(e){const n=$('note');n.textContent=u;getSelection().selectAllChildren(n)}};
+$('save').onclick=async()=>{if(!file)return;try{if(saver)await saver.save({filename:file.name,data:file});else{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}say('Picture saved. Copy the link to post with it.')}catch(e){say('The picture was not saved. You can also right-click it, or press and hold.')}};
+$('send').onclick=async()=>{if(!file)return;try{await navigator.share({files:[file],text:`Meet ${name()||'my cat'}! ${link()}`})}catch(e){if(e.name!='AbortError')say('Sharing did not open here. Save the picture and copy the link.')}};
 if(document.fonts)document.fonts.ready.then(later);size();sync(1);if(calm)show(1);
-return{stage:big.parentNode,panel:$('panel'),
+return{stage:big.parentNode,panel:$('panel'),read,bits,
+  // take over a cat from a link; Undo brings back what was there
+  adopt(q){mark();st.pick=q.pick;st.look={...st.look,[q.pick]:q.look};const{[q.pick]:_,...t}=st.tint;st.tint=Object.keys(q.tint).length?{...t,[q.pick]:q.tint}:t;sync()},
   // only drawn while it can be seen
   seen(v){if(v&&!awake){awake=true;later()}if(v&&!run&&!calm){run=true;size();requestAnimationFrame(loop)}else if(!v)run=false},
   // somebody else changed something: show it here too

@@ -1,4 +1,7 @@
-/* 只回答三件事：滑鼠主鍵現在是不是按著、滾輪轉了多少，以及游標所在的螢幕是不是被全螢幕視窗佔滿。
+/* 只回答五件事：滑鼠主鍵現在是不是按著、滾輪轉了多少、游標所在的螢幕是不是被全螢幕視窗佔滿，
+   游標現在是不是文字用的 I 形，以及系統上一次收到輸入（滑鼠或鍵盤，不分是哪一種）是什麼時候。
+   最後兩件事用來讓貓不擋字：滑鼠沒動、也沒按鍵或滾動，卻一直有新的輸入，就當作正在打字。
+   只拿得到時間，拿不到按了什麼鍵、打了什麼字，也不看游標底下的文字。
    全螢幕只看視窗的大小、樣式和所屬程式的檔名（用來排除開始功能表、截圖工具等系統畫面），不看標題或內容。
    滾輪要靠低階滑鼠掛鉤才看得到；它只把轉動量加總，其他訊息原封不動放行，不看位置、不讀鍵盤、不記錄任何東西。
    build: x86_64-w64-mingw32-gcc -O2 -s -shared -static-libgcc -o app/button.node native/button.c -luser32 -ldwmapi */
@@ -75,6 +78,23 @@ static val_t down(env_t env, void *info) {
   return r;
 }
 
+/* ---- is the pointer shaped like a text cursor right now; only its shape, never what is under it ---- */
+static val_t onText(env_t env, void *info) {
+  (void)info;
+  val_t r = NULL;
+  CURSORINFO c = {.cbSize = sizeof c};
+  mkbool(env, GetCursorInfo(&c) && (c.flags & CURSOR_SHOWING) && c.hCursor && c.hCursor == LoadCursorW(NULL, (LPCWSTR)IDC_IBEAM), &r);
+  return r;
+}
+/* ---- when Windows last got any input at all. A time and nothing else: not which device, not which key ---- */
+static val_t lastInput(env_t env, void *info) {
+  (void)info;
+  val_t r = NULL;
+  LASTINPUTINFO l = {.cbSize = sizeof l};
+  mkint(env, GetLastInputInfo(&l) ? (int32_t)l.dwTime : 0, &r);
+  return r;
+}
+
 /* ---- is a full-screen window (video, game, slide show) in front on the pointer's screen ---- */
 #define CLOAKED 14 /* DWMWA_CLOAKED */
 typedef struct { HMONITOR mon; RECT area; bool full; } look_t;
@@ -143,8 +163,8 @@ __declspec(dllexport) val_t napi_register_module_v1(env_t env, val_t exports) {
   mkint = (mkint_t)(void *)GetProcAddress(host, "napi_create_int32");
   setprop_t setprop = (setprop_t)(void *)GetProcAddress(host, "napi_set_named_property");
   if (!mkfn || !mkbool || !mkint || !setprop) return exports;
-  static const struct { const char *name; cb_t fn; } all[] = {{"isDown", down}, {"wheel", wheel}, {"wheelOn", wheelOn}, {"wheelOff", wheelOff}, {"full", full}};
-  for (int i = 0; i < 5; i++) {
+  static const struct { const char *name; cb_t fn; } all[] = {{"isDown", down}, {"wheel", wheel}, {"wheelOn", wheelOn}, {"wheelOff", wheelOff}, {"full", full}, {"onText", onText}, {"lastInput", lastInput}};
+  for (int i = 0; i < 7; i++) {
     val_t fn = NULL;
     if (mkfn(env, all[i].name, (size_t)-1, all[i].fn, NULL, &fn) == 0) setprop(env, exports, all[i].name, fn);
   }

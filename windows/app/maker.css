@@ -16,3 +16,14 @@
 .mk-tint{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.mk-tint label,.mk-head label{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
 .mk input[type=color]{width:40px;height:40px;padding:0;border:3px solid var(--tile);border-radius:50%;background:none;cursor:pointer;flex:none}.mk input[type=color]::-webkit-color-swatch-wrapper{padding:0}.mk input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}.mk input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 @media(max-width:820px){.mk{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}.mk-stage{position:sticky;top:0;height:50svh;min-height:330px;padding:12px 14px;z-index:2}.mk-stage header p{display:none}.mk-panel{overflow:visible}.mk h2{font-size:24px}.mk-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px;pointer-events:auto}.mk-bar button{flex:none}.mk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mk-grid canvas{width:64px;height:64px}}
+.mk .mk-bar .mk-go{background:var(--coal);color:#fff6e4}
+.mk-share{width:min(880px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);border:0;border-radius:30px;padding:26px;background:var(--bg);color:var(--ink);overflow:auto}.mk-share::backdrop{background:#222026b8}
+.mk-share[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 30px;align-items:center}
+.mk-share img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;border-radius:20px;background:var(--tile)}
+.mk-side{display:grid;gap:16px;align-content:center}.mk-side h3{font-size:clamp(26px,3.2vw,36px);line-height:1.1}.mk-side>label{display:grid;gap:4px;font-size:15px}
+.mk-side input[type=text]{font:inherit;font-size:19px;color:inherit;min-height:50px;width:100%;padding:8px 16px;border:0;border-radius:16px;background:var(--tile)}
+.mk-side h3:focus{outline:0}.mk-dots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mk .mk-dots button{width:44px;height:44px;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--tile)}.mk .mk-dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
+.mk .mk-dots .mk-pose,.mk .mk-acts button{min-height:48px;padding:8px 20px;border-radius:18px;background:var(--tile);font-size:17px}.mk .mk-dots .mk-pose{width:auto;height:auto;min-height:44px;border:0;box-shadow:none;font-size:16px}
+.mk-acts{display:flex;flex-wrap:wrap;gap:8px}.mk .mk-acts button{flex:1 1 40%}.mk .mk-acts .hot{background:var(--pink);color:var(--coal)}.mk .mk-share button[hidden]{display:none}
+.mk .mk-note{font-size:15px;line-height:1.5}.mk .mk-shut{justify-self:start;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.mk-share{padding:16px;border-radius:24px}.mk-share[open]{grid-template-columns:minmax(0,1fr);gap:14px}.mk-share img{width:auto;height:min(44svh,440px);margin:auto}.mk-side{gap:12px}}

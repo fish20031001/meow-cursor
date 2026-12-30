@@ -3,7 +3,7 @@ let s=null,room=null,late=0,next=null,size=1;
 const push=()=>{late=0;meow.send('change',next)};
 meow.on('state',n=>{s=n;size=n.size;
   if(!room){cat.set({tint:n.tint,look:n.look});
-    room=catMaker(document.getElementById('make'),{cat,pick:n.pick||n.coats[0],look:n.look,tint:n.tint,title:'Make your own cat',hint:'Drag the big cat to turn it. Every cat you change comes out on your desktop.',
+    room=catMaker(document.getElementById('make'),{cat,nameOf:k=>s.names[k],pick:n.pick||n.coats[0],look:n.look,tint:n.tint,title:'Make your own cat',hint:'Drag the big cat to turn it. Every cat you change comes out on your desktop.',
       save(k,look,tint){cat.set({tint,look});next={look,tint,coats:s.coats.includes(k)?s.coats:[...s.coats,k]};if(!late)late=setTimeout(push,120)}});
     const see=()=>room.seen(!document.hidden);document.addEventListener('visibilitychange',see);see();return}
   if(late){if(n.pick)room.update({pick:n.pick});return}

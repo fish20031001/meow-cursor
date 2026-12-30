@@ -14,6 +14,9 @@ Cats that chase your mouse pointer. They live on your Windows desktop, fight ove
 - [Expressions 表情](#expressions-表情)
 - [Colors 換顏色](#colors-換顏色)
 - [Dress up your cats 捏貓和裝扮](#dress-up-your-cats-捏貓和裝扮)
+- [Living with them 跟貓一起生活](#living-with-them-跟貓一起生活)
+- [New Year party 跨年派對](#new-year-party-跨年派對)
+- [Share your cat 分享你捏的貓](#share-your-cat-分享你捏的貓)
 - [Windows app 桌面版](#windows-app-桌面版)
 - [Web version 網頁版](#web-version-網頁版)
 - [Build it yourself 自己打包](#build-it-yourself-自己打包)
@@ -121,7 +124,7 @@ Give each of the 12 cats its own look. On Windows, press Dress up the cats in th
 
 - **Body:** tall or short, chubby or skinny, long or compact, cute or ugly, plus head, ear and tail size. Pick a preset or move the sliders.<br>**體型**：高矮、胖瘦、長短、可愛或醜，還有頭、耳朵和尾巴的大小。可以選現成的，也可以自己拉。
 - **Ears and face:** pointy, round, folded or one-down ears, and grumpy, sleepy, blep or fanged faces.<br>**耳朵和臉**：尖耳、圓耳、摺耳、單邊垂耳，還有臭臉、想睡、吐舌頭和露尖牙。
-- **52 accessories** for the head, face, neck, back and tail, such as a frog hat, bubble tea, heart glasses, a turtle shell, salmon sushi and a jetpack. You can change their colors.<br>**52 種飾品**：戴在頭上、臉上、脖子、背上和尾巴，例如青蛙帽、珍珠奶茶、愛心眼鏡、龜殼、鮭魚壽司和噴射背包，顏色也能改。
+- **54 accessories** for the head, face, neck, back and tail, such as a frog hat, bubble tea, heart glasses, a turtle shell, salmon sushi and a jetpack. You can change their colors.<br>**54 種飾品**：戴在頭上、臉上、脖子、背上和尾巴，例如青蛙帽、珍珠奶茶、愛心眼鏡、龜殼、鮭魚壽司和噴射背包，顏色也能改。
 - **Surprise me** makes a random outfit, and **Undo** and **Start over** take it back.<br>**Surprise me** 隨機搭配，**Undo** 回到上一步，**Start over** 重新來過。
 
 ![The dress-up window / 捏貓視窗](docs/dress-up-window.png)
@@ -129,6 +132,40 @@ Give each of the 12 cats its own look. On Windows, press Dress up the cats in th
 Drag the big cat to turn it around. Every cat you change comes out by itself, and your designs are saved on your own computer.
 
 拖著大貓可以轉方向看。改過的貓會自動跑出來，造型只存在你自己的電腦裡。
+
+## Living with them 跟貓一起生活
+
+![Red jackets, a named cat, a cardboard box and cats asleep during focus time / 紅外套、取了名字的貓、紙箱、專心時間睡著的貓](docs/life.png)
+
+- **Names and friendship:** name each cat, then stroke it by moving the pointer slowly back and forth over it. It grows fonder of you over the days and sits closer. Leave it for three days and it sulks until you stroke it a few times.<br>**取名字和養感情**：可以幫每隻貓取名字。用游標在牠身上慢慢來回摸，愛心會一天天增加，牠也會坐得更近。三天沒摸牠會生氣，多摸幾次就和好。
+- **Out of your way:** cats step aside when the pointer rests on text or while you type.<br>**不擋字**：游標停在文字上，或你在打字時，貓會讓到旁邊。
+- **Focus time:** pick 15, 25 or 50 minutes. The cats sleep in a corner, then run over and tell you to take a break.<br>**陪你專心**：可選 15、25 或 50 分鐘。貓會睡在角落，時間到就跑來叫你休息。
+- **Little surprises:** now and then a cat brings a present, chases a butterfly or climbs into a cardboard box.<br>**小意外**：偶爾會叼禮物來、追蝴蝶，或鑽進紙箱。
+- **Bedtime reminders:** after midnight a cat yawns and tells you to go to bed.<br>**催你睡覺**：半夜會打哈欠，叫你去睡。
+
+On the web page these are under Make friends. On Windows they are in the settings window. Keep clear of text, Little surprises and Bedtime reminders can each be turned off.
+
+網頁版在「Make friends」，桌面版在設定視窗。不擋字、小意外和催睡都可以各自關掉。
+
+## New Year party 跨年派對
+
+![Cats in party hats under fireworks, with a countdown / 戴派對帽的貓、煙火和倒數](docs/newyear.png)
+
+From December 26 to January 3 the cats put on party hats. There is a countdown for the last ten seconds and a firework show at midnight, paw prints and cat faces included. On the web page it also turns to night, and clicking the sky sends up a firework. On Windows, press Fireworks in the settings window. New Year party turns it all off.
+
+Around Lunar New Year, from three days before to a week after, they wear red jackets instead. You can also put one on any day: it is called Festive jacket in the dress-up window.
+
+每年 12 月 26 日到 1 月 3 日，貓會戴上派對帽。跨年前最後十秒會倒數，午夜放一場煙火秀，還有貓掌和貓臉的形狀。網頁版會變成夜晚，點一下天空就放煙火；桌面版在設定視窗按「Fireworks」。不想要的話，關掉「New Year party」。
+
+農曆過年前三天到初八，牠們會改穿紅外套。平常想穿的話，捏貓視窗裡有「Festive jacket」可以選。
+
+## Share your cat 分享你捏的貓
+
+![The share window with a picture card / 分享視窗和圖卡](docs/share.png)
+
+In the dress-up window, or under Dress up on the web page, make a cat and press Share this cat. You can name it, save a picture card and copy a link. Whoever opens the link meets that very cat. The whole cat, name included, is written in the link itself, so nothing is uploaded.
+
+在捏貓視窗（網頁版是「Dress up」）捏好貓，再按「Share this cat」。可以幫牠取名字、存成圖卡、複製連結。別人打開連結，就會看到你捏的那隻貓。貓的樣子和名字都寫在連結裡，不會上傳到任何地方。
 
 ## Windows app 桌面版
 
@@ -154,6 +191,12 @@ Click the cat icon in the notification area at the bottom right to open the sett
 | Cats<br>貓 | the 12 portraits<br>12 個頭像 | Click to choose who comes out, from 1 to 12 cats<br>點頭像選誰上場，1 到 12 隻都可以 |
 | Colors<br>顏色 | the round swatches at the top<br>最上面的圓形色塊 | Change the colors of the cat shown. Next cat moves on to another one<br>改目前這隻貓的顏色，按「Next cat」改別隻 |
 | Dress up<br>捏貓和裝扮 | Dress up the cats | Opens the window where you change body shapes and accessories<br>打開捏貓視窗，改體型和飾品 |
+| Name<br>名字 | the box under the title<br>標題下面的輸入框 | Name the cat shown. The hearts are how fond it is of you<br>幫目前這隻貓取名字，旁邊的愛心是牠有多喜歡你 |
+| Holidays<br>節日 | New Year party, Fireworks | Shown around New Year. Hats or jackets on and off, and fireworks on demand<br>過年期間才會出現，開關派對帽或紅外套，也可以馬上放煙火 |
+| Focus time<br>專心時間 | 15, 25 or 50 min | The cats sleep in a corner until the time is up. Stop ends it early<br>貓睡在角落直到時間到，按「Stop」提早結束 |
+| Keep clear of text<br>不擋字 | Keep clear of text | Cats step aside while the pointer rests on text or you type. On by default<br>游標在文字上或你在打字時，貓會讓開。預設開啟 |
+| Little surprises<br>小意外 | Little surprises | Presents, butterflies and boxes. On by default<br>禮物、蝴蝶和紙箱。預設開啟 |
+| Bedtime reminders<br>催你睡覺 | Bedtime reminders | On by default<br>預設開啟 |
 | Size<br>大小 | Size | From tiny to extra large<br>從迷你到特大 |
 | Sound<br>叫聲 | Sound | Meows, purrs and hisses. Off by default<br>喵叫、呼嚕和哈氣聲，預設關閉 |
 | Ball of yarn<br>毛線球 | Yarn ball | Hide the ball if you don't want it around<br>不想看到球可以收起來 |
@@ -161,7 +204,7 @@ Click the cat icon in the notification area at the bottom right to open the sett
 | Hide in full screen<br>全螢幕時隱藏 | Hide in full screen | Cats step aside while a video, game or slide show fills the screen the pointer is on, and come back when it ends. On by default<br>影片、遊戲或簡報佔滿游標所在的螢幕時，貓會先躲起來，結束後再回來。預設開啟 |
 | Hide from screenshots<br>截圖隱藏 | Hide from screenshots | You see the cats, but screenshots and screen recordings don't. On by default. Needs Windows 10 version 2004 or later<br>你看得到貓，但截圖和螢幕錄影不會拍到。預設開啟，需要 Windows 10 2004 以上的版本 |
 | Start with Windows<br>自動啟動 | Start with Windows | Off by default<br>預設關閉 |
-| Tricks<br>表演 | Ask for a trick | 16 actions, such as a ball game, rolling, scratching and tug-of-war, on demand<br>搶球、打滾、磨爪、拔河等 16 種動作，按了馬上做 |
+| Tricks<br>表演 | Ask for a trick | 20 actions, such as a ball game, rolling, scratching and tug-of-war, on demand<br>搶球、打滾、磨爪、拔河等 20 種動作，按了馬上做 |
 | Rest<br>休息 | Rest the cats | Send the cats away for now. Call them back brings them out again<br>先讓貓離開，按「Call them back」再叫牠們出來 |
 | Quit<br>結束 | Quit Meow Cursor | Close the app completely<br>完全關閉喵標 |
 
@@ -175,18 +218,20 @@ Click the cat icon in the notification area at the bottom right to open the sett
 
 ### Privacy 隱私
 
-Meow Cursor looks at four things only:
+Meow Cursor looks at six things only:
 
-喵標只看四件事：
+喵標只看六件事：
 
 - where the pointer is<br>游標在哪裡
 - whether the main mouse button is down<br>滑鼠主鍵有沒有按著
 - how far the wheel has turned<br>滾輪轉了多少
 - whether a full-screen window covers the screen the pointer is on<br>游標所在的螢幕有沒有被全螢幕視窗佔滿
+- whether the pointer is shaped like a text cursor<br>游標是不是文字用的 I 形
+- when the computer last received any input, as a time only<br>電腦上一次收到輸入的時間，只有時間
 
-It doesn't read the keyboard or the contents of your screen, doesn't know what you are dragging or which window you are scrolling, and doesn't upload anything. Your settings stay on your computer.
+It never sees which keys you press or the contents of your screen, doesn't know what you are dragging or which window you are scrolling, and doesn't upload anything. Your settings, the cats' names and how fond they are of you stay on your computer.
 
-它不讀鍵盤輸入，不看螢幕內容，不知道你在拖什麼或捲動哪個視窗，也不會上傳任何資料。設定只存在你的電腦裡。
+它不知道你按了什麼鍵，不看螢幕內容，不知道你在拖什麼或捲動哪個視窗，也不會上傳任何資料。設定、貓的名字和感情都只存在你的電腦裡。
 
 **About the wheel:** to notice scrolling anywhere on the desktop, the app installs a low-level Windows mouse hook (`WH_MOUSE_LL`). It only adds up how far the wheel turns. It records nothing else and doesn't change what your mouse does. Antivirus software may ask about it.
 
@@ -200,6 +245,10 @@ It doesn't read the keyboard or the contents of your screen, doesn't know what y
 
 **關於全螢幕偵測：** 喵標會看那個螢幕上視窗的大小和樣式，以及佔滿螢幕的視窗屬於哪個程式檔，用來排除開始功能表之類的畫面。它不讀視窗的標題或內容，也不留紀錄。關掉「Hide in full screen」就不會再檢查。
 
+**About keeping clear of text:** about eleven times a second the app asks Windows for the shape of the pointer and the time of the last input. If new input keeps arriving while the mouse is still, it assumes you are typing and moves the cats aside. Windows answers with a shape and a time only, so the app never learns which key was pressed, what was typed, or what text is under the pointer. Turn off Keep clear of text to stop this.
+
+**關於不擋字：** 喵標每秒大約問 Windows 11 次兩件事：游標現在的形狀，以及上一次收到輸入的時間。如果滑鼠沒動，卻一直有新的輸入，就當作你在打字，讓貓移開。Windows 只會回答形狀和時間，所以程式不會知道你按了哪個鍵、打了什麼，或游標底下是什麼字。關掉「Keep clear of text」就不會再檢查。
+
 All of this code is in [`windows/native/button.c`](windows/native/button.c), so you can check it yourself.
 
 這些程式都在 [`windows/native/button.c`](windows/native/button.c)，可以自己打開來看。
@@ -211,26 +260,6 @@ All of this code is in [`windows/native/button.c`](windows/native/button.c), so 
 [Open it here](https://fish20031001.github.io/meow-cursor/) and play. There is nothing to install, and the cats are the same ones. You can also knock over the big title: the letters fall when a cat runs into them too fast or the ball hits them hard. It works on phones too, where the cats run to wherever you tap.
 
 [點這裡打開](https://fish20031001.github.io/meow-cursor/)就能玩，不用安裝。貓跟桌面版是同一群。網頁上的大標題也可以撞倒，貓跑太快或球丟太大力，字就會被打翻。手機也能玩，點哪裡牠們就衝到哪裡。
-
-### New Year party 跨年派對
-
-![Cats in party hats under fireworks, with a countdown / 戴派對帽的貓、煙火和倒數](docs/newyear.png)
-
-From December 26 to January 3 the page turns to night and the cats put on party hats. Click the sky to send up a firework, including paw prints and cat faces. A clock counts down to midnight, and a show starts when the new year does. The New Year party button turns it off.
-
-每年 12 月 26 日到 1 月 3 日，網頁會變成夜晚，貓會戴上派對帽。點一下天空就會放煙火，還有貓掌和貓臉的形狀。畫面會倒數到午夜，新年一到就放一場煙火秀。不想要的話，按「New Year party」關掉。
-
-### Share your cat 分享你捏的貓
-
-![The share window with a picture card / 分享視窗和圖卡](docs/share.png)
-
-Press Dress up, make a cat, then press Share this cat. You can name it, save a picture card and copy a link. Whoever opens the link meets that very cat. The whole cat, name included, is written in the link itself, so nothing is uploaded.
-
-按「Dress up」捏好貓，再按「Share this cat」。可以幫牠取名字、存成圖卡、複製連結。別人打開連結，就會看到你捏的那隻貓。貓的樣子和名字都寫在連結裡，不會上傳到任何地方。
-
-These two are on the web version only for now. The Windows download does not have them yet.
-
-這兩個功能目前只有網頁版有，Windows 下載版還沒有。
 
 ### Put them on your own site 放到你的網站
 
@@ -262,16 +291,12 @@ npm run dist     # build the Windows installer / 打包 Windows 安裝檔
 | `windows/app/panel.html`, `panel.js` | Settings window<br>設定視窗 |
 | `windows/app/dress.html`, `dress.js` | Dress-up window<br>捏貓視窗 |
 | `windows/app/cat.js`, `maker.js`, `maker.css` | Generated from `index.html`; please don't edit it directly<br>從 `index.html` 自動產生，請不要直接改 |
-| `windows/native/button.c` | Reads the main mouse button and the wheel, and spots full-screen windows<br>讀取滑鼠主鍵和滾輪，偵測全螢幕視窗 |
+| `windows/native/button.c` | Reads the main mouse button and the wheel, spots full-screen windows, and asks for the pointer shape and last input time<br>讀取滑鼠主鍵和滾輪，偵測全螢幕視窗，查詢游標形狀和上次輸入的時間 |
 | `windows/tools/` | Tools that generate the files above and the icons, and a check for the accessory list (`npm test`)<br>產生上面那些檔案和圖示的工具，還有檢查飾品清單的測試（`npm test`） |
 
 To change the cats, edit `COATS` (colors), `BUILD` (body shape) and `TEMPER` (personality) in `index.html`, then run `npm run cat` in `windows` to update the Windows app.
 
 想改貓的話，改 `index.html` 裡的 `COATS`（花色）、`BUILD`（體型）和 `TEMPER`（個性），再到 `windows` 執行 `npm run cat`，桌面版就會跟著更新。
-
-Right now `index.html` is one version ahead of the Windows app (1.10 and 1.9), so running that command also brings in features the app does not support yet.
-
-目前 `index.html` 比桌面版新一版（1.10 和 1.9），現在執行這個指令，會帶入桌面版還沒支援的功能。
 
 The cats use no image files. Each one is a small 3D skeleton drawn live as a flat silhouette, which is why it can turn in any direction. Their voices are synthesized live too.
 
@@ -285,7 +310,8 @@ Ideas, bugs, or a cat you would like to see? Comments are very welcome: [leave m
 
 ## Changelog 更新紀錄
 
-- **1.10 (web only):** A New Year party with hats, fireworks and a countdown, and a link and picture card to share your own cat.<br>**1.10（只有網頁版）**：跨年派對帽、煙火和倒數，還可以用連結和圖卡分享自己捏的貓。
+- **1.11:** Name your cats and win them over, focus time, cats that keep clear of text, Lunar New Year jackets, bedtime reminders and little surprises. Windows also gets everything from 1.10.<br>**1.11**：可以取名字和養感情、專心時間、不擋字、農曆年紅外套、催你睡覺和小意外。桌面版也補上 1.10 的所有功能。
+- **1.10 (first on the web):** A New Year party with hats, fireworks and a countdown, and a link and picture card to share your own cat.<br>**1.10（先在網頁版推出）**：跨年派對帽、煙火和倒數，還可以用連結和圖卡分享自己捏的貓。
 - **1.9:** Reshape your cats and dress them up with 52 accessories, on the web and on Windows.<br>**1.9**：可以自己捏貓的體型，還有 52 種飾品，網頁版和桌面版都有。
 - **1.8:** On Windows, cats step aside while a video, game or slide show is in full screen, then come back.<br>**1.8**：桌面版在影片、遊戲或簡報全螢幕時，貓會自動躲起來，結束後再回來。
 - **1.7:** The whole interface is now in English, on the web and on Windows. Cats keep much closer to the pointer, and having many of them out at once is smoother.<br>**1.7**：網頁版和桌面版的介面都改成英文。貓跟游標跟得更緊，同時養很多隻也更順。
