@@ -1,18 +1,18 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>喵標</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Meow Cursor</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline'">
 <style>
 @font-face{font-family:Huninn;src:url(huninn.woff2)}
 :root{color-scheme:light dark;--bg:light-dark(#fffaf0,#24222c);--ink:light-dark(#222026,#fff6e4);--cell:light-dark(#f1eadb,#3d3946);--sun:#ffd23f;--coal:#222026;--pink:#ff5c7a}
 *{box-sizing:border-box}html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Huninn,"Microsoft JhengHei UI","Microsoft JhengHei",sans-serif;user-select:none;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Huninn,"Segoe UI",sans-serif;user-select:none;display:flex;flex-direction:column;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:var(--cell);padding:0;cursor:pointer;border-radius:16px;min-height:44px}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 header{background:var(--sun);color:var(--coal);height:188px;flex:none;position:relative;overflow:hidden}
-h1{margin:0;font-weight:400;font-size:52px;line-height:1.1;position:absolute;left:28px;top:22px}
+h1{margin:0;font-weight:400;font-size:40px;line-height:1.1;position:absolute;left:28px;top:30px}
 header p{margin:0;position:absolute;left:30px;top:88px}
 #show{position:absolute;right:-36px;bottom:-52px;pointer-events:none;width:350px;height:336px}
-#tint{position:absolute;left:28px;top:128px;display:flex;gap:10px;align-items:center;font-size:15px}#tint label{gap:7px}
-#tint button,#next{min-height:36px;padding:0 12px;border-radius:12px;background:#ffffff8c;font-size:15px}#next{position:absolute;left:160px;top:34px}#tint button[hidden],#next[hidden]{display:none}
+#tint{position:absolute;left:28px;top:128px;display:flex;gap:9px;align-items:center;font-size:15px;z-index:1}#tint label{gap:5px}#tint input{width:32px;height:32px}
+#tint button,#next{min-height:36px;padding:0 12px;border-radius:12px;background:#ffffff8c;font-size:15px}#next{position:absolute;left:292px;top:34px}#tint button[hidden],#next[hidden]{display:none}
 input[type=color]{flex:none;width:36px;height:36px;padding:0;border:3px solid #fff;border-radius:50%;background:none;cursor:pointer}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
 header :focus-visible{outline-color:var(--coal)}
 main{padding:18px 28px 12px;display:grid;gap:12px;align-content:start;flex:1;min-height:0;overflow:auto}
@@ -27,12 +27,12 @@ footer{flex:none;padding:8px 28px 20px;font-size:14px}
 footer div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:16px}
 #rest{background:var(--pink);color:var(--coal)}
 </style></head><body>
-<header><h1>喵標</h1><p id="who" aria-live="polite"></p><button id="next">換下一隻</button><div id="tint" role="group" aria-label="換顏色"></div><canvas id="show" width="750" height="720" aria-hidden="true"></canvas></header>
+<header><h1>Meow Cursor</h1><p id="who" aria-live="polite"></p><button id="next">Next cat</button><div id="tint" role="group" aria-label="Change colors"></div><canvas id="show" width="750" height="720" aria-hidden="true"></canvas></header>
 <main>
-<div id="coats" role="group" aria-label="哪幾隻上場"></div>
-<label>大小<input type="range" id="size" min="0.7" max="2" step="0.1"></label>
-<div class="three"><button data-t="sound">叫聲</button><button data-t="ball">毛線球</button><button data-t="react" title="捲動滾輪、拖東西時，貓會跟著動">滾輪拖曳反應</button><button data-t="noshot">截圖不拍到貓</button><button data-t="auto">開機自動啟動</button></div>
-<div><h2>叫牠們表演</h2><div class="seven" id="tricks"></div></div>
+<div id="coats" role="group" aria-label="Which cats come out"></div>
+<label>Size<input type="range" id="size" min="0.7" max="2" step="0.1"></label>
+<div class="three"><button data-t="sound">Sound</button><button data-t="ball">Yarn ball</button><button data-t="react" title="Cats react when you scroll the wheel or drag something">Scroll and drag</button><button data-t="noshot" title="Cats stay visible to you but are left out of screenshots">Hide from screenshots</button><button data-t="auto">Start with Windows</button></div>
+<div><h2>Ask for a trick</h2><div class="seven" id="tricks"></div></div>
 </main>
-<footer><span id="note"></span><div><button id="rest"></button><button id="quit">結束喵標</button></div></footer>
+<footer><span id="note"></span><div><button id="rest"></button><button id="quit">Quit Meow Cursor</button></div></footer>
 <script src="cat.js"></script><script src="panel.js"></script></body></html>

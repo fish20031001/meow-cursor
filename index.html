@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<title>喵標 貓咪游標</title>
-<meta name="description" content="A playful Traditional Chinese page where small illustrated cats chase the mouse pointer. They walk, gallop, turn in every direction, swat on click, roll on double click, scratch, jog or knead along with the scroll wheel, play tug-of-war while something is dragged, purr or get dizzy when the pointer is shaken, bat a ball of yarn, meow and nap. Huge title letters get knocked over. Visitors pick which of twelve cats join, each with its own build, gait and temper, recolour it, set size and sound, and copy code for their own site. Also known as cat cursor, cursor pet, oneko.">
+<html lang="en"><head><meta charset="utf-8">
+<title>Meow Cursor</title>
+<meta name="description" content="A playful page where small illustrated cats chase the mouse pointer. They walk, gallop, turn in every direction, swat on click, roll on double click, scratch, jog or knead along with the scroll wheel, play tug-of-war while something is dragged, purr or get dizzy when the pointer is shaken, bat a ball of yarn, meow and nap. Huge title letters get knocked over. Visitors pick which of twelve cats join, each with its own build, gait and temper, recolour it, set size and sound, and copy code for their own site. Also known as cat cursor, cursor pet, oneko.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fish20031001.github.io/meow-cursor/">
 <meta property="og:title" content="Meow Cursor 喵標">
@@ -14,13 +14,13 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffaf0,#24222c);--bg2:light-dark(#dff1e6,#1a2a2b);--dot:light-dark(#2220261c,#ffffff14);--ink:light-dark(#222026,#fff6e4);--dock:light-dark(#fff,#38353f);--cell:light-dark(#f1eee6,#4a4653);--sun:#ffd23f;--coal:#222026;--pink:#ff5c7a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Huninn,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Huninn,ui-rounded,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 .in{width:min(1240px,100% - 40px);margin-inline:auto}h1,h2,h3,p{margin:0;font-weight:400}h2{font-size:clamp(30px,4.6vw,46px);line-height:1.15}
 a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:10px}
 .play{position:relative;min-height:max(620px,100svh);display:flex;flex-direction:column;background:radial-gradient(var(--dot) 1.3px,transparent 1.6px) 0 0/22px 22px,linear-gradient(115deg,var(--bg) 35%,var(--bg2));overflow:clip}
 nav{display:flex;align-items:center;gap:4px 24px;padding-block:14px;flex-wrap:wrap}nav b{font-size:24px;font-weight:400;margin-right:auto}nav a{padding-block:9px}
-h1{margin-top:clamp(8px,4vh,44px);font-size:clamp(68px,min(15.5vw,25vh),196px);line-height:1.04;user-select:none;-webkit-user-select:none}h1 span{display:block;white-space:nowrap}h1 i{font-style:normal;display:inline-block;cursor:pointer;will-change:transform;transform-origin:50% 82%}
-.play .dock p{flex-basis:100%;text-align:center;margin:0;font-size:16px;order:9;max-width:none}.play p{font-size:18px;margin-top:14px;max-width:25em}
+h1{margin-top:clamp(8px,4vh,44px);font-size:clamp(56px,min(15.5vw,25vh),196px);line-height:1.04;user-select:none;-webkit-user-select:none}h1 span{display:block;white-space:nowrap}h1 i{font-style:normal;display:inline-block;cursor:pointer;will-change:transform;transform-origin:50% 82%}
+.play .dock p{flex-basis:100%;text-align:center;margin:0;font-size:16px;order:9;max-width:none}.play p{font-size:18px;margin-top:14px;max-width:34em}
 .dock{margin:auto auto 22px;padding:12px 16px;background:var(--dock);border-radius:28px;box-shadow:0 6px 0 #2220261a;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;width:fit-content;max-width:calc(100% - 24px)}
 .coats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.coats button{width:56px;height:56px;border-radius:18px;background:var(--cell);overflow:hidden;transition:transform .15s}.coats button:hover{transform:translateY(-4px) rotate(-3deg)}.coats button[aria-pressed=true]{background:var(--sun)}.coats canvas{width:56px;height:56px;display:block}
 label{display:flex;align-items:center;gap:10px;font-size:15px}input[type=range]{width:120px;height:44px;accent-color:var(--pink);margin:0}
@@ -37,16 +37,16 @@ footer{background:var(--coal);color:#cfc8ba;padding-block:22px 34px;font-size:15
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="play" id="play">
-<nav class="in"><b>喵標</b><a href="#acts">牠會的把戲</a><a href="#take">放到你的網站</a></nav>
-<div class="in"><h1 id="title" aria-label="你的游標，有貓在追"><span aria-hidden="true">你的游標</span><span aria-hidden="true">有貓在追</span></h1>
-<p id="hint">動滑鼠，牠們就衝過來。字可以打翻，毛線球丟出去牠們會搶，捲動和拖曳牠們也有反應。</p></div>
-<div class="dock"><div class="coats" id="coats" role="group" aria-label="選擇哪幾隻貓上場"></div><p id="who" aria-live="polite"></p><label>大小<input type="range" id="size" min="0.7" max="2" step="0.1"></label><div class="togs"><button class="tog" id="sound" aria-pressed="false">叫聲：關</button><button class="tog" id="pause" aria-pressed="false">讓貓休息</button></div><div class="tint" id="tint" role="group" aria-label="換顏色"></div></div>
+<nav class="in"><b>Meow Cursor</b><a href="#acts">Tricks</a><a href="#take">Get the code</a></nav>
+<div class="in"><h1 id="title" aria-label="Cats chase your cursor"><span aria-hidden="true">Cats chase</span><span aria-hidden="true">your cursor</span></h1>
+<p id="hint">Move the mouse and they come running. Knock the letters over, throw them the yarn ball to fight over, or try scrolling and dragging.</p></div>
+<div class="dock"><div class="coats" id="coats" role="group" aria-label="Choose which cats come out"></div><p id="who" aria-live="polite"></p><label>Size<input type="range" id="size" min="0.7" max="2" step="0.1"></label><div class="togs"><button class="tog" id="sound" aria-pressed="false">Sound: off</button><button class="tog" id="pause" aria-pressed="false">Rest the cats</button></div><div class="tint" id="tint" role="group" aria-label="Change colors"></div></div>
 </header>
 <main>
-<section class="acts" id="acts"><div class="in"><h2>牠會的把戲</h2><p>點任何一隻，場上的貓會跟著做。</p><div class="row" id="row"></div></div></section>
-<section class="take" id="take"><div class="in"><div><h2>放到你的網站</h2><p>按下複製，貼進你網頁的 &lt;/body&gt; 前面，現在場上的這幾隻貓就會住進去。不需要安裝任何東西。</p><button class="btn" id="copy">複製程式碼</button></div><pre id="code" tabindex="0" aria-label="貓咪游標程式碼"></pre></div></section>
+<section class="acts" id="acts"><div class="in"><h2>Tricks</h2><p>Click any of these and the cats on screen will do it too.</p><div class="row" id="row"></div></div></section>
+<section class="take" id="take"><div class="in"><div><h2>Add to your site</h2><p>Copy the code and paste it just before &lt;/body&gt; on your page. The cats you have out now will move in. Nothing to install.</p><button class="btn" id="copy">Copy code</button></div><pre id="code" tabindex="0" aria-label="Meow Cursor code"></pre></div></section>
 </main>
-<footer><div class="in">靈感來自 Bitan 的 <a href="http://catcursor.space/">Cat cursor</a>。這裡的貓、動畫和程式碼都是重新製作的，與原作者無關。</div></footer>
+<footer><div class="in">Inspired by <a href="http://catcursor.space/">Cat cursor</a> by Bitan. The cats, animation and code here were made from scratch and are not affiliated with the original author.</div></footer>
 <script>
 function catCursor(o){
   o=Object.assign({coats:['black'],size:1,sound:false,ball:true,react:true,tint:{}},o);
@@ -55,20 +55,20 @@ function catCursor(o){
   const mix=(a,b,u)=>a+(b-a)*u,clamp=(v,a,b)=>max(a,min(b,v)),ease=u=>u*u*(3-2*u),turn=(a,b)=>atan2(sin(a-b),cos(a-b));
   const seg=(p,a,b)=>ease(clamp((p-a)/(b-a),0,1));
   const COATS={
-    black:{n:'黑貓',b:'#0b0a0c',l:'#3d3b41',ring:'#f0b429'},
-    orange:{n:'橘貓',b:'#f08f33',l:'#c4640f',s:'#c4600f',eye:'#fff8e6',m:'#4a2409'},
-    calico:{n:'三花貓',b:'#fffaf0',l:'#cdbfa8',rim:'#dccfb9',p1:'#f08f33',p2:'#1d1a1e',eye:'#f4c64a',m:'#4a3326'},
-    tux:{n:'賓士貓',b:'#16151b',l:'#4a4852',w:'#fff',ring:'#8fd14a',rim:'#16151b'},
-    grey:{n:'灰貓',b:'#8b95a6',l:'#667184',s:'#667184',eye:'#fff3cf',m:'#2c3340'},
-    white:{n:'白貓',b:'#fff',l:'#c9c8d2',rim:'#cfced8',eye:'#7cc7f5',m:'#5b5866'},
-    tabby:{n:'虎斑貓',b:'#a88460',l:'#6d4d31',s:'#533a25',eye:'#d9ec9a',m:'#33210f'},
-    siamese:{n:'暹羅貓',b:'#f5e9d4',l:'#cdb997',rim:'#ddcdb0',pt:'#4b372b',eye:'#8fd0ff',m:'#e8d8bd'},
-    cow:{n:'乳牛貓',b:'#fff',l:'#c9c8d2',rim:'#cfced8',p1:'#1d1a1e',p2:'#1d1a1e',eye:'#bfe07a',m:'#8f8b96'},
-    blue:{n:'藍貓',b:'#5f6e86',l:'#45526a',eye:'#f6b04a',m:'#1d2430'},
-    fold:{n:'摺耳貓',b:'#f7dfba',l:'#d3b181',rim:'#e2c9a0',eye:'#fff8e6',m:'#5a3d20'},
-    leopard:{n:'豹貓',b:'#dfa65a',l:'#a8702c',s:'#5a3413',spots:1,eye:'#e6f0a0',m:'#3a210b'}};
+    black:{n:'Black cat',b:'#0b0a0c',l:'#3d3b41',ring:'#f0b429'},
+    orange:{n:'Orange cat',b:'#f08f33',l:'#c4640f',s:'#c4600f',eye:'#fff8e6',m:'#4a2409'},
+    calico:{n:'Calico',b:'#fffaf0',l:'#cdbfa8',rim:'#dccfb9',p1:'#f08f33',p2:'#1d1a1e',eye:'#f4c64a',m:'#4a3326'},
+    tux:{n:'Tuxedo cat',b:'#16151b',l:'#4a4852',w:'#fff',ring:'#8fd14a',rim:'#16151b'},
+    grey:{n:'Gray cat',b:'#8b95a6',l:'#667184',s:'#667184',eye:'#fff3cf',m:'#2c3340'},
+    white:{n:'White cat',b:'#fff',l:'#c9c8d2',rim:'#cfced8',eye:'#7cc7f5',m:'#5b5866'},
+    tabby:{n:'Tabby',b:'#a88460',l:'#6d4d31',s:'#533a25',eye:'#d9ec9a',m:'#33210f'},
+    siamese:{n:'Siamese',b:'#f5e9d4',l:'#cdb997',rim:'#ddcdb0',pt:'#4b372b',eye:'#8fd0ff',m:'#e8d8bd'},
+    cow:{n:'Cow cat',b:'#fff',l:'#c9c8d2',rim:'#cfced8',p1:'#1d1a1e',p2:'#1d1a1e',eye:'#bfe07a',m:'#8f8b96'},
+    blue:{n:'Blue cat',b:'#5f6e86',l:'#45526a',eye:'#f6b04a',m:'#1d2430'},
+    fold:{n:'Scottish Fold',b:'#f7dfba',l:'#d3b181',rim:'#e2c9a0',eye:'#fff8e6',m:'#5a3d20'},
+    leopard:{n:'Bengal',b:'#dfa65a',l:'#a8702c',s:'#5a3413',spots:1,eye:'#e6f0a0',m:'#3a210b'}};
   // which colours can be changed, and the ones that follow from them
-  const NAMES={b:'毛色',s:'花紋',p1:'花紋',p2:'第二色',w:'白毛',pt:'深色處',eye:'眼睛',ring:'眼睛'};
+  const NAMES={b:'Fur',s:'Markings',p1:'Patch',p2:'Patch 2',w:'White',pt:'Points',eye:'Eyes',ring:'Eyes'};
   for(const n in COATS){const C=COATS[n];C.parts=Object.keys(NAMES).filter(k=>C[k]&&!(n=='cow'&&k=='p2')).map(k=>[k,NAMES[k],C[k]])}
   const rgb=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),full=v=>v.length==4?'#'+[...v.slice(1)].map(x=>x+x).join(''):v,lum=v=>{const[r,g,b]=rgb(v);return(r*.3+g*.59+b*.11)/255},toward=(v,w,u)=>'#'+rgb(v).map((x,i)=>Math.round(x+(rgb(w)[i]-x)*u).toString(16).padStart(2,'0')).join('');
   for(const n in COATS)for(const q of COATS[n].parts)q[2]=full(q[2]);
@@ -81,21 +81,21 @@ function catCursor(o){
   // build: z size, leg, fat, ear length, tail length, tail thickness
   const BUILD={black:{},orange:{z:1.06,fat:2.2,tl:.95},calico:{z:.95,ear:.95},tux:{leg:1.5,tl:1.08},grey:{z:.97},white:{z:.92,ear:1.06,tl:1.1,tw:1},tabby:{z:1.02,fat:.8},siamese:{leg:4,fat:-1.6,ear:1.14,tl:1.18,tw:-.5},cow:{z:.98,leg:1},blue:{z:1.08,leg:-1.5,fat:3.4,ear:.78,tl:.82,tw:1.2},fold:{z:.94,leg:-3.5,fat:2,fold:1,tl:.85,tw:.8},leopard:{z:1.05,leg:2.5,fat:-.8,ear:.9,tl:1.12,tw:.6}};
   /* temper: how each one moves and what it does when nobody bothers it
-     top speed, acc grip, wait before setting off, from: how far the pointer must get, r: how close it sits, path, gait, f/wf stride length, seat, idle, nap,
+     top speed, acc grip, wait before setting off, from: how far the pointer must get, r: how close it sits, stick: how well it keeps pace with a moving pointer, path, gait, f/wf stride length, seat, idle, nap,
      wh: what it does while the wheel turns, fuse: how many pokes before it gets cross, keen: how likely it joins a ball game, soc: what it does with another cat */
   const TEMPER={
-    black:{wh:'scratch',fuse:4,keen:0.9,soc:['box','chase'],d:'衝第一，直直跑過去',top:1080,acc:8,wait:0,from:26,r:[52,75],gait:'gallop',f:17,wf:7.2,seat:['sit','sit','side'],idle:['stretch','meow','groom','chase'],nap:12},
-    orange:{wh:'mill',fuse:6,keen:0.9,soc:['greet','box'],d:'一蹦一蹦，常常煞不住',top:900,acc:3,wait:.12,from:40,r:[55,90],gait:'bound',f:25,wf:7.5,seat:['side','sit','loaf'],idle:['roll','roll','meow','stroll'],nap:7},
-    calico:{wh:'scratch',fuse:2,keen:0.6,soc:['box'],d:'愛繞一大圈再過來',top:880,acc:7,wait:.2,from:45,r:[70,115],path:'arc',gait:'gallop',f:15,wf:6.6,seat:['sit','loaf'],idle:['groom','groom','stroll','meow'],nap:11},
-    tux:{wh:'scratch',fuse:4,keen:0.5,soc:['greet'],d:'小跑步，尾巴翹高高',top:600,acc:6,wait:.3,from:50,r:[60,100],gait:'trot',f:14,wf:7.4,seat:['sit'],idle:['groom','stretch','stroll'],nap:15},
-    grey:{wh:'mill',fuse:3,keen:0.9,soc:['box','chase'],d:'先趴低扭屁股，再撲過來',top:1250,acc:10,wait:.1,from:80,r:[58,95],path:'stalk',gait:'gallop',f:19,wf:6,seat:['side','sit'],idle:['crouch','groom','chase'],nap:10},
-    white:{wh:'knead',fuse:3,keen:0.35,soc:['cuddle','greet'],d:'怕生，躲遠遠地看',top:700,acc:6,wait:.45,from:80,r:[150,210],path:'arc',gait:'scurry',f:9,wf:6,seat:['sit','loaf'],idle:['groom','stroll','groom'],nap:13},
-    tabby:{wh:'scratch',fuse:4,keen:0.9,soc:['box','chase'],d:'左閃右閃，走 S 形',top:940,acc:7,wait:.08,from:36,r:[60,105],path:'zig',gait:'gallop',f:16,wf:7,seat:['sit','side'],idle:['chase','stretch','roll'],nap:9},
-    siamese:{wh:'mill',fuse:3,keen:0.7,soc:['greet','greet','box'],d:'跑跑停停，話很多',top:1000,acc:11,wait:.05,from:40,r:[55,90],path:'dash',gait:'trot',f:18,wf:8.6,seat:['sit'],idle:['meow','meow','stroll','meow','stretch'],nap:16},
-    cow:{wh:'mill',fuse:5,keen:1,soc:['box','chase'],d:'有點瘋，說衝就衝',top:1120,acc:4,wait:0,from:36,r:[75,135],path:'zig',gait:'bound',f:27,wf:7,seat:['sit','side'],idle:['zoom','roll','chase','zoom'],nap:14},
-    blue:{lids:1,wh:'knead',fuse:3,keen:0.2,soc:['cuddle'],d:'懶得動，叫很久才來',top:330,acc:4,wait:.9,from:170,r:[80,140],gait:'trot',f:12,wf:7.6,seat:['loaf','loaf','side'],idle:['groom','stretch'],nap:4},
-    fold:{wh:'knead',fuse:7,keen:0.8,soc:['cuddle','greet'],d:'短腿碎步，拼命追',top:520,acc:6,wait:.2,from:40,r:[55,100],gait:'scurry',f:7.5,wf:5,seat:['loaf','sit'],idle:['roll','stroll','purr'],nap:8},
-    leopard:{wh:'scratch',fuse:3,keen:0.9,soc:['chase','box'],d:'大步飛奔，跑弧線',top:1200,acc:9,wait:.15,from:60,r:[90,150],path:'arc',gait:'gallop',f:22,wf:8.4,seat:['side','sit'],idle:['stroll','crouch','zoom'],nap:12}};
+    black:{wh:'scratch',fuse:4,keen:0.9,soc:['box','chase'],d:'always first, runs straight at you',top:1700,acc:17,wait:0,from:20,r:[46,62],stick:.95,gait:'gallop',f:17,wf:7.2,seat:['sit','sit','side'],idle:['stretch','meow','groom','chase'],nap:12},
+    orange:{wh:'mill',fuse:6,keen:0.9,soc:['greet','box'],d:'bounces along and often overshoots',top:1450,acc:7,wait:.05,from:26,r:[48,70],stick:.85,gait:'bound',f:25,wf:7.5,seat:['side','sit','loaf'],idle:['roll','roll','meow','stroll'],nap:7},
+    calico:{wh:'scratch',fuse:2,keen:0.6,soc:['box'],d:'takes the long way around',top:1400,acc:14,wait:.08,from:28,r:[54,82],stick:.85,path:'arc',gait:'gallop',f:15,wf:6.6,seat:['sit','loaf'],idle:['groom','groom','stroll','meow'],nap:11},
+    tux:{wh:'scratch',fuse:4,keen:0.5,soc:['greet'],d:'trots over with tail held high',top:1050,acc:13,wait:.1,from:30,r:[50,74],stick:.9,gait:'trot',f:14,wf:7.4,seat:['sit'],idle:['groom','stretch','stroll'],nap:15},
+    grey:{wh:'mill',fuse:3,keen:0.9,soc:['box','chase'],d:'crouches, wiggles, then pounces',top:1900,acc:20,wait:.04,from:44,r:[48,70],stick:.92,path:'stalk',gait:'gallop',f:19,wf:6,seat:['side','sit'],idle:['crouch','groom','chase'],nap:10},
+    white:{wh:'knead',fuse:3,keen:0.35,soc:['cuddle','greet'],d:'shy, watches from a distance',top:1150,acc:12,wait:.18,from:50,r:[105,150],stick:.75,path:'arc',gait:'scurry',f:9,wf:6,seat:['sit','loaf'],idle:['groom','stroll','groom'],nap:13},
+    tabby:{wh:'scratch',fuse:4,keen:0.9,soc:['box','chase'],d:'zigzags left and right',top:1500,acc:14,wait:.03,from:24,r:[50,76],stick:.88,path:'zig',gait:'gallop',f:16,wf:7,seat:['sit','side'],idle:['chase','stretch','roll'],nap:9},
+    siamese:{wh:'mill',fuse:3,keen:0.7,soc:['greet','greet','box'],d:'stops and starts, very talkative',top:1600,acc:22,wait:.02,from:26,r:[48,68],stick:.92,path:'dash',gait:'trot',f:18,wf:8.6,seat:['sit'],idle:['meow','meow','stroll','meow','stretch'],nap:16},
+    cow:{wh:'mill',fuse:5,keen:1,soc:['box','chase'],d:'a bit wild, bolts without warning',top:1700,acc:9,wait:0,from:24,r:[56,90],stick:.88,path:'zig',gait:'bound',f:27,wf:7,seat:['sit','side'],idle:['zoom','roll','chase','zoom'],nap:14},
+    blue:{lids:1,wh:'knead',fuse:3,keen:0.2,soc:['cuddle'],d:'lazy, takes a lot of calling',top:560,acc:8,wait:.4,from:100,r:[62,100],stick:.5,gait:'trot',f:12,wf:7.6,seat:['loaf','loaf','side'],idle:['groom','stretch'],nap:4},
+    fold:{wh:'knead',fuse:7,keen:0.8,soc:['cuddle','greet'],d:'short legs, tiny steps, full effort',top:950,acc:13,wait:.07,from:26,r:[46,72],stick:.88,gait:'scurry',f:7.5,wf:5,seat:['loaf','sit'],idle:['roll','stroll','purr'],nap:8},
+    leopard:{wh:'scratch',fuse:3,keen:0.9,soc:['chase','box'],d:'long strides in sweeping curves',top:1850,acc:18,wait:.05,from:36,r:[62,100],stick:.92,path:'arc',gait:'gallop',f:22,wf:8.4,seat:['side','sit'],idle:['stroll','crouch','zoom'],nap:12}};
 
   /* ---------- poses: joints in the cat's own space, [forward, side, up] ---------- */
   const R0={hip:[-15,0,23],chest:[12,0,24],head:[22,0,43],look:[0,0,0],fl:[13,6,5],fr:[13,-6,5],hl:[-16,7,5],hr:[-16,-7,5],tail:[1.15,.12,0],roll:0,lift:0,arch:0,eyes:1,mouth:0,yaw:0,fat:0,ears:0,puff:0};
@@ -144,17 +144,22 @@ function catCursor(o){
 
   /* ---------- drawing: a small 3D skeleton, projected and inked flat ---------- */
   // smooth-merged outline of capsule groups (marching squares), so limbs flow into the body like one inked shape
-  const GS=2.5,GW=W/GS|0,GH=H/GS|0,GF=new Float32Array(GW*GH),GN=new Int32Array(GW*GH*2);
+  const GS=2.5,GW=W/GS|0,GH=H/GS|0,GF=new Float32Array(GW*GH),GN=new Int32Array(GW*GH*2).fill(-1);
   const TB=[,[3,0],[0,1],[3,1],[1,2],[3,0,1,2],[0,2],[3,2],[2,3],[2,0],[0,1,2,3],[2,1],[1,3],[1,0],[0,3]];
+  const CS=new Float64Array(7*64);let bx0=0,bx1=GW-1,by0=0,by1=GH-1; // what the last cat covered, so only that is wiped
   function outline(groups,K){
-    GF.fill(99);
-    for(const g of groups){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const m=K+GS*2;for(const[a,b]of g)for(const q of[a,b]){x0=min(x0,q[0]-q[2]-m);x1=max(x1,q[0]+q[2]+m);y0=min(y0,q[1]-q[2]-m);y1=max(y1,q[1]+q[2]+m)}
-      const cs=g.map(([a,b])=>{const dx=b[0]-a[0],dy=b[1]-a[1];return[a[0],a[1],a[2],dx,dy,b[2]-a[2],1/(dx*dx+dy*dy+1e-6)]});
-      const i0=max(1,(x0+OX)/GS|0),i1=min(GW-2,(x1+OX)/GS|0),j0=max(1,(y0+OY)/GS|0),j1=min(GH-2,(y1+OY)/GS|0);
-      for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=i*GS-OX,y=j*GS-OY;let d=99;for(const s of cs){const px=x-s[0],py=y-s[1];let u=(px*s[3]+py*s[4])*s[6];u=u<0?0:u>1?1:u;const ex=px-s[3]*u,ey=py-s[4]*u,e=Math.sqrt(ex*ex+ey*ey)-s[2]-s[5]*u;if(e<d)d=e}
-        const n=j*GW+i,o2=GF[n],z=K-abs(o2-d);GF[n]=(o2<d?o2:d)-(z>0?z*z/K*.25:0)}}
-    GN.fill(-1);const st=[];
-    for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++){const n=j*GW+i,q=(GF[n]<0?1:0)|(GF[n+1]<0?2:0)|(GF[n+GW+1]<0?4:0)|(GF[n+GW]<0?8:0);if(!q||q==15)continue;const E=[n*2,n*2+3,(n+GW)*2,n*2+1],t=TB[q];for(let u=0;u<t.length;u+=2){GN[E[t[u]]]=E[t[u+1]];st.push(E[t[u]])}}
+    for(let j=by0;j<=by1;j++){GF.fill(99,j*GW+bx0,j*GW+bx1+1);GN.fill(-1,(j*GW+bx0)*2,(j*GW+bx1+1)*2)}
+    bx0=GW;bx1=0;by0=GH;by1=0;const m=K+GS*2,K4=.25/K;
+    for(const g of groups){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z=0;
+      for(const[a,b]of g){const dx=b[0]-a[0],dy=b[1]-a[1];x0=min(x0,a[0]-a[2],b[0]-b[2]);x1=max(x1,a[0]+a[2],b[0]+b[2]);y0=min(y0,a[1]-a[2],b[1]-b[2]);y1=max(y1,a[1]+a[2],b[1]+b[2]);
+        CS[z]=a[0];CS[z+1]=a[1];CS[z+2]=a[2];CS[z+3]=dx;CS[z+4]=dy;CS[z+5]=b[2]-a[2];CS[z+6]=1/(dx*dx+dy*dy+1e-6);z+=7}
+      const i0=max(1,(x0-m+OX)/GS|0),i1=min(GW-2,(x1+m+OX)/GS|0),j0=max(1,(y0-m+OY)/GS|0),j1=min(GH-2,(y1+m+OY)/GS|0);
+      if(i0<bx0)bx0=i0;if(i1>bx1)bx1=i1;if(j0<by0)by0=j0;if(j1>by1)by1=j1;
+      for(let j=j0;j<=j1;j++){const y=j*GS-OY;for(let i=i0;i<=i1;i++){const x=i*GS-OX;let d=99;
+        for(let q=0;q<z;q+=7){const px=x-CS[q],py=y-CS[q+1],dx=CS[q+3],dy=CS[q+4];let u=(px*dx+py*dy)*CS[q+6];u=u<0?0:u>1?1:u;const ex=px-dx*u,ey=py-dy*u,r=CS[q+2]+CS[q+5]*u+d;if(r>0){const l=ex*ex+ey*ey;if(l<r*r)d=Math.sqrt(l)-r+d}}
+        const n=j*GW+i,o2=GF[n],w=K-(o2>d?o2-d:d-o2);GF[n]=(o2<d?o2:d)-(w>0?w*w*K4:0)}}}
+    bx0--;by0--;bx1=min(GW-1,bx1+1);by1=min(GH-1,by1+1);const st=[];
+    for(let j=by0;j<by1;j++)for(let i=bx0;i<bx1;i++){const n=j*GW+i,q=(GF[n]<0?1:0)|(GF[n+1]<0?2:0)|(GF[n+GW+1]<0?4:0)|(GF[n+GW]<0?8:0);if(!q||q==15)continue;const E=[n*2,n*2+3,(n+GW)*2,n*2+1],t=TB[q];for(let u=0;u<t.length;u+=2){GN[E[t[u]]]=E[t[u+1]];st.push(E[t[u]])}}
     const P2=e=>{const n=e>>1,i=n%GW,j=n/GW|0,v=e&1,a=GF[n],b=GF[v?n+GW:n+1],u=a/(a-b);return[(i+(v?0:u))*GS-OX,(j+(v?u:0))*GS-OY]};
     const p=new Path2D;for(const s of st){if(GN[s]<0)continue;const l=[];let e=s;while(e>=0&&GN[e]>=0){l.push(P2(e));const n=GN[e];GN[e]=-1;e=n}if(l.length<5)continue;for(let r=0;r<2;r++){const m=l.length,o2=l.slice();for(let i=0;i<m;i++){const a=o2[(i+m-1)%m],b=o2[(i+1)%m];l[i]=[o2[i][0]*.5+(a[0]+b[0])*.25,o2[i][1]*.5+(a[1]+b[1])*.25]}}
       const md=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let a=md(l[l.length-1],l[0]);p.moveTo(...a);l.forEach((q,i)=>{const n=md(q,l[(i+1)%l.length]);p.quadraticCurveTo(q[0],q[1],n[0],n[1])});p.closePath()}
@@ -255,20 +260,20 @@ function catCursor(o){
       if(k.mouth>.08)decal([1,0,-.42],16.4,()=>{const m=k.mouth;c.fillStyle='#a32638';c.beginPath();c.moveTo(-5.2,-1.6);c.quadraticCurveTo(0,.4,5.2,-1.6);c.quadraticCurveTo(5,3+m*6,0,3+m*6);c.quadraticCurveTo(-5,3+m*6,-5.2,-1.6);c.fill();el(0,1.4+m*5,2.8,m*2.3,'#ff8f8f');c.fillStyle='#fff';c.beginPath();c.moveTo(-4,-1.1);c.lineTo(-3,2);c.lineTo(-1.6,-.5);c.moveTo(4,-1.1);c.lineTo(3,2);c.lineTo(1.6,-.5);c.fill()});
     }
   }
-  const FONT='Huninn,"PingFang TC","Microsoft JhengHei",sans-serif',INK='#222026';
+  const FONT='Huninn,ui-rounded,"Segoe UI",system-ui,sans-serif',INK='#222026';
   function draw(cv,st,s){const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(s,0,0,s,OX*s,OY*s);
     const z=(COATS[st.coat].z||{}).z||1;c.scale(z,z);body(c,st.k,st.h,skin(st.coat),st.t,st.lag,s*z);fx(c,st)}
   function fx(c,st){const{n,t,p}=st,k=st.k,h=st.h+k.yaw,hx=k.head[0]*cos(h)-k.head[1]*sin(h),hy=-k.head[2]*CP+(k.head[0]*sin(h))*SP;c.lineCap=c.lineJoin='round';
     const T=(s,x,y,z,a,r)=>{c.save();c.globalAlpha=clamp(a,0,1);c.translate(x,y);c.rotate(r||0);c.font=z+'px '+FONT;c.textAlign='center';c.lineWidth=5;c.strokeStyle='#fff';c.strokeText(s,0,0);c.fillStyle=INK;c.fillText(s,0,0);c.restore()};
     if(n=='meow'){const a=seg(p,.04,.16)*(1-seg(p,.88,1));if(a>.02){const w=Math.floor(t*9)%3;c.save();c.translate(hx,hy-50);c.scale(a,a);c.rotate(-.05+w*.025);c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=2.4;
         for(const[x,y,r]of[[3,25,2.6],[-1,18.5,4]]){c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.stroke()}
-        c.beginPath();for(let i=0;i<=24;i++){const g=i/24*TAU,r=1+sin(g*3+w*2)*.025;c.lineTo(cos(g)*34*r,-3+sin(g)*17*r)}c.closePath();c.fill();c.stroke();c.fillStyle=INK;c.font='21px '+FONT;c.textAlign='center';c.fillText('喵嗚！',3,5);c.restore()}}
+        c.beginPath();for(let i=0;i<=24;i++){const g=i/24*TAU,r=1+sin(g*3+w*2)*.025;c.lineTo(cos(g)*34*r,-3+sin(g)*17*r)}c.closePath();c.fill();c.stroke();c.fillStyle=INK;c.font='17px '+FONT;c.textAlign='center';c.fillText('Meow!',0,3);c.restore()}}
     const M=k.mood,age=st.mt==null?1:st.mt,pop=min(1,age*7)*(1+max(0,.35-age)*1.2),side=cos(h)<0?-1:1;
     if(M=='angry'&&n!='hiss'||n=='hiss'&&p>.05){const z=(1+sin(t*13)*.1)*pop,x=hx-side*17,y=hy-27;c.save();c.translate(x,y);c.scale(z,z);for(const[w,col]of[[6,'#fff'],[2.9,'#e8364f']]){c.lineWidth=w;c.strokeStyle=col;c.beginPath();for(let i=0;i<4;i++){const a=i*PI/2+.2,ca=cos(a),sa=sin(a),q=(u,v)=>[u*ca-v*sa,u*sa+v*ca];c.moveTo(...q(2.4,8.4));c.quadraticCurveTo(...q(2.6,2.6),...q(8.4,2.4))}c.stroke()}c.restore()}
-    if(n=='hiss'){const a=seg(p,.14,.24)*(1-seg(p,.76,.9));if(a>.02){c.save();c.translate(hx+side*33,hy-36);c.scale(a,a);c.rotate(sin(t*40)*.035);c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=2.4;c.beginPath();for(let i=0;i<22;i++){const g=i/22*TAU,r=i%2?.76:1.08;c.lineTo(cos(g)*31*r,sin(g)*20*r)}c.closePath();c.fill();c.stroke();c.fillStyle='#e8364f';c.font='21px '+FONT;c.textAlign='center';c.fillText('哈！',3,7);c.restore()}}
-    if(M=='shock')T('！',hx+side*4,hy-34-6*max(0,1-age*4),27*pop,1.5,side*.12);
-    if(M=='curious')T('？',hx+side*20,hy-30+sin(t*4)*1.5,24*pop,1.5,side*.2);
-    if(M=='smug')T('哼',hx-side*24,hy-26+sin(t*3),15*pop,1.5,-side*.16);
+    if(n=='hiss'){const a=seg(p,.14,.24)*(1-seg(p,.76,.9));if(a>.02){c.save();c.translate(hx+side*33,hy-36);c.scale(a,a);c.rotate(sin(t*40)*.035);c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=2.4;c.beginPath();for(let i=0;i<22;i++){const g=i/22*TAU,r=i%2?.76:1.08;c.lineTo(cos(g)*31*r,sin(g)*20*r)}c.closePath();c.fill();c.stroke();c.fillStyle='#e8364f';c.font='18px '+FONT;c.textAlign='center';c.fillText('Hiss!',0,6);c.restore()}}
+    if(M=='shock')T('!',hx+side*4,hy-34-6*max(0,1-age*4),27*pop,1.5,side*.12);
+    if(M=='curious')T('?',hx+side*20,hy-30+sin(t*4)*1.5,24*pop,1.5,side*.2);
+    if(M=='smug')T('Hmph',hx-side*32,hy-26+sin(t*3),15*pop,1.5,-side*.16);
     if(M=='star')for(let i=0;i<3;i++){const u=(t*.9+i/3)%1,z=5*sin(u*PI);c.fillStyle='#ffc21a';c.strokeStyle='#fff';c.lineWidth=1.6;c.beginPath();for(let j=0;j<8;j++){const r=j%2?z*.34:z;c.lineTo(hx+[-25,3,27][i]+sin(j*PI/4)*r,hy-[20,36,18][i]-cos(j*PI/4)*r)}c.closePath();c.stroke();c.fill()}
     if(n=='scratch'){const e=st.h,X=cos(e)*45,Y=sin(e)*45*SP;for(const q of[1,-1]){const w=sin(t*9)*q,v=cos(t*9)*q;c.globalAlpha=v<0?.85:.85*max(0,1-v*2.2);c.strokeStyle='#fff';for(const lw of[4.6,2]){c.lineWidth=lw;if(lw==2)c.strokeStyle='#8a8790';for(let i=-1;i<2;i++){const x=X-sin(e)*q*7+i*4.2,y=Y-42;c.beginPath();c.moveTo(x,y-10);c.lineTo(x-1.5,y-10+(1-w)*10+1);c.stroke()}}}c.globalAlpha=1}
     if(n=='tug'){const a=(k.fl[0]+k.fr[0])/2+3,y0=(k.fl[1]+k.fr[1])/2,z0=(k.fl[2]+k.fr[2])/2,x=a*cos(h)-y0*sin(h),y=(a*sin(h)+y0*cos(h))*SP-z0*CP,[rx,ry]=st.rope||[x+cos(h)*34,y+sin(h)*34*SP-6],sag=max(0,34-hypot(rx-x,ry-y))*.5+2,mx=(x+rx)/2,my=(y+ry)/2+sag;
@@ -288,12 +293,14 @@ function catCursor(o){
 
   /* ---------- behaviour ---------- */
   const DUR={swat:.5,meow:1.5,roll:2.6,groom:3.2,stretch:1.7,purr:2.05,dizzy:2.9,crouch:.75,hiss:1.7,startle:.95,sad:3.2,sulk:4.2,tilt:2.2,yawn:1.7,scratch:2.1,mill:1.9,knead:2.4,tug:2.2},REST={sit:1,loaf:1,side:1};
-  const Z=2147483000,mouse={x:null,y:0,at:0},layer='position:fixed;left:0;top:0;pointer-events:none;will-change:transform;';
+  const Z=2147483000,mouse={x:null,y:0,at:0,vx:0,vy:0,ts:0,hx:0,hy:0},layer='position:fixed;left:0;top:0;pointer-events:none;will-change:transform;';
+  // share: a cat on the move is redrawn every so many frames; quick: the screen runs well above 60 Hz; half: frames are already being skipped
+  let tick=0,share=1,quick=false,half=false,pace=.0167;
   let now=0,cats=[],dpr=1,off=false,raf=0,prev=0;
   class Cat{
     constructor(coat,i,x,y){Object.assign(this,{coat,i,x,y,vx:0,vy:0,h:i%2?PI*.72:PI*.28,ph:0,t:i*1.7,n:'sit',nt:0,act:null,from:null,w:1,lag:Array(8).fill(0),lh:Array(8).fill(0),dust:[],rest:0,next:1.5+random()*4,cool:0,g:TEMPER[coat],seat:'sit',q:[0,0],bend:1,v:.8+random()*.5+(coat=='siamese'?.15:coat=='blue'?-.2:0)});this.settle();this.spot();this.lh.fill(this.h);
       const c=this.c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText=layer;document.body.append(c);this.fit()}
-    fit(){const s=o.size;this.c.width=W*s*dpr;this.c.height=H*s*dpr;this.c.style.width=W*s+'px';this.c.style.height=H*s+'px'}
+    fit(){const s=o.size;this.blank=true;this.c.width=W*s*dpr;this.c.height=H*s*dpr;this.c.style.width=W*s+'px';this.c.style.height=H*s+'px'}
     go(n){if(this.act&&this.act.n=='dizzy'&&n!='dizzy')return;this.act={n,t:0};this.rest=0;if(n=='meow')voice('meow',this.v);if(n=='purr')voice('purr',this.v);if(n=='hiss')voice('hiss',this.v);if(n=='swat')setTimeout(()=>voice('tap',this.v),150)}
     // pick a place near the pointer that suits this cat and that nobody else has taken
     spot(){const[a,b]=this.g.r,more=1+max(0,cats.length-4)*.12;let best=-1;for(let j=0;j<14;j++){const w=random()*TAU,r=mix(a,b,random())*more,q=[cos(w)*r,sin(w)*r*(sin(w)>0?.8:.62)+6];let m=1e9;for(const c of cats)if(c!=this)m=min(m,hypot(c.q[0]-q[0],(c.q[1]-q[1])*1.4));m-=random()*12;if(abs(q[0])<44&&q[1]>-22&&q[1]<60)m-=400; // never sit on top of what is being pointed at
@@ -322,28 +329,32 @@ function catCursor(o){
       const s=o.size;this.t+=dt;this.nt+=dt;this.pokes=max(0,(this.pokes||0)-dt*.25);if(this.mood){this.mt+=dt;if(this.mt>this.mu)this.mood=null}let tx=null,ty=0,game=ball.on&&ball.hits>0&&!ball.held,toy=game&&ball.team.has(this),mine=toy&&ball.own==this;
       if(mine){if(!this.flee||hypot(this.flee[0]-this.x,this.flee[1]-this.y)<70*s){let best=-1;for(let j=0;j<10;j++){const q=[clamp(this.x+(random()-.5)*1100*s,50*s,innerWidth-50*s),clamp(this.y+(random()-.5)*760*s,90*s,innerHeight-24)];let m=hypot(q[0]-this.x,q[1]-this.y)*.4;for(const c of ball.team)if(c!=this)m=min(m,hypot(c.x-q[0],c.y-q[1]));if(m>best){best=m;this.flee=q}}}[tx,ty]=this.flee}
       else if(toy){const a=atan2(this.y-ball.y,this.x-ball.x)+sin(this.i*2.4+this.t*.8)*.5,r=now<this.cool?78:36;tx=ball.x+ball.vx*.16+cos(a)*r*s;ty=ball.y+ball.vy*.16+sin(a)*r*.6*s+8*s;tx=clamp(tx,24*s,innerWidth-24*s);ty=clamp(ty,60*s,innerHeight-8)}
-      else if(this.way&&(now>this.way.until||mouse.x!=null&&hypot(mouse.x-this.way.x,mouse.y-this.way.y)>90))this.way=null;
+      else if(this.way&&(now>this.way.until||mouse.x!=null&&hypot(mouse.x-this.way.x,mouse.y-this.way.y)>60))this.way=null;
       const way=toy?null:this.way;
       if(way)[tx,ty]=way.at();
-      else if(!toy&&mouse.x!=null){tx=mouse.x+this.q[0]*s;ty=mouse.y+this.q[1]*s+20*s;tx=clamp(tx,34*s,innerWidth-34*s);ty=clamp(ty,74*s,innerHeight-10)}
+      else if(!toy&&mouse.x!=null){let[qx,qy]=this.q;const m=hypot(mouse.hx,mouse.hy);
+        // chase from behind: while the pointer runs, a seat in front of it slides round to the back, and slides home when it stops
+        if(m>90){const ux=mouse.hx/m,uy=mouse.hy/m,a=qx*ux+qy*uy+hypot(qx,qy)*.7,u=clamp((m-90)/350,0,1);if(a>0){qx-=ux*a*u;qy-=uy*a*u}}
+        tx=mouse.x+qx*s;ty=mouse.y+qy*s+20*s;tx=clamp(tx,34*s,innerWidth-34*s);ty=clamp(ty,74*s,innerHeight-10)}
       if(this.out){tx=this.out[0];ty=this.out[1]}
       const tg=tug.c==this,seek=tg&&!tug.hold,L=52*s;
       if(tg&&(this.act&&this.act.n!='tug'&&this.act.n!='swat'||toy)){tug.c=null}
       else if(seek){const a=atan2(this.y-mouse.y,this.x-mouse.x);tx=mouse.x+cos(a)*L*.8;ty=mouse.y+sin(a)*L*.8+14*s;this.rest=0;if(hypot(tx-this.x,ty-this.y)<46*s){tug.hold=true;tug.t=now;this.act={n:'tug',t:0};this.moving=false}}
       if(tug.c==this&&tug.hold&&!(this.act&&this.act.n=='tug')){tug.c=null;tug.hold=false}
       const held=tug.c==this&&tug.hold;
-      const G=this.g;if(this.act&&this.act.idle&&tx!=null&&hypot(tx-this.x,ty-this.y)>max(260,G.from*1.5)*s)this.act=null;
-      const busy=this.act&&this.act.n!='swat';let d=0;
+      const G=this.g;if(this.act&&this.act.idle&&tx!=null&&hypot(tx-this.x,ty-this.y)>max(110,G.from*1.5)*s)this.act=null;
+      const busy=this.act&&this.act.n!='swat',chase=!toy&&!way&&!seek&&!this.out;let d=0;
       if(tx!=null&&!busy){let ex=tx-this.x,ey=ty-this.y;d=hypot(ex,ey);
         if(!this.moving){if(d>(this.act&&!seek?1e9:(toy||way||seek?26:G.from)*s)){if(this.hold==null)this.hold=toy||way||seek?0:G.wait*(.6+random()*.8);
               if((this.hold-=dt)<=0){this.hold=null;this.moving=true;this.bend=random()<.5?-1:1;if(!toy&&!way&&!seek&&!this.out)this.spot();
-                if(this.n=='nap'&&!toy&&d<420){this.moving=false;this.go(random()<.4?'startle':'stretch')}else if(G.path=='stalk'&&!toy&&!way&&!seek&&d>120*s)this.go('crouch')}}
+                if(this.n=='nap'&&!toy&&d<200*s){this.moving=false;this.go(random()<.4?'startle':'stretch')}else if(G.path=='stalk'&&!toy&&!way&&!seek&&d>260*s){this.go('crouch');this.act.t=.4}}}
             else this.hold=null}
-        if(d<(G.acc<5?13:5)*s)this.moving=false;
-        const top=(mine?clamp(G.top*.62,330,620):toy?clamp(G.top*.85,430,900):way&&!seek?(way.fast?min(G.top,560):120):seek?max(G.top,820):G.top)*Math.sqrt(s),far=clamp((d-60*s)/(220*s),0,1);let v=this.moving?min(top,50+d*4.6):0,bend=0;
-        if(!toy&&!way&&!seek&&this.x>0&&this.x<innerWidth&&this.y>40&&this.y<innerHeight){if(G.path=='arc')bend=.8*this.bend*far;else if(G.path=='zig')bend=sin(this.t*5.2+this.i)*.85*far;else if(G.path=='dash'&&d>150*s&&(this.t*.95)%1>.7)v=0}
+        if(d<(G.acc<10?13:5)*s&&!(chase&&hypot(mouse.vx,mouse.vy)>40))this.moving=false;
+        const top=(mine?clamp(G.top*.62,330,620):toy?clamp(G.top*.85,430,900):way&&!seek?(way.fast?min(G.top,560):120):seek?max(G.top,820):G.top)*Math.sqrt(s),far=clamp((d-60*s)/(220*s),0,1);let v=this.moving?min(top,50+d*(chase?8:4.6)):0,bend=0;
+        if(!toy&&!way&&!seek&&this.x>0&&this.x<innerWidth&&this.y>40&&this.y<innerHeight){if(G.path=='arc')bend=.8*this.bend*far;else if(G.path=='zig')bend=sin(this.t*5.2+this.i)*.85*far;else if(G.path=='dash'&&d>220*s&&(this.t*.95)%1>.8)v=0}
         if(bend){const a=atan2(ey,ex)+bend;ex=cos(a)*d;ey=sin(a)*d}
-        const g=1-Math.exp(-dt*(v?(way||toy||seek?8:G.acc):13));this.vx+=((d?ex/d*v:0)-this.vx)*g;this.vy+=((d?ey/d*v:0)-this.vy)*g}
+        const g=1-Math.exp(-dt*(v?(chase?G.acc:8):13));let wx=d?ex/d*v:0,wy=d?ey/d*v:0;if(chase&&v){wx+=mouse.vx*G.stick;wy+=mouse.vy*G.stick;const m=hypot(wx,wy);if(m>top){wx*=top/m;wy*=top/m}}
+        this.vx+=(wx-this.vx)*g;this.vy+=(wy-this.vy)*g}
       else{const g=1-Math.exp(-dt*12);this.vx-=this.vx*g;this.vy-=this.vy*g}
       if(held){ // towed along by the pointer, like the far end of a rope
         const mx=mouse.x,my=mouse.y+14*s,x=this.x-mx,y=(this.y-my)/.72,r=hypot(x,y)||1,want=L*(1+max(0,y/r)*.55),g=r>want?1-Math.exp(-dt*22):1-Math.exp(-dt*3),nx=this.x+(mx+x/r*want-this.x)*g,ny=this.y+(my+y/r*want*.72-this.y)*g;
@@ -358,7 +369,7 @@ function catCursor(o){
       if(!this.act){if(sp>215)n='run';else if(sp>14)n='walk';else{this.rest+=dt;n=this.rest<.35?'stand':this.seat;
           if(this.rest>this.nap+this.dream){this.rest=0;this.settle();this.go('stretch');n='stretch';p=0}else if(this.rest>this.nap)n='nap';else if(this.rest>1&&(this.next-=dt)<0){this.next=3+random()*7;const l=G.idle,a=l[random()*l.length|0];if(cats.length>1&&random()<.36&&(e=>e=='chase'?(this.outing(e),true):this.pair(e))(G.soc[random()*G.soc.length|0]));else if(a=='stroll'||a=='zoom'||a=='chase')this.outing(a);else{const r=this.rest;this.go(random()<.24?(random()<.7?'tilt':'yawn'):a);this.act.idle=1;this.rest=r;n=this.act.n;p=0}}}}
       if(sp>14&&this.rest){this.rest=0;this.settle()}
-      this.ph+=sp*dt/(n=='run'?G.f:G.wf);
+      this.ph+=min(46,sp/(n=='run'?G.f:G.wf))*dt;
       if(n!=this.n){this.mir=!SAME[n]&&cos(goal)<0;this.from=this.k;this.w=0;this.n=n;this.nt=0}
       this.w=min(1,this.w+dt/(n=='run'||n=='walk'||n=='swat'?.12:.26));
       const key=n=='purr'?this.act.t:WHEEL[n]?this.turn:this.t;let k=pose(n,key,p,n=='tug'?(held?this.tow:0):this.ph,G);const pm=k.mood;if(this.mir)k=flip(k);if(this.from&&this.w<1){const f=Object.assign({},this.from);if(f.yaw)f.yaw=turn(f.yaw,0);f.roll=turn(f.roll,0);k=blend(f,k,ease(this.w))}
@@ -373,12 +384,14 @@ function catCursor(o){
         if(w){if(now-ball.got<.5)this.cool=now+.15;else{const a=random()*TAU;bat(cos(a)*(300+random()*260),sin(a)*(220+random()*160));w.cool=now+1.1;const u=random();setTimeout(()=>{if(ball.own==w)return;if(u<.34)w.go('hiss');else if(u<.5)w.go('roll');else w.feel(u<.75?'sad':'angry',2.5)},230);this.feel('smug',1.6)}} // steal it
         else if(mates.length&&random()<.42){ball.own=this;ball.got=now;this.flee=null} // grab it and run
         else{const m=mates.length&&random()<.5?mates[random()*mates.length|0]:null,a=(m?atan2(m.y-ball.y,m.x-ball.x):atan2(ball.y-this.y,ball.x-this.x))+(random()-.5)*1.1,v=330+random()*300;bat(cos(a)*v,sin(a)*v*.75)}}
-      const zz=(COATS[this.coat].z||{}).z||1;draw(this.c,{coat:this.coat,k,h:this.h,t:n=='scratch'?this.turn:this.t,rope:held?[(mouse.x-this.x)/s/zz,(mouse.y-this.y)/s/zz]:null,lag:this.lag,n,p,dust:this.dust,mt:pm?this.pt:this.mt},s*dpr);
+      // every cat moves on every frame; redrawing the pose is the costly part, so when many are up they take turns
+      this.calm=REST[n]&&this.w>=1&&!md||n=='nap'&&this.w>=1;const zz=(COATS[this.coat].z||{}).z||1,turns=(this.calm?half?cats.length>6?2:1:2:share)*(quick?2:1);
+      if(this.blank||!((tick+this.i)%turns)){this.blank=false;draw(this.c,{coat:this.coat,k,h:this.h,t:n=='scratch'?this.turn:this.t,rope:held?[(mouse.x-this.x)/s/zz,(mouse.y-this.y)/s/zz]:null,lag:this.lag,n,p,dust:this.dust,mt:pm?this.pt:this.mt},s*dpr)}
       this.c.style.transform=`translate(${this.x-OX*s}px,${this.y-OY*s}px)`;this.c.style.zIndex=Z+Math.round(this.y)+(held?innerHeight:0)}
   }
   /* ---------- the ball of yarn: drag it and let go ---------- */
   const ball={on:o.ball,x:innerWidth*.3,y:innerHeight*.78,vx:0,vy:0,r:0,hits:0,fast:0,team:new Set,own:null,got:0,until:0,held:false,kick(x,y){this.vx=x;this.vy=y;this.fast=hypot(x,y)}};
-  if(o.ball){const b=ball.c=document.createElement('canvas');b.width=b.height=168;b.style.cssText=layer+'width:56px;height:56px;pointer-events:auto;touch-action:none;cursor:grab;border-radius:50%';b.title='拖一下，丟出去';document.body.append(b);
+  if(o.ball){const b=ball.c=document.createElement('canvas');b.width=b.height=168;b.style.cssText=layer+'width:56px;height:56px;pointer-events:auto;touch-action:none;cursor:grab;border-radius:50%';b.title='Drag and throw';document.body.append(b);
     b.addEventListener('pointerdown',e=>{if(e.button)return;try{b.setPointerCapture(e.pointerId)}catch(x){}grab(e.clientX,e.clientY);e.stopPropagation();e.preventDefault()});
     b.addEventListener('pointermove',e=>{if(!ball.held)return;if(e.buttons&1)carry(e.clientX,e.clientY);else letFall()});
     for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>letFall())}
@@ -415,7 +428,9 @@ function catCursor(o){
     if(v){if(off||!o.react||ball.held||tug.c)return;const d=c=>hypot(c.x-mouse.x,c.y-mouse.y)-c.g.keen*220;tug.c=cats.filter(c=>!ball.team.has(c)&&!(c.act&&!c.act.idle&&!WHEEL[c.act.n]&&c.act.n!='swat')).sort((a,b)=>d(a)-d(b))[0]||null;tug.hold=false;if(tug.c){const c=tug.c;c.way=null;if(c.act&&c.act.n!='swat')c.act=null;c.tow=0;if(c.n=='nap')c.rest=0}return}
     const c=tug.c,was=tug.hold;tug.c=null;tug.hold=false;if(!c||!cats.includes(c)||!was)return;if(c.act&&c.act.n=='tug')c.act=null;c.spot();c.rest=0;if(now-tug.t>.5){const u=random();if(u<.4)c.go('roll');else c.feel(u<.75?'smug':'star',2.4)}}
   const poked=c=>{if(c.act&&/dizzy|hiss|sulk/.test(c.act.n))return;if(ball.team.has(c)){c.poke();return}if(hypot(c.x-mouse.x,c.y-28*o.size-mouse.y)<95*o.size&&c.poke())return;c.go('swat')};
-  function point(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.at=now;if(ball.held)return;if(tug.c){flips=[];lastx=e.clientX;return}const d=e.clientX-lastx;if(abs(d)>5){const g=Math.sign(d);if(g!=sx){flips.push(e.timeStamp);sx=g}lastx=e.clientX}flips=flips.filter(f=>e.timeStamp-f<900);
+  // how fast the pointer is going, so a cat can keep pace with it instead of only aiming at where it was
+  function track(x,y,ts){const q=(ts-mouse.ts)/1000;if(mouse.x==null||q>.12||q<0)mouse.vx=mouse.vy=0;else if(q>0){const g=1-Math.exp(-q/.03),l=v=>clamp(v,-3000,3000);mouse.vx+=(l((x-mouse.x)/q)-mouse.vx)*g;mouse.vy+=(l((y-mouse.y)/q)-mouse.vy)*g}else return;mouse.ts=ts}
+  function point(e){track(e.clientX,e.clientY,e.timeStamp);mouse.x=e.clientX;mouse.y=e.clientY;mouse.at=now;if(ball.held)return;if(tug.c){flips=[];lastx=e.clientX;return}const d=e.clientX-lastx;if(abs(d)>5){const g=Math.sign(d);if(g!=sx){flips.push(e.timeStamp);sx=g}lastx=e.clientX}flips=flips.filter(f=>e.timeStamp-f<900);
     if(flips.length>=5){const hard=flips.length>=9;for(const c of cats)if(hard?!(c.act&&c.act.n=='dizzy'):!c.act||c.act.n!='purr'&&c.act.n!='dizzy')c.go(hard?'dizzy':'purr');if(hard)flips=[]}}
   addEventListener('pointermove',point,{passive:true});
   let press=null;const moved=e=>{if(press&&!tug.c&&!press.on&&hypot(e.clientX-press.x,e.clientY-press.y)>14){press.on=true;drag(true)}},letGo=()=>{press=null;drag(false)};
@@ -428,6 +443,9 @@ function catCursor(o){
   addEventListener('dblclick',e=>{if(!off&&!onCat&&!(e.target.closest&&e.target.closest('a,button,input,textarea,select')))for(const c of cats)c.go('roll')});
   function frame(ms){raf=requestAnimationFrame(frame);const dt=min(.04,(ms-prev)/1000||0);prev=ms;now+=dt;wheel.v*=Math.exp(-dt*(now-wheel.at<.12?.6:4));
     if(ball.on){rollBall(dt);if(!ball.hits&&!ball.held&&cats.length&&now-mouse.at>5&&random()<dt/14){play(3)}}
+    if(now-mouse.at>.05){const f=Math.exp(-dt*25);mouse.vx*=f;mouse.vy*=f}
+    {const u=min(1,dt*9);mouse.hx+=(mouse.vx-mouse.hx)*u;mouse.hy+=(mouse.vy-mouse.hy)*u}
+    tick++;pace+=(dt-pace)*.05;quick=pace<(quick?.0115:.0105);share=Math.ceil(cats.reduce((a,c)=>a+(c.calm?.5:1),0)/6)||1;
     for(const c of cats)c.step(dt)}
   function fit(){dpr=min(2,devicePixelRatio||1);for(const c of cats)c.fit()}
   const api={all:COATS,cats,ball,scroll,drag,
@@ -437,7 +455,7 @@ function catCursor(o){
     play,run(n){for(const c of cats)if(c!=tug.c)c.go(n)},go(x,y){mouse.x=x;mouse.y=y},
     portrait(cv,n,t,coat,h,s,m){const d=DUR[n]||1,p=n=='purr'?0:(t%(d+.6))/d,q=p>1?'stand':n,r=pose(q,t,min(1,p),n=='tug'?0:t*(n=='run'?13:8),TEMPER[coat]),k=!SAME[q]&&cos(h)<0?flip(r):r;k.mood=m||r.mood;draw(cv,{coat,k,h,t,lag:null,n:q,p:min(1,p)},s)},
     pause(v){if(v){drag(false);letFall(true)}off=v;cancelAnimationFrame(raf);for(const c of cats)c.c.style.display=v?'none':'';if(ball.c)ball.c.style.display=v?'none':'';if(!v){prev=performance.now();raf=requestAnimationFrame(frame)}}};
-  if(document.fonts)document.fonts.load('20px Huninn','喵嗚！');
+  if(document.fonts)document.fonts.load('20px Huninn','Meow!');
   addEventListener('resize',fit);fit();api.set({coats:o.coats,at:o.at});api.pause(false);return api;
 }
 </script>
@@ -448,7 +466,7 @@ const opt={coats:Array.isArray(sv.coats)?sv.coats:['black','orange'],size:+sv.si
 const cat=catCursor({...opt,at:{black:[innerWidth*(small?.3:.72),innerHeight*(small?.53:.56)],orange:[innerWidth*(small?.7:.9),innerHeight*(small?.57:.62)]}});
 cat.ball.x=innerWidth*(small?.5:.81);cat.ball.y=innerHeight*(small?.46:.68);
 // title letters: springy, and they can be knocked over
-const letters=[];for(const s of $('title').children){s.innerHTML=[...s.textContent].map(x=>`<i>${x}</i>`).join('');for(const e of s.children)letters.push({e,x:0,y:0,r:0,vx:0,vy:0,vr:0,down:0})}
+const letters=[];for(const s of $('title').children){s.innerHTML=[...s.textContent].map(x=>x==' '?x:`<i>${x}</i>`).join('');for(const e of s.children)letters.push({e,x:0,y:0,r:0,vx:0,vy:0,vr:0,down:0})}
 const measure=()=>{for(const l of letters){const e=l.e;let x=e.offsetWidth/2,y=e.offsetHeight/2,n=e;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}l.cx=x;l.cy=y;l.w=e.offsetWidth}};measure();addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
 const knock=(l,d)=>{if(l.down>0)return;l.down=2.2;l.goal=d*1.45;l.vr=d*7;l.vy=-420;l.vx=d*160};
 letters.forEach(l=>l.e.onclick=e=>knock(l,e.clientX<l.cx?1:-1));
@@ -460,24 +478,24 @@ function shake(dt){for(const l of letters){const x=l.cx,y=l.cy-scrollY;let fx=0,
   const s=Math.max(-.16,Math.min(.16,l.vy/2600));l.e.style.transform=`translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px) rotate(${l.r.toFixed(3)}rad) scale(${1-s*.6*-1},${1-s})`}}
 // dock
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(opt))}catch(e){}};
-$('coats').innerHTML=Object.entries(cat.all).map(([k,c])=>`<button data-k="${k}" aria-label="${c.n}" title="${c.n}：${c.d}"><canvas width="168" height="168"></canvas></button>`).join('');
-const who=k=>$('who').textContent=cat.all[k].n+'，'+cat.all[k].d;who(opt.coats[0]);
+$('coats').innerHTML=Object.entries(cat.all).map(([k,c])=>`<button data-k="${k}" aria-label="${c.n}" title="${c.n}: ${c.d}"><canvas width="168" height="168"></canvas></button>`).join('');
+const who=k=>$('who').textContent=cat.all[k].n+': '+cat.all[k].d;who(opt.coats[0]);
 const face=document.createElement('canvas');face.width=1000;face.height=960;
 const icon=k=>{const g=$('coats').querySelector(`[data-k=${k}]`).firstChild.getContext('2d');cat.portrait(face,'sit',1,k,1.2,4);g.clearRect(0,0,168,168);g.drawImage(face,385,k=='fold'?375:325,262,262,0,0,168,168)};
 // colours of one cat at a time: the one picked last
 let pick=opt.coats[0];
-function tint(){const c=cat.all[pick],d=opt.tint[pick]||{};who(pick);$('tint').innerHTML=c.parts.map(([k,l,v])=>`<label>${l}<input type="color" data-p="${k}" value="${/^#[0-9a-f]{6}$/i.test(d[k])?d[k]:v}" aria-label="${c.n}的${l}"></label>`).join('')+`<button class="tog" data-x="undo"${opt.tint[pick]?'':' hidden'}>還原顏色</button><button class="tog" data-x="next"${opt.coats.length>1?'':' hidden'}>換下一隻</button>`}
+function tint(){const c=cat.all[pick],d=opt.tint[pick]||{};who(pick);$('tint').innerHTML=c.parts.map(([k,l,v])=>`<label>${l}<input type="color" data-p="${k}" value="${/^#[0-9a-f]{6}$/i.test(d[k])?d[k]:v}" aria-label="${c.n}: ${l}"></label>`).join('')+`<button class="tog" data-x="undo"${opt.tint[pick]?'':' hidden'}>Reset colors</button><button class="tog" data-x="next"${opt.coats.length>1?'':' hidden'}>Next cat</button>`}
 $('tint').oninput=e=>{const p=e.target.dataset.p;if(!p)return;opt.tint={...opt.tint,[pick]:{...opt.tint[pick],[p]:e.target.value}};$('tint').querySelector('[data-x=undo]').hidden=false;icon(pick);sync()};
 $('tint').onclick=e=>{const x=e.target.dataset.x;if(x=='undo'){const{[pick]:_,...r}=opt.tint;opt.tint=r;icon(pick);sync();tint()}if(x=='next'){pick=opt.coats[(opt.coats.indexOf(pick)+1)%opt.coats.length];tint();$('tint').querySelector('[data-x=next]').focus()}};
 $('coats').onpointerleave=()=>who(pick);
 for(const b of $('coats').children){icon(b.dataset.k);
   b.onpointerenter=()=>who(b.dataset.k);b.onclick=()=>{const k=b.dataset.k,i=opt.coats.indexOf(k);if(i<0){opt.coats.push(k);pick=k}else if(opt.coats.length>1){opt.coats.splice(i,1);if(pick==k)pick=opt.coats[0]}sync();tint()}}
 const snippet=()=>`<script>\n(${catCursor})(${JSON.stringify(opt)});\n<\/script>`;
-function sync(){cat.set({...opt,coats:opt.coats.slice()});for(const b of $('coats').children)b.setAttribute('aria-pressed',opt.coats.includes(b.dataset.k));$('size').value=opt.size;$('sound').setAttribute('aria-pressed',opt.sound);$('sound').textContent='叫聲：'+(opt.sound?'開':'關');$('code').textContent=snippet();save();if(rest)cat.pause(true)}
-let rest=false;const nap=v=>{rest=v;cat.pause(v);$('pause').setAttribute('aria-pressed',v);$('pause').textContent=v?'叫貓回來':'讓貓休息'};
+function sync(){cat.set({...opt,coats:opt.coats.slice()});for(const b of $('coats').children)b.setAttribute('aria-pressed',opt.coats.includes(b.dataset.k));$('size').value=opt.size;$('sound').setAttribute('aria-pressed',opt.sound);$('sound').textContent='Sound: '+(opt.sound?'on':'off');$('code').textContent=snippet();save();if(rest)cat.pause(true)}
+let rest=false;const nap=v=>{rest=v;cat.pause(v);$('pause').setAttribute('aria-pressed',v);$('pause').textContent=v?'Call them back':'Rest the cats'};
 $('size').oninput=e=>{opt.size=+e.target.value;sync()};$('sound').onclick=()=>{opt.sound=!opt.sound;sync();if(opt.sound)cat.run('meow')};$('pause').onclick=()=>nap(!rest);
 // tricks
-const A=[['run','衝刺','滑鼠跑快一點','black',.25],['swat','出掌','點一下','orange',2.5],['roll','打滾','在空白處連點兩下','calico',.4],['purr','呼嚕','輕輕甩滑鼠','grey',.4],['dizzy','暈倒','用力甩滑鼠','tux',.5],['meow','喵嗚','想到就叫','black',1.15],['groom','洗臉','閒著的時候','white',.8],['nap','睡覺','很久沒人理牠','orange',.9],['hiss','生氣','一直戳牠','calico',.5],['startle','嚇一跳','睡到一半被吵醒','siamese',.6],['sad','難過','球被搶走','fold',1.1],['tilt','歪頭','不懂你在幹嘛','tabby',1.2],['scratch','磨爪','捲動滾輪','leopard',.7],['mill','原地跑','捲動滾輪','siamese',.3],['knead','踩踏','捲動滾輪','blue',.9],['tug','拔河','按住滑鼠拖東西','cow',.35]];
+const A=[['run','Dash','Move the mouse faster','black',.25],['swat','Swat','Click once','orange',2.5],['roll','Roll','Double-click an empty spot','calico',.4],['purr','Purr','Wiggle the mouse gently','grey',.4],['dizzy','Dizzy','Shake the mouse hard','tux',.5],['meow','Meow','Whenever they feel like it','black',1.15],['groom','Groom','When there is nothing to do','white',.8],['nap','Nap','When ignored for a while','orange',.9],['hiss','Hiss','Poke one too many times','calico',.5],['startle','Startle','Woken up mid-nap','siamese',.6],['sad','Sad','Someone stole the ball','fold',1.1],['tilt','Tilt','Puzzled by what you are doing','tabby',1.2],['scratch','Scratch','Scroll the wheel','leopard',.7],['mill','Jog','Scroll the wheel','siamese',.3],['knead','Knead','Scroll the wheel','blue',.9],['tug','Tug','Hold the button and drag','cow',.35]];
 $('row').innerHTML=A.map(a=>`<button data-a="${a[0]}"><canvas width="600" height="456"></canvas><b>${a[1]}</b><span>${a[2]}</span></button>`).join('');
 const cards=[...$('row').children],still={run:.02,swat:.27,roll:1.2,purr:.4,dizzy:2.2,meow:.6,groom:1.5,nap:1,hiss:.85,startle:.3,sad:1.3,tilt:.7,scratch:.12,mill:.3,knead:.2,tug:.3};
 cards.forEach(b=>b.onclick=()=>{if(rest)nap(false);cat.run(b.dataset.a=='run'?'stretch':b.dataset.a);if(b.dataset.a=='run'&&cat.ball)cat.ball.kick(1200*(Math.random()<.5?-1:1),-500),cat.play(9)});
@@ -486,7 +504,7 @@ const show=(t)=>cards.forEach((b,i)=>{const c=b.firstChild,g=c.getContext('2d'),
 let seen=false,top=true;const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe($('row'));const io2=new IntersectionObserver(e=>top=e[0].isIntersecting);io2.observe($('title'));
 let last=0,odd=0;function loop(n){const dt=Math.min(.03,(n-last)/1000);last=n;if(top&&!rest)shake(dt);if(seen&&(odd^=1))show(n/1000);requestAnimationFrame(loop)}
 sync();tint();show(null);if(calm)nap(true);else requestAnimationFrame(loop);
-if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='點哪裡，牠們就衝到哪裡。字可以打翻，毛線球丟出去牠們會搶。';
-$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(snippet())}catch(e){ok=false;const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r)}$('copy').textContent=ok?'已複製':'已選取，請按 Ctrl 或 ⌘ + C';setTimeout(()=>$('copy').textContent='複製程式碼',2500)};
+if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='Tap anywhere and they come running. Knock the letters over, throw the yarn ball and watch them fight for it.';
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(snippet())}catch(e){ok=false;const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r)}$('copy').textContent=ok?'Copied':'Selected. Press Ctrl or ⌘ + C';setTimeout(()=>$('copy').textContent='Copy code',2500)};
 }</script>
 </body></html>

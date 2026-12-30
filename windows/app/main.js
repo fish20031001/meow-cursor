@@ -1,10 +1,10 @@
 const {app,BrowserWindow,Tray,Menu,screen,ipcMain,globalShortcut,nativeImage}=require('electron');
 const fs=require('fs'),path=require('path'),os=require('os');
 const WIN=process.platform==='win32',HOTKEY='Control+Alt+M';
-const COATS={black:'黑貓',orange:'橘貓',calico:'三花貓',tux:'賓士貓',grey:'灰貓',white:'白貓',tabby:'虎斑貓',siamese:'暹羅貓',cow:'乳牛貓',blue:'藍貓',fold:'摺耳貓',leopard:'豹貓'};
-const TRICKS={ball:'搶球',swat:'出掌',roll:'打滾',purr:'呼嚕',dizzy:'暈倒',meow:'喵嗚',hiss:'生氣',startle:'嚇一跳',sad:'難過',tilt:'歪頭',scratch:'磨爪',mill:'原地跑',knead:'踩踏',tug:'拔河',groom:'洗臉',stretch:'伸懶腰'};
+const COATS={black:'Black cat',orange:'Orange cat',calico:'Calico',tux:'Tuxedo cat',grey:'Gray cat',white:'White cat',tabby:'Tabby',siamese:'Siamese',cow:'Cow cat',blue:'Blue cat',fold:'Scottish Fold',leopard:'Bengal'};
+const TRICKS={ball:'Ball',swat:'Swat',roll:'Roll',purr:'Purr',dizzy:'Dizzy',meow:'Meow',hiss:'Hiss',startle:'Startle',sad:'Sad',tilt:'Tilt',scratch:'Scratch',mill:'Jog',knead:'Knead',tug:'Tug',groom:'Groom',stretch:'Stretch'};
 const PARTS=['b','s','p1','p2','w','pt','eye','ring'];
-const SIZES={0.7:'迷你',1:'小',1.3:'中',1.7:'大',2:'特大'};
+const SIZES={0.7:'Mini',1:'Small',1.3:'Medium',1.7:'Large',2:'Extra large'};
 let taking=false,overlay,panel,tray,file,hotkey=false,home=null,timer=null,last={x:NaN,y:NaN},down=false,clicked={t:0,x:0,y:0},from=null,pulling=false;
 const st={coats:['black','orange'],size:1,sound:false,ball:true,rest:false,noshot:true,react:true,tint:{}};
 
@@ -16,7 +16,9 @@ function clean(n){
   if(n.tint&&typeof n.tint==='object'){r.tint={};for(const k of Object.keys(COATS)){const v=n.tint[k];if(!v||typeof v!=='object')continue;const c=Object.entries(v).filter(([p,x])=>PARTS.includes(p)&&typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x));if(c.length)r.tint[k]=Object.fromEntries(c)}}
   return r;
 }
-const load=()=>{try{Object.assign(st,clean(JSON.parse(fs.readFileSync(file,'utf8'))),{rest:false})}catch{}};
+// up to 1.6 the app had a Chinese name, and Windows kept its settings in a folder of that name
+const OLD=()=>path.join(app.getPath('appData'),'喵標','settings.json');
+const load=()=>{try{Object.assign(st,clean(JSON.parse(fs.readFileSync(fs.existsSync(file)?file:OLD(),'utf8'))),{rest:false})}catch{}};
 const save=()=>{try{fs.writeFileSync(file,JSON.stringify(st))}catch{}};
 const autoOn=()=>WIN&&app.isPackaged&&app.getLoginItemSettings({args:['--quiet']}).openAtLogin;
 const setAuto=v=>{if(WIN&&app.isPackaged)app.setLoginItemSettings({openAtLogin:v,args:['--quiet']})};
@@ -39,7 +41,7 @@ const area=d=>({x:d.bounds.x,y:d.bounds.y,width:d.bounds.width,height:d.bounds.h
 function place(d){home=d;overlay.setBounds(area(d));overlay.setBounds(area(d));overlay.setAlwaysOnTop(true,'screen-saver')} // twice: the first call can still use the old screen's scale
 function makeOverlay(){
   home=screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
-  overlay=new BrowserWindow({...area(home),transparent:true,backgroundColor:'#00000000',frame:false,thickFrame:false,hasShadow:false,resizable:false,movable:false,minimizable:false,maximizable:false,focusable:false,skipTaskbar:true,show:false,title:'喵標',
+  overlay=new BrowserWindow({...area(home),transparent:true,backgroundColor:'#00000000',frame:false,thickFrame:false,hasShadow:false,resizable:false,movable:false,minimizable:false,maximizable:false,focusable:false,skipTaskbar:true,show:false,title:'Meow Cursor',
     webPreferences:{preload:path.join(__dirname,'preload.js'),backgroundThrottling:false,autoplayPolicy:'no-user-gesture-required'}});
   overlay.setIgnoreMouseEvents(true);
   overlay.loadFile(path.join(__dirname,'overlay.html'));
@@ -57,7 +59,7 @@ function tick(){
   if(press||freed||p.x!==last.x||p.y!==last.y){last=p;send(overlay,'pointer',{x:p.x-home.bounds.x,y:p.y-home.bounds.y,t:now,press,down:b})}
   if(turned)send(overlay,'wheel',-turned/120);
 }
-function watch(on){clearInterval(timer);timer=on?setInterval(tick,15):null;if(on&&st.react)wheelOn();else wheelOff();if(pulling&&!(on&&st.react)){pulling=false;send(overlay,'drag',false)}from=null}
+function watch(on){clearInterval(timer);timer=on?setInterval(tick,8):null;if(on&&st.react)wheelOn();else wheelOff();if(pulling&&!(on&&st.react)){pulling=false;send(overlay,'drag',false)}from=null}
 
 /* ---------- settings ---------- */
 const view=()=>({...st,auto:autoOn(),canAuto:WIN&&app.isPackaged,hotkey,canHide});
@@ -72,23 +74,23 @@ function menu(){
   if(!tray)return;
   const flip=k=>COATS[k]&&(()=>{const has=st.coats.includes(k),c=has?st.coats.filter(x=>x!==k):[...st.coats,k];apply(c.length?{coats:c}:{})});
   tray.setContextMenu(Menu.buildFromTemplate([
-    {label:'打開設定',click:openPanel},
-    {label:'讓貓休息',type:'checkbox',checked:st.rest,accelerator:hotkey?HOTKEY:undefined,registerAccelerator:false,click:()=>apply({rest:!st.rest})},
+    {label:'Open settings',click:openPanel},
+    {label:'Rest the cats',type:'checkbox',checked:st.rest,accelerator:hotkey?HOTKEY:undefined,registerAccelerator:false,click:()=>apply({rest:!st.rest})},
     {type:'separator'},
-    {label:'哪幾隻上場',submenu:Object.entries(COATS).map(([k,l])=>({label:l,type:'checkbox',checked:st.coats.includes(k),click:flip(k)}))},
-    {label:'大小',submenu:Object.entries(SIZES).map(([v,l])=>({label:l,type:'radio',checked:Math.abs(st.size-v)<.05,click:()=>apply({size:+v})}))},
-    {label:'把戲',submenu:Object.entries(TRICKS).map(([k,l])=>({label:l,click:()=>trick(k)}))},
-    {label:'叫聲',type:'checkbox',checked:st.sound,click:()=>apply({sound:!st.sound})},
-    {label:'毛線球',type:'checkbox',checked:st.ball,click:()=>apply({ball:!st.ball})},
-    {label:'滾輪拖曳反應',type:'checkbox',checked:st.react,click:()=>apply({react:!st.react})},
-    {label:'截圖不拍到貓',type:'checkbox',checked:st.noshot&&canHide,enabled:canHide,click:()=>apply({noshot:!st.noshot})},
+    {label:'Cats',submenu:Object.entries(COATS).map(([k,l])=>({label:l,type:'checkbox',checked:st.coats.includes(k),click:flip(k)}))},
+    {label:'Size',submenu:Object.entries(SIZES).map(([v,l])=>({label:l,type:'radio',checked:Math.abs(st.size-v)<.05,click:()=>apply({size:+v})}))},
+    {label:'Tricks',submenu:Object.entries(TRICKS).map(([k,l])=>({label:l,click:()=>trick(k)}))},
+    {label:'Sound',type:'checkbox',checked:st.sound,click:()=>apply({sound:!st.sound})},
+    {label:'Yarn ball',type:'checkbox',checked:st.ball,click:()=>apply({ball:!st.ball})},
+    {label:'React to scroll and drag',type:'checkbox',checked:st.react,click:()=>apply({react:!st.react})},
+    {label:'Hide from screenshots',type:'checkbox',checked:st.noshot&&canHide,enabled:canHide,click:()=>apply({noshot:!st.noshot})},
     {type:'separator'},
-    {label:'結束喵標',click:()=>app.quit()}
+    {label:'Quit Meow Cursor',click:()=>app.quit()}
   ]));
 }
 function openPanel(){
   if(panel&&!panel.isDestroyed()){if(panel.isMinimized())panel.restore();panel.show();panel.focus();return}
-  panel=new BrowserWindow({width:620,height:Math.min(746,screen.getPrimaryDisplay().workArea.height-48),useContentSize:true,resizable:false,maximizable:false,fullscreenable:false,autoHideMenuBar:true,show:false,title:'喵標',icon:path.join(__dirname,'icon.png'),
+  panel=new BrowserWindow({width:620,height:Math.min(746,screen.getPrimaryDisplay().workArea.height-48),useContentSize:true,resizable:false,maximizable:false,fullscreenable:false,autoHideMenuBar:true,show:false,title:'Meow Cursor',icon:path.join(__dirname,'icon.png'),
     webPreferences:{preload:path.join(__dirname,'preload.js')}});
   panel.removeMenu();panel.loadFile(path.join(__dirname,'panel.html'));
   panel.once('ready-to-show',()=>panel.show());panel.on('closed',()=>panel=null);
@@ -110,7 +112,7 @@ else{
   app.whenReady().then(()=>{
     file=path.join(app.getPath('userData'),'settings.json');load();
     try{hotkey=globalShortcut.register(HOTKEY,()=>apply({rest:!st.rest}))}catch{}
-    tray=new Tray(nativeImage.createFromPath(path.join(__dirname,'tray.png')));tray.setToolTip('喵標');tray.on('click',openPanel);
+    tray=new Tray(nativeImage.createFromPath(path.join(__dirname,'tray.png')));tray.setToolTip('Meow Cursor');tray.on('click',openPanel);
     menu();makeOverlay();
     screen.on('display-metrics-changed',(_,d)=>{if(d.id===home.id)place(d)});
     screen.on('display-removed',()=>place(screen.getDisplayNearestPoint(screen.getCursorScreenPoint())));

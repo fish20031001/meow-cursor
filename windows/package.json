@@ -1,8 +1,8 @@
 {
   "name": "meow-cursor",
-  "productName": "喵標",
-  "version": "1.5.1",
-  "description": "在整個 Windows 桌面上追著游標跑的貓",
+  "productName": "Meow Cursor",
+  "version": "1.7.0",
+  "description": "Cats that chase your cursor all over the Windows desktop",
   "author": "meow-cursor",
   "private": true,
   "main": "app/main.js",
@@ -20,7 +20,6 @@
   "build": {
     "appId": "app.meowcursor.desktop",
     "electronLanguages": [
-      "zh-TW",
       "en-US"
     ],
     "compression": "maximum",
@@ -36,15 +35,15 @@
     },
     "nsis": {
       "include": "build/installer.nsh",
-      "language": "1028",
+      "language": "1033",
       "installerLanguages": [
-        "zh_TW"
+        "en_US"
       ],
       "oneClick": true,
       "perMachine": false,
       "runAfterFinish": true,
       "createDesktopShortcut": true,
-      "shortcutName": "喵標",
+      "shortcutName": "Meow Cursor",
       "artifactName": "MeowCursor-Setup.exe",
       "deleteAppDataOnUninstall": true
     },
