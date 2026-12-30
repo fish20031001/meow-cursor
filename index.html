@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Meow Cursor</title>
-<meta name="description" content="A playful page where small illustrated cats chase the mouse pointer. They walk, gallop, turn in every direction, swat on click, roll on double click, scratch, jog or knead along with the scroll wheel, play tug-of-war while something is dragged, purr or get dizzy when the pointer is shaken, bat a ball of yarn, meow and nap. Huge title letters get knocked over. Visitors pick which of twelve cats join, each with its own build, gait and temper, reshape it from tall to chubby and ugly to cute, dress it in 52 accessories, recolour it, set size and sound, and copy code for their own site. Also known as cat cursor, cursor pet, oneko.">
+<meta name="description" content="A playful page where small illustrated cats chase the mouse pointer. They walk, gallop, turn in every direction, swat on click, roll on double click, scratch, jog or knead along with the scroll wheel, play tug-of-war while something is dragged, purr or get dizzy when the pointer is shaken, bat a ball of yarn, meow and nap. Huge title letters get knocked over. Around New Year they wear party hats under a night sky, clicks launch paw and cat-face fireworks, and a countdown runs to midnight. Visitors pick which of twelve cats join, each with its own build, gait and temper, reshape it from tall to chubby and ugly to cute, dress it in 53 accessories, recolour it, share it as a picture card and a link that opens that very cat, set size and sound, and copy code for their own site. Also known as cat cursor, cursor pet, oneko.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fish20031001.github.io/meow-cursor/">
 <meta property="og:title" content="Meow Cursor 喵標">
@@ -33,6 +33,12 @@ label{display:flex;align-items:center;gap:10px;font-size:15px}input[type=range]{
 .btn{min-height:48px;padding:8px 24px;border-radius:18px;background:var(--pink);color:var(--coal)}
 pre{margin:0;background:#35323b;padding:22px;border-radius:22px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;height:240px;overflow:auto}
 footer{background:var(--coal);color:#cfc8ba;padding-block:22px 34px;font-size:15px}
+/* New Year */
+.play>*{position:relative}.town{display:none}.eve{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}.eve[hidden]{display:none}.eve b{font-weight:400;font-size:clamp(22px,2.6vw,32px);line-height:1.2;font-variant-numeric:tabular-nums}
+.play.night{color-scheme:dark;color:#fff6e4;background:radial-gradient(#ffffffb0 1px,transparent 1.5px) 11px 24px/137px 113px,radial-gradient(#ffe9a8a0 1.4px,transparent 2px) 70px 61px/211px 173px,radial-gradient(#ffffff60 1px,transparent 1.4px) 40px 90px/89px 97px,linear-gradient(#10143a,#27265e 55%,#5b3f7c)}
+.night h1{font-size:clamp(44px,min(10vw,15vh),128px);margin-top:clamp(4px,2vh,20px)}.night #hint{max-width:27em}.night .dock{box-shadow:0 6px 0 #0003}
+.night .town{display:block;position:absolute;left:50%;bottom:0;width:max(100%,1300px);height:auto;transform:translateX(-50%);pointer-events:none}.night h1,.night #hint{transition:opacity .6s}.night.hush h1,.night.hush #hint{opacity:.07}
+@media(max-width:760px){.night .town{bottom:170px;box-shadow:0 170px 0 #1b1a47}}
 /* maker css */
 .mk{--stage:light-dark(#8fd6bd,#1f4a47);--floor:light-dark(#79c7ab,#193d3b);--tile:light-dark(#f1eadb,#3b3745);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:min(100svh,860px);min-height:600px;background:var(--bg);color:var(--ink);line-height:1.5}
 .mk *{min-width:0}.mk h2,.mk h3,.mk p{margin:0;font-weight:400}.mk h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1}.mk h3{font-size:24px;line-height:1.2;margin-right:auto}
@@ -51,15 +57,30 @@ footer{background:var(--coal);color:#cfc8ba;padding-block:22px 34px;font-size:15
 .mk-tint{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.mk-tint label,.mk-head label{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
 .mk input[type=color]{width:40px;height:40px;padding:0;border:3px solid var(--tile);border-radius:50%;background:none;cursor:pointer;flex:none}.mk input[type=color]::-webkit-color-swatch-wrapper{padding:0}.mk input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}.mk input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 @media(max-width:820px){.mk{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}.mk-stage{position:sticky;top:0;height:50svh;min-height:330px;padding:12px 14px;z-index:2}.mk-stage header p{display:none}.mk-panel{overflow:visible}.mk h2{font-size:24px}.mk-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px;pointer-events:auto}.mk-bar button{flex:none}.mk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mk-grid canvas{width:64px;height:64px}}
+.mk .mk-bar .mk-go{background:var(--coal);color:#fff6e4}
+.mk-share{width:min(880px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);border:0;border-radius:30px;padding:26px;background:var(--bg);color:var(--ink);overflow:auto}.mk-share::backdrop{background:#222026b8}
+.mk-share[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 30px;align-items:center}
+.mk-share img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;border-radius:20px;background:var(--tile)}
+.mk-side{display:grid;gap:16px;align-content:center}.mk-side h3{font-size:clamp(26px,3.2vw,36px);line-height:1.1}.mk-side>label{display:grid;gap:4px;font-size:15px}
+.mk-side input[type=text]{font:inherit;font-size:19px;color:inherit;min-height:50px;width:100%;padding:8px 16px;border:0;border-radius:16px;background:var(--tile)}
+.mk-side h3:focus{outline:0}.mk-dots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mk .mk-dots button{width:44px;height:44px;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--tile)}.mk .mk-dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
+.mk .mk-dots .mk-pose,.mk .mk-acts button{min-height:48px;padding:8px 20px;border-radius:18px;background:var(--tile);font-size:17px}.mk .mk-dots .mk-pose{width:auto;height:auto;min-height:44px;border:0;box-shadow:none;font-size:16px}
+.mk-acts{display:flex;flex-wrap:wrap;gap:8px}.mk .mk-acts button{flex:1 1 40%}.mk .mk-acts .hot{background:var(--pink);color:var(--coal)}.mk .mk-share button[hidden]{display:none}
+.mk .mk-note{font-size:15px;line-height:1.5}.mk .mk-shut{justify-self:start;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.mk-share{padding:16px;border-radius:24px}.mk-share[open]{grid-template-columns:minmax(0,1fr);gap:14px}.mk-share img{width:auto;height:min(44svh,440px);margin:auto}.mk-side{gap:12px}}
 /* end maker css */
+.dock[hidden]{display:none}.visit .btn{font-size:19px}.visit .tog{min-height:48px;border-radius:18px;padding-inline:20px;font-size:17px}body.guest #make{display:none}
 @media(max-width:760px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.take .in{grid-template-columns:minmax(0,1fr)}.dock{gap:8px 14px}.coats button,.coats canvas{width:46px;height:46px}.coats button{border-radius:15px}label input[type=range]{width:96px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="play" id="play">
-<nav class="in"><b>Meow Cursor</b><a href="#acts">Tricks</a><a href="#make">Dress up</a><a href="#take">Get the code</a></nav>
+<svg class="town" aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1600 470"><path fill="#2c2760" d="M0 470V190h70v-40h90v60h50v-90h80v70h60v-30h110v60h60V110h90v80h50v-50h100v70h70V90h80v110h60v-60h100v50h70v-80h90v100h60v-50h110v40h70v-90h90v70h60V470z"/><path fill="#1b1a47" d="M0 470V240l45-34 45 34v-22h90v30h40v-70h22v-14h14v14h64v60h50l40-30 40 30v-40h110v50h60v-90l50-34 50 34v80h60v-46h120v36h60l45-34 45 34v-50h90v60h48v-26h8v-22h-6l8-24h-5l7-24h-5l7-24h-4l6-24h8v-34h4v34h8l6 24h-4l7 24h-5l7 24h-5l8 24h-6v22h8v26h50v-50h100v40h50l45-34 45 34v-60h22v-12h14v12h60v80h104V470z"/><path fill="#ffd36b" d="M110 236h12v14h-12zM140 236h12v14h-12zM236 198h12v14h-12zM262 222h12v14h-12zM438 226h12v14h-12zM470 226h12v14h-12zM470 250h12v14h-12zM616 190h14v16h-14zM650 190h14v16h-14zM650 222h14v16h-14zM740 232h12v14h-12zM790 232h12v14h-12zM962 220h12v14h-12zM990 244h12v14h-12zM1250 226h12v14h-12zM1290 226h12v14h-12zM1440 196h12v14h-12zM1466 220h12v14h-12zM1540 254h12v14h-12zM30 250h12v14h-12zM380 254h12v14h-12zM872 254h12v14h-12z"/></svg>
+<nav class="in"><b>Meow Cursor</b><a href="#acts">Tricks</a><a href="#make">Dress up</a><a href="#take">Get the code</a><button class="tog" id="party" aria-pressed="true" hidden>New Year party</button></nav>
 <div class="in"><h1 id="title" aria-label="Cats chase your cursor"><span aria-hidden="true">Cats chase</span><span aria-hidden="true">your cursor</span></h1>
-<p id="hint">Move the mouse and they come running. Knock the letters over, throw them the yarn ball to fight over, or try scrolling and dragging.</p></div>
-<div class="dock"><div class="coats" id="coats" role="group" aria-label="Choose which cats come out"></div><p id="who" aria-live="polite"></p><label>Size<input type="range" id="size" min="0.7" max="2" step="0.1"></label><div class="togs"><button class="tog" id="sound" aria-pressed="false">Sound: off</button><button class="tog" id="dress">Dress up</button><button class="tog" id="pause" aria-pressed="false">Rest the cats</button></div><div class="tint" id="tint" role="group" aria-label="Change colors"></div></div>
+<p id="hint">Move the mouse and they come running. Knock the letters over, throw them the yarn ball to fight over, or try scrolling and dragging.</p>
+<div class="eve" id="eve" hidden><b id="left" role="timer" aria-live="off"></b><button class="btn" id="boom">Light the fireworks</button></div></div>
+<div class="dock visit" id="visit" hidden><button class="btn" id="mine">Make my own cat</button><button class="tog" id="remix">Start from this one</button></div>
+<div class="dock" id="dock"><div class="coats" id="coats" role="group" aria-label="Choose which cats come out"></div><p id="who" aria-live="polite"></p><label>Size<input type="range" id="size" min="0.7" max="2" step="0.1"></label><div class="togs"><button class="tog" id="sound" aria-pressed="false">Sound: off</button><button class="tog" id="dress">Dress up</button><button class="tog" id="pause" aria-pressed="false">Rest the cats</button></div><div class="tint" id="tint" role="group" aria-label="Change colors"></div></div>
 </header>
 <main>
 <section class="acts" id="acts"><div class="in"><h2>Tricks</h2><p>Click any of these and the cats on screen will do it too.</p><div class="row" id="row"></div></div></section>
@@ -69,7 +90,7 @@ footer{background:var(--coal);color:#cfc8ba;padding-block:22px 34px;font-size:15
 <footer><div class="in">Inspired by <a href="http://catcursor.space/">Cat cursor</a> by Bitan. The cats, animation and code here were made from scratch and are not affiliated with the original author.</div></footer>
 <script>
 function catCursor(o){
-  o=Object.assign({coats:['black'],size:1,sound:false,ball:true,react:true,tint:{},look:{}},o);
+  o=Object.assign({coats:['black'],size:1,sound:false,ball:true,react:true,party:true,bare:false,tint:{},look:{}},o);
   const TAU=Math.PI*2,{sin,cos,abs,min,max,PI,hypot,atan2,random}=Math,SP=.42,CP=.907;
   const W=250,H=240,OX=125,OY=172;
   const mix=(a,b,u)=>a+(b-a)*u,clamp=(v,a,b)=>max(a,min(b,v)),ease=u=>u*u*(3-2*u),turn=(a,b)=>atan2(sin(a-b),cos(a-b));
@@ -100,6 +121,7 @@ function catCursor(o){
      c: 'm' the item's colour, 'd' darker, 'l' lighter, or a hex colour. m: also mirrored to the other side. a: spin, flap, bob or sway. up: on the back, stand upright instead of leaning with the spine */
   const WEAR={
     hat:{
+      newyear:{n:'New Year hat',c:'#8b5fd0',s:[...Array.from({length:12},(_,i)=>({c:i%2?'#ffd23f':'#fff3c4',p:[[Math.cos(i/6*Math.PI)*9.4,Math.sin(i/6*Math.PI)*9.4,-1.4,2.5]]})),{t:'disc',c:'m',p:[[0,0,-1,8.8],[0,0,25,.8]]},{t:'disc',c:'#ffd23f',p:[[0,0,5.4,7],[0,0,8.6,5.9]]},{t:'disc',c:'l',p:[[0,0,14.4,4.2],[0,0,17,3.3]]},...[0,1,2,3,4,5,6].map(i=>{const a=i/3.5*Math.PI,x=Math.cos(a),y=Math.sin(a);return{t:'tube',c:['#ffd23f','#ff5c7a','#4fb4ff'][i%3],a:'sway',p:[[0,0,25,1.1],[x*4,y*4,30,1],[x*8,y*8,28+i%2*3,.9]]}}),{c:'#fff3c4',p:[[0,0,26,2.4]]}]},
       frog:{n:'Frog',c:'#6cbb4a',s:[{t:'disc',c:'m',p:[[0,0,-3,11.6],[0,0,3,10],[0,0,7,6]]},{c:'m',m:1,p:[[1,6.2,8,4.8]]},{c:'#fff',m:1,p:[[4.4,6.4,9,3]]},{c:'#1d1a1e',m:1,p:[[7,6.4,9.4,1.5]]},{t:'tube',c:'d',p:[[11.4,-4,1,.7],[12,0,-.4,.7],[11.4,4,1,.7]]}]},
       mushroom:{n:'Mushroom',c:'#e2483d',s:[{c:'#fff3dc',p:[[0,0,0,4.4],[0,0,6,4]]},{t:'disc',c:'m',p:[[0,0,6,12],[0,0,10,10.4],[0,0,14,6],[0,0,15.5,2]]},{c:'#fff',m:1,p:[[7,4.6,11.4,1.7]]},{c:'#fff',m:1,p:[[-5,6,12,1.8]]},{c:'#fff',p:[[1.5,0,15.4,2.1]]},{c:'#fff',p:[[-9,0,10.5,1.5]]}]},
       orange:{n:'Tangerine',c:'#ff9d2b',s:[{c:'m',p:[[0,0,6,7.8]]},{c:'l',p:[[4.4,-3,10,1.3]]},{t:'tube',c:'#6b4a24',p:[[0,0,13,.9],[0,0,15.5,.8]]},{c:'#4f9e3a',p:[[0,.5,14.6,.6],[0,5,16.6,2],[0,9,16.8,.5]]}]},
@@ -141,11 +163,11 @@ function catCursor(o){
     z.leg=max(-8.5,(Q.leg||0)+S1(v.tall,25,9));z.nk=S1(v.tall,15,9);z.xf=max(0,v.fat)*17;z.fat=(Q.fat||0)+S1(v.fat,17,6.2);z.th=max(0,-v.fat);z.ln=1+S1(v.len,1.5,.42);
     z.hd=1+S1(v.head,.5,.32)+S1(cute,.1,.02);z.ear=(Q.ear||1)*(1+S1(v.ear,.6,.5));z.tl=(Q.tl||1)*(1+S1(v.tail,.65,.78));z.tw=(Q.tw||0)+S1(v.fluff,6.5,2.2);
     z.cute=max(0,cute);z.ugly=max(0,-cute);z.et=v.ears=='own'?(Q.fold?'fold':'point'):v.ears;z.fold=0;z.face=v.face=='own'?'':v.face;return z}
-  function skin(n){const C=COATS[n],lk=o.look&&o.look[n],d=o.tint&&o.tint[n]||(lk?{}:null);if(!d)return C;const key=JSON.stringify([d,lk]);if(skins[n]&&skins[n].key==key)return skins[n].C;
+  function skin(n,wear){const C=COATS[n],lk=wear||o.look&&o.look[n],d=o.tint&&o.tint[n]||(lk?{}:null);if(!d)return C;const key=JSON.stringify([d,lk]),at=wear?n+'+':n;if(skins[at]&&skins[at].key==key)return skins[at].C;
     const r=Object.assign({},C);for(const[k]of C.parts)if(/^#[0-9a-f]{6}$/i.test(d[k]))r[k]=d[k];
     if(r.b!=C.b){const y=lum(r.b);r.l=y<.22?toward(r.b,'#ffffff',.24):toward(r.b,'#000000',.24);r.rim=C.w?r.b:y>.8?toward(r.b,'#000000',.13):undefined;r.fold=toward(r.b,'#000000',.13)}
     if(n=='cow')r.p2=r.p1;if(C.m){const f=full(r.pt||r.b);if(f!=full(C.pt||C.b))r.m=lum(f)<.4?toward(f,'#ffffff',.72):toward(f,'#000000',.68)}
-    if(lk){const v=Object.assign({},LOOK0,lk);r.z=shaped(BUILD[n],v);r.deco=v;const e=full(r.pt||r.b);r.fold=lum(e)<.2?toward(e,'#ffffff',.2):toward(e,'#000000',.13)}skins[n]={key,C:r};return r}
+    if(lk){const v=Object.assign({},LOOK0,lk);r.z=shaped(BUILD[n],v);r.deco=v;const e=full(r.pt||r.b);r.fold=lum(e)<.2?toward(e,'#ffffff',.2):toward(e,'#000000',.13)}skins[at]={key,C:r};return r}
   // build: z size, leg, fat, ear length, tail length, tail thickness
   const BUILD={black:{},orange:{z:1.06,fat:2.2,tl:.95},calico:{z:.95,ear:.95},tux:{leg:1.5,tl:1.08},grey:{z:.97},white:{z:.92,ear:1.06,tl:1.1,tw:1},tabby:{z:1.02,fat:.8},siamese:{leg:4,fat:-1.6,ear:1.14,tl:1.18,tw:-.5},cow:{z:.98,leg:1},blue:{z:1.08,leg:-1.5,fat:3.4,ear:.78,tl:.82,tw:1.2},fold:{z:.94,leg:-3.5,fat:2,fold:1,tl:.85,tw:.8},leopard:{z:1.05,leg:2.5,fat:-.8,ear:.9,tl:1.12,tw:.6}};
   /* temper: how each one moves and what it does when nobody bothers it
@@ -408,7 +430,7 @@ function catCursor(o){
   }
   const FONT='Huninn,ui-rounded,"Segoe UI",system-ui,sans-serif',INK='#222026';
   function draw(cv,st,s){const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(s,0,0,s,OX*s,OY*s);
-    const z=(COATS[st.coat].z||{}).z||1;c.scale(z,z);const C=skin(st.coat),k=limbs(st.k,C.z||{});body(c,k,st.h,C,st.t,st.lag,s*z);fx(c,Object.assign({},st,{k}))}
+    const z=(COATS[st.coat].z||{}).z||1;c.scale(z,z);const C=skin(st.coat,st.wear),k=limbs(st.k,C.z||{});body(c,k,st.h,C,st.t,st.lag,s*z);fx(c,Object.assign({},st,{k}))}
   function fx(c,st){const{n,t,p}=st,k=st.k,h=st.h+k.yaw,hx=k.head[0]*cos(h)-k.head[1]*sin(h),hy=-k.head[2]*CP+(k.head[0]*sin(h))*SP;c.lineCap=c.lineJoin='round';
     const T=(s,x,y,z,a,r)=>{c.save();c.globalAlpha=clamp(a,0,1);c.translate(x,y);c.rotate(r||0);c.font=z+'px '+FONT;c.textAlign='center';c.lineWidth=5;c.strokeStyle='#fff';c.strokeText(s,0,0);c.fillStyle=INK;c.fillText(s,0,0);c.restore()};
     if(n=='meow'){const a=seg(p,.04,.16)*(1-seg(p,.88,1));if(a>.02){const w=Math.floor(t*9)%3;c.save();c.translate(hx,hy-50);c.scale(a,a);c.rotate(-.05+w*.025);c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=2.4;
@@ -507,7 +529,7 @@ function catCursor(o){
         const mx=mouse.x,my=mouse.y+14*s,x=this.x-mx,y=(this.y-my)/.72,r=hypot(x,y)||1,want=L*(1+max(0,y/r)*.55),g=r>want?1-Math.exp(-dt*22):1-Math.exp(-dt*3),nx=this.x+(mx+x/r*want-this.x)*g,ny=this.y+(my+y/r*want*.72-this.y)*g;
         this.vx=clamp((nx-this.x)/max(dt,.004),-1600*s,1600*s);this.vy=clamp((ny-this.y)/max(dt,.004),-1600*s,1600*s);this.tow=(this.tow||0)+(clamp((hypot(this.vx,this.vy)/s-60)/420,0,1)-(this.tow||0))*min(1,dt*7);this.act.t=min(this.act.t,.5)}
       this.x+=this.vx*dt;this.y+=this.vy*dt;const sp=hypot(this.vx,this.vy)/s;
-      const fc=way&&way.face,see=toy&&!mine||game&&!way,fx=see?ball.x:fc?fc.x:mouse.x,fy=see?ball.y:fc?fc.y-30*s:mouse.y;if(fc&&!this.moving&&d<32*s)this.meet(dt);let goal,rate=9;
+      const fc=way&&way.face,see=toy&&!mine||game&&!way,up=!see&&!fc&&sky.see&&now<sky.see.until?sky.see:null,fx=see?ball.x:fc?fc.x:up?up.x:mouse.x,fy=see?ball.y:fc?fc.y-30*s:up?up.y:mouse.y;if(fc&&!this.moving&&d<32*s)this.meet(dt);let goal,rate=9;
       if(sp>30)goal=atan2(this.vy/.62,this.vx);else{const right=fx==null?this.i%2==0:fx>this.x;goal=toy?atan2((fy-this.y)/.5,fx-this.x):right?.95:PI-.95;rate=6}
       if(held){goal=atan2((mouse.y+14*s-this.y)/.62,mouse.x-this.x);rate=14}
       this.h+=clamp(turn(goal,this.h),-1,1)*min(1,dt*rate)*(abs(turn(goal,this.h))>2?1.5:1);
@@ -533,7 +555,7 @@ function catCursor(o){
         else{const m=mates.length&&random()<.5?mates[random()*mates.length|0]:null,a=(m?atan2(m.y-ball.y,m.x-ball.x):atan2(ball.y-this.y,ball.x-this.x))+(random()-.5)*1.1,v=330+random()*300;bat(cos(a)*v,sin(a)*v*.75)}}
       // every cat moves on every frame; redrawing the pose is the costly part, so when many are up they take turns
       this.calm=REST[n]&&this.w>=1&&!md||n=='nap'&&this.w>=1;const zz=(COATS[this.coat].z||{}).z||1,turns=(this.calm?half?cats.length>6?2:1:2:share)*(quick?2:1);
-      if(this.blank||!((tick+this.i)%turns)){this.blank=false;draw(this.c,{coat:this.coat,k,h:this.h,t:n=='scratch'?this.turn:this.t,rope:held?[(mouse.x-this.x)/s/zz,(mouse.y-this.y)/s/zz]:null,lag:this.lag,n,p,dust:this.dust,mt:pm?this.pt:this.mt},s*dpr)}
+      if(this.blank||!((tick+this.i)%turns)){this.blank=false;draw(this.c,{coat:this.coat,wear:dressed(this.coat),k,h:this.h,t:n=='scratch'?this.turn:this.t,rope:held?[(mouse.x-this.x)/s/zz,(mouse.y-this.y)/s/zz]:null,lag:this.lag,n,p,dust:this.dust,mt:pm?this.pt:this.mt},s*dpr)}
       this.c.style.transform=`translate(${this.x-OX*s}px,${this.y-OY*s}px)`;this.c.style.zIndex=Z+Math.round(this.y)+(held?innerHeight:0)}
   }
   /* ---------- the ball of yarn: drag it and let go ---------- */
@@ -558,6 +580,64 @@ function catCursor(o){
     else if(!ball.held){ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.r+=ball.vx*dt/22;const f=Math.exp(-dt*1.5);ball.vx*=f;ball.vy*=f;const m=28;if(ball.x<m&&ball.vx<0||ball.x>innerWidth-m&&ball.vx>0)ball.vx*=-.8;if(ball.y<m+60&&ball.vy<0||ball.y>innerHeight-m&&ball.vy>0)ball.vy*=-.8;ball.x=clamp(ball.x,m,innerWidth-m);ball.y=clamp(ball.y,m+60,innerHeight-m);ball.fast=hypot(ball.vx,ball.vy)}
     const c=ball.c.getContext('2d');c.setTransform(3,0,0,3,84,84);c.clearRect(-28,-28,56,56);c.fillStyle='rgba(30,25,40,.13)';c.beginPath();c.ellipse(5,19,20,6,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(0,0,22.5,0,TAU);c.fill();c.save();c.rotate(ball.r);c.beginPath();c.arc(0,0,19.5,0,TAU);c.fillStyle='#ff5c7a';c.fill();c.clip();c.lineWidth=2;c.strokeStyle='#c93456';for(const[g,l]of[[.3,4],[1.9,4],[-.8,3]]){c.save();c.rotate(g);for(let i=0;i<l;i++){c.beginPath();c.ellipse(0,-34+i*7,26,24,0,.5,PI-.5);c.stroke()}c.restore()}c.restore();
     ball.c.style.transform=`translate(${ball.x-28}px,${ball.y-28}px)`;ball.c.style.zIndex=Z+Math.round(ball.own?ball.own.y+(sin(ball.own.h)>-.35?1:-1):ball.y)}
+  /* ---------- New Year: party hats, fireworks and a countdown. Only from Dec 26 to Jan 3, by the visitor's own clock ---------- */
+  const season=d=>{const m=d.getMonth(),n=d.getDate();return m==11&&n>25||m==0&&n<4},HATC=['#ff5c7a','#3f86c9','#8b5fd0','#2fa58a','#ff8a2b','#e8364f'],SPARK=['#ff5c7a','#ffc52e','#4fb4ff','#7ddc6b','#b58bff','#ff9447','#4fe0cf'];
+  let feast=false,seasonAt=0;
+  // a cat that already has a hat keeps it
+  const dressed=n=>{const l=o.look&&o.look[n];if(!feast||o.bare||l&&l.hat)return null;const i=Object.keys(COATS).indexOf(n);return Object.assign({},l,{hat:'newyear',hatc:HATC[i%HATC.length]})};
+  const sky={c:null,l:[],q:[],t:0,jump:0,year:0,left:null,next:new Date(new Date().getFullYear()+1,0,1).getTime()};
+  // the dots of a picture, about 1 unit from the middle: [x, y, colour]
+  const ringOf=(n,x,y,a,b,k)=>Array.from({length:n},(_,i)=>[x+cos(i/n*TAU)*a,y+sin(i/n*TAU)*b,k]),lineOf=(l,n,k)=>l.slice(1).flatMap((q,i)=>Array.from({length:n},(_,j)=>[mix(l[i][0],q[0],j/n),mix(l[i][1],q[1],j/n),k]));
+  const words={};
+  function wordDots(s){if(words[s])return words[s];const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true}),F='900 100px "Arial Black",Arial,sans-serif';g.font=F;const w=c.width=Math.ceil(g.measureText(s).width)+20,h=c.height=120;g.font=F;g.textBaseline='middle';g.fillText(s,10,62);
+    const d=g.getImageData(0,0,w,h).data,r=[],st=6.6;for(let y=3,j=0;y<h;y+=st,j++)for(let x=3+(j%2)*st/2;x<w;x+=st)if(d[((y|0)*w+(x|0))*4+3]>140)r.push([(x-w/2)/60,(y-h/2)/60,Math.floor((x-10)/(w-20)*s.length)]);return words[s]=r}
+  const SHOW={
+    peony:()=>[1,.68,.36].flatMap((r,k)=>ringOf([26,18,9][k],0,0,r,r,k)),
+    willow:()=>ringOf(30,0,0,1,1,0).concat(ringOf(18,0,0,.6,.6,0)),
+    paw:()=>[...ringOf(26,0,.34,.5,.4,0),...ringOf(14,0,.36,.27,.21,0),[0,.36,0],...[[-.72,-.12],[-.28,-.55],[.28,-.55],[.72,-.12]].flatMap(([x,y])=>[...ringOf(11,x,y,.17,.23,1),[x,y-.06,1],[x,y+.06,1]])],
+    cat:()=>[...Array.from({length:36},(_,i)=>{const a=-.62+i/35*(PI+1.24);return[cos(a)*.86,.12+sin(a)*.72,0]}),...lineOf([[-.72,-.3],[-.74,-1],[-.27,-.56],[.27,-.56],[.74,-1],[.72,-.3]],8,0),...[-1,1].flatMap(s=>[...ringOf(9,s*.34,.02,.1,.15,1),...lineOf([[s*.6,.3],[s*1.18,.2]],4,2),...lineOf([[s*.6,.44],[s*1.16,.52]],4,2)]),...lineOf([[-.2,.4],[-.1,.5],[0,.4],[.1,.5],[.2,.4],[.2,.4]],2,2)],
+    heart:()=>Array.from({length:44},(_,i)=>{const a=i/44*TAU;return[sin(a)**3,-(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a))/16,i%2]})};
+  // over a page or wallpaper of unknown colour the sparks get the same white sticker edge as the cats; over a night sky (option sky) they glow
+  // k: what it draws, z: how big, word: the letters when it writes something
+  function burst(x,y,k,z,word){const s=min(innerWidth,innerHeight),R=z||clamp(s*.17,80,190)*(.85+random()*.35),c0=random()*7|0,col=[0,1,2].map(i=>SPARK[(c0+i*2)%7]),pic=k=='paw'||k=='cat'||k=='heart',tilt=pic?(random()-.5)*.35:word?0:random()*TAU,ct=cos(tilt),st=sin(tilt);
+    if(k=='willow')col[0]='#ffc52e';const by={};for(const[a,b,n]of word?wordDots(word):SHOW[k]()){const j=pic||word?1:.9+random()*.2,X=(a*ct-b*st)*R*j,Y=(a*st+b*ct)*R*j;const w=word?SPARK[(n*2+c0)%7]:col[n];(by[w]=by[w]||[]).push([X,Y])}
+    sky.l.push({x,y,k:word?'word':k,t:0,life:word?word.length<3?1:3.4:k=='willow'?2.5:pic?2.2:1.7,by,R,w:word?max(2.4,R*.052):clamp(R*.034,2.6,6)});
+    boom();
+    if(word&&word.length<3)return;
+    // the ones just sitting around look up; the shy ones jump, but only at the first bang
+    sky.see={x,y,until:now+1.4};for(const c of cats)if(REST[c.n]&&!c.act&&!c.mood&&!ball.team.has(c)){c.rest=min(c.rest,1);if((c.coat=='white'||c.coat=='calico')&&now>sky.jump){sky.jump=now+20;c.go('startle')}else if(random()<.45)c.feel('star',1.6)}}
+  const KINDS=['peony','paw','willow','cat','peony','heart'];let nth=random()*6|0;
+  function shoot(x,y,k,word,z){if(off||sky.l.length>24)return;x=clamp(x,30,innerWidth-30);y=clamp(y,50,innerHeight-60);const x0=clamp(x+(random()-.5)*120,20,innerWidth-20);sky.l.push({x,y,x0,y0:innerHeight+10,k:'up',t:0,life:.5+.35*(innerHeight-y)/innerHeight,then:()=>burst(x,y,k||KINDS[nth++%6],z,word),col:SPARK[random()*7|0]});whistle()}
+  // a whole show: a few pictures in different places, then the year if asked
+  function fireworks(n,word){const[X0,Y0,X1,Y1]=o.sky&&o.sky()||[innerWidth*.08,innerHeight*.14,innerWidth*.92,innerHeight*.46],W0=X1-X0,H0=Y1-Y0;n=n||7;if(sky.q.length>30)return;const t=now;for(let i=0;i<n;i++)sky.q.push([t+i*.42+random()*.15,()=>shoot(X0+W0*((i*.382+random()*.12)%1),Y0+H0*random())]);if(word)sky.q.push([t+n*.42+.5,()=>shoot(X0+W0/2,Y0+H0*.5,null,String(word),wordSize(String(word),W0*.96))])}
+  const wordSize=(s,w)=>min((w||innerWidth*.8)/max(1.2,s.length*1.12),innerHeight*.3,240);
+  const theYear=()=>{const d=new Date;return d.getFullYear()+(d.getMonth()>5?1:0)};
+  function midnight(y){sky.q=[[now,()=>burst(innerWidth/2,innerHeight*.33,null,wordSize(y),y)],[now+1.6,()=>fireworks(10)],[now+7,()=>fireworks(12,y)]];for(const c of cats)if(c!=tug.c)c.go(random()<.5?'meow':'roll')}
+  let sad;const quiet=()=>{const l=ac.sampleRate*.9|0;if(!sad){sad=ac.createBuffer(1,l,ac.sampleRate);const q=sad.getChannelData(0);for(let i=0;i<l;i++)q[i]=(random()*2-1)*(1-i/l)**3}return sad};
+  function boom(){if(!o.sound)return;try{ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume();const n=ac.currentTime,s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=quiet();b.type='lowpass';b.frequency.setValueAtTime(1500+random()*900,n);b.frequency.exponentialRampToValueAtTime(140,n+.6);g.gain.value=.3;s.connect(b);b.connect(g);g.connect(ac.destination);s.start(n)}catch(e){}}
+  function whistle(){if(!o.sound)return;try{ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume();const n=ac.currentTime,s=ac.createOscillator(),g=ac.createGain();s.type='sine';s.frequency.setValueAtTime(500,n);s.frequency.exponentialRampToValueAtTime(1500+random()*500,n+.6);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.035,n+.1);g.gain.linearRampToValueAtTime(0,n+.6);s.connect(g);g.connect(ac.destination);s.start(n);s.stop(n+.65)}catch(e){}}
+  function drawSky(dt){
+    const at=Date.now();if(at>seasonAt){seasonAt=at+1000;const f=!!o.party&&season(new Date(at));if(f!=feast){feast=f;for(const c of cats)c.blank=true}}
+    // the last ten seconds, then the New Year. A page that was asleep at midnight still gets it for ten minutes
+    const left=sky.next-at;if(left<=0){const y=new Date(sky.next).getFullYear();sky.next=new Date(y+1,0,1).getTime();sky.left=null;if(feast&&left>-6e5)midnight(String(y))}
+    else if(left<=10000&&feast){const n=Math.ceil(left/1000);if(n!=sky.left){sky.left=n;sky.q=[];burst(innerWidth/2,innerHeight*.33,null,min(innerHeight*.2,180),String(n))}}
+    while(sky.q.some(e=>e[0]<=now)){const i=sky.q.findIndex(e=>e[0]<=now);sky.q.splice(i,1)[0][1]()}
+    if(!sky.l.length){if(sky.c){sky.c.remove();sky.c=null}return}
+    let c=sky.c;const r=innerWidth*innerHeight>2.2e6?1:min(1.5,dpr);
+    if(!c){c=sky.c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText=layer+'width:100%;height:100%';c.style.zIndex=Z-1;document.body.append(c)}
+    const w=Math.round(innerWidth*r),h=Math.round(innerHeight*r);if(c.width!=w||c.height!=h){c.width=w;c.height=h}
+    const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);g.setTransform(r,0,0,r,0,0);g.lineCap='round';
+    const l=sky.l;sky.l=[];for(const f of l){f.t+=dt;if(f.t>=f.life){if(f.then)f.then();continue}sky.l.push(f)}
+    for(const f of sky.l){const u=f.t/f.life;
+      if(f.k=='up'){const P2=u=>{const e=1-(1-u)**2;return[mix(f.x0,f.x,e)+sin(u*16)*3,mix(f.y0,f.y,e)]};for(let i=7;i>=0;i--){const q=P2(max(0,u-i*.028));g.globalAlpha=1-i/8;g.fillStyle=i?f.col:'#fff6d8';g.beginPath();g.arc(q[0],q[1],i?3.4-i*.3:3.6,0,TAU);g.fill()}g.globalAlpha=1;continue}
+      const will=f.k=='willow',word=f.k=='word',K=word?7:will?2.6:4.2,G=will?46:word?5:20,D=t=>1-Math.exp(-K*max(0,t)),drop=t=>G*t*t,t1=f.t,t0=t1-(will?.3:word?.05:.1),a=D(t1),b=D(t0),ya=drop(t1),yb=drop(max(0,t0));
+      if(f.t<.16){g.globalAlpha=1-f.t/.16;g.fillStyle='#fff6d8';g.beginPath();g.arc(f.x,f.y,f.R*(.12+f.t*1.6),0,TAU);g.fill()}
+      const fade=clamp((1-u)/.4,0,1),W1=f.w*(.35+.65*fade);g.globalAlpha=fade;
+      for(const col in f.by){g.strokeStyle=col;g.beginPath();f.by[col].forEach(([x,y],i)=>{
+        if(u>.55&&!word&&(i*7+(f.t*18|0))%5==0)return; // crackle on the way out
+        const X=f.x+x*a,Y=f.y+y*a+ya;g.moveTo(f.x+x*b,f.y+y*b+yb);g.lineTo(X+.01,Y)});if(!o.sky){g.strokeStyle='#fff';g.lineWidth=W1+3.6;g.stroke();g.strokeStyle=col}else if(u<.75){g.globalAlpha=fade*.13;g.lineWidth=W1*3;g.stroke();g.globalAlpha=fade}g.lineWidth=W1;g.stroke()}
+      g.globalAlpha=1}
+  }
   /* ---------- pointer ---------- */
   let flips=[],sx=0,lastx=0;
   // the cat the pointer is really on, front one first
@@ -593,19 +673,19 @@ function catCursor(o){
     if(now-mouse.at>.05){const f=Math.exp(-dt*25);mouse.vx*=f;mouse.vy*=f}
     {const u=min(1,dt*9);mouse.hx+=(mouse.vx-mouse.hx)*u;mouse.hy+=(mouse.vy-mouse.hy)*u}
     tick++;pace+=(dt-pace)*.05;quick=pace<(quick?.0115:.0105);share=Math.ceil(cats.reduce((a,c)=>a+(c.calm?.5:1),0)/6)||1;
-    for(const c of cats)c.step(dt)}
+    for(const c of cats)c.step(dt);drawSky(dt)}
   function fit(){dpr=min(2,devicePixelRatio||1);for(const c of cats)c.fit()}
   const api={all:COATS,look0:LOOK0,wear:WEAR,cats,ball,scroll,drag,
-    set(n){Object.assign(o,n);if(n.size||n.coats)fit();
+    set(n){Object.assign(o,n);seasonAt=0;if(n.size||n.coats)fit();
       if(n.coats){const keep=cats.filter(c=>n.coats.includes(c.coat));for(const c of cats)if(!keep.includes(c))c.c.remove();for(const k of n.coats)if(!keep.some(c=>c.coat==k)){const i=[...Array(12).keys()].find(j=>!keep.some(c=>c.i==j)),a=n.at&&n.at[k];const c=new Cat(k,i,a?a[0]:i%2?innerWidth+60:-60,a?a[1]:innerHeight*.7);keep.push(c);if(!a&&mouse.x==null){c.out=[innerWidth*(.14+.065*c.i),innerHeight*(.5+random()*.38)];setTimeout(()=>c.out=null,2500)}}
         cats.length=0;cats.push(...keep)}
       for(const c of cats){const l=o.look[c.coat]||{},g=TEMPER[c.coat],f=1-max(0,l.fat||0)*.38+(l.tall||0)*.1;c.g=Object.assign({},g,{top:g.top*f,wf:g.wf*(1+(l.tall||0)*.25)})}},
-    play,run(n){for(const c of cats)if(c!=tug.c)c.go(n)},go(x,y){mouse.x=x;mouse.y=y},
+    shoot,fireworks,season:()=>season(new Date),year:theYear,next:()=>sky.next,play,run(n){if(n=='fireworks')return fireworks(7,season(new Date)?theYear():'');for(const c of cats)if(c!=tug.c)c.go(n)},go(x,y){mouse.x=x;mouse.y=y},
     portrait(cv,n,t,coat,h,s,m,lk){if(lk){const was=o.look;o.look=Object.assign({},was,{[coat]:lk});api.portrait(cv,n,t,coat,h,s,m);o.look=was;return}const d=DUR[n]||1,p=n=='purr'?0:(t%(d+.6))/d,q=p>1&&DUR[n]?'stand':n,r=pose(q,t,min(1,p),n=='tug'?0:t*(n=='run'?13:8),TEMPER[coat]),k=!SAME[q]&&cos(h)<0?flip(r):r;k.mood=m||r.mood;draw(cv,{coat,k,h,t,lag:null,n:q,p:min(1,p)},s)},
     // the small head shot used on buttons: same clothes, but a regular build, so the face always fits
     icon(g,k,px){const l=o.look&&o.look[k],v=api.face=api.face||document.createElement('canvas');v.width=1000;v.height=960;api.portrait(v,'sit',1,k,1.2,4,null,l?Object.assign({},l,{tall:0,fat:0,len:0,head:0,back:'',tip:''}):null);const d=l&&l.hat?[368,285,296]:[385,BUILD[k].fold?375:325,262];g.clearRect(0,0,px,px);g.drawImage(v,d[0],d[1],d[2],d[2],0,0,px,px)},
-    pause(v){if(v){drag(false);letFall(true)}off=v;cancelAnimationFrame(raf);for(const c of cats)c.c.style.display=v?'none':'';if(ball.c)ball.c.style.display=v?'none':'';if(!v){prev=performance.now();raf=requestAnimationFrame(frame)}}};
-  if(document.fonts)document.fonts.load('20px Huninn','Meow!');
+    pause(v){if(v){drag(false);letFall(true)}off=v;if(v){sky.l=[];sky.q=[];if(sky.c){sky.c.remove();sky.c=null}}cancelAnimationFrame(raf);for(const c of cats)c.c.style.display=v?'none':'';if(ball.c)ball.c.style.display=v?'none':'';if(!v){prev=performance.now();raf=requestAnimationFrame(frame)}}};
+  feast=!!o.party&&season(new Date);if(document.fonts)document.fonts.load('20px Huninn','Meow!');
   addEventListener('resize',fit);fit();api.set({coats:o.coats,at:o.at});api.pause(false);return api;
 }
 </script>
@@ -625,8 +705,11 @@ const SETS={ears:[['own','As born'],['point','Pointy'],['round','Round'],['fold'
 SETS.tip=[['','None']];const SLOTS=['hat','neck','specs','back','tip'];for(const s of SLOTS)for(const k in cat.wear[s])SETS[s].push([k,cat.wear[s][k].n,cat.wear[s][k].c]);
 const POSES=[['sit','Sit'],['walk','Walk'],['run','Run'],['meow','Meow'],['roll','Roll'],['groom','Groom'],['nap','Nap']];
 root.className='mk';root.innerHTML=`<section class="mk-stage" aria-label="Your cat"><header><h2>${o.title}</h2><p>${o.hint}</p></header><canvas class="mk-big" id="mk-big" role="img" aria-label="Preview of your cat"></canvas>
-<div><div class="mk-bar" id="mk-poses" role="group" aria-label="What the big cat is doing"></div><div class="mk-bar"><button class="hot" id="mk-dice">Surprise me</button><button id="mk-undo" disabled>Undo</button><button id="mk-clear">Start over</button></div></div></section>
-<div class="mk-panel" id="mk-panel" tabindex="-1">${[['cat','Cat','<div class="mk-tint" id="mk-tint"></div>'],['shape','Body','<div class="mk-sl" id="mk-sliders"></div>'],['ears','Ears'],['face','Face'],['hat','On the head'],['neck','Around the neck'],['specs','On the nose'],['back','On the back'],['tip','On the tail']].map(([k,l,x])=>`<section><div class="mk-head"><h3>${l}</h3>${SLOTS.includes(k)?`<label>Color<input type="color" id="mk-${k}c" aria-label="${l}: color"></label>`:''}</div><div class="mk-grid" id="mk-g-${k}" role="group" aria-label="${l}"></div>${x||''}</section>`).join('')}</div>`;
+<div><div class="mk-bar" id="mk-poses" role="group" aria-label="What the big cat is doing"></div><div class="mk-bar"><button class="mk-go" id="mk-share">Share this cat</button><button class="hot" id="mk-dice">Surprise me</button><button id="mk-undo" disabled>Undo</button><button id="mk-clear">Start over</button></div></div></section>
+<div class="mk-panel" id="mk-panel" tabindex="-1">${[['cat','Cat','<div class="mk-tint" id="mk-tint"></div>'],['shape','Body','<div class="mk-sl" id="mk-sliders"></div>'],['ears','Ears'],['face','Face'],['hat','On the head'],['neck','Around the neck'],['specs','On the nose'],['back','On the back'],['tip','On the tail']].map(([k,l,x])=>`<section><div class="mk-head"><h3>${l}</h3>${SLOTS.includes(k)?`<label>Color<input type="color" id="mk-${k}c" aria-label="${l}: color"></label>`:''}</div><div class="mk-grid" id="mk-g-${k}" role="group" aria-label="${l}"></div>${x||''}</section>`).join('')}</div>
+<dialog class="mk-share" id="mk-sheet" aria-labelledby="mk-sh"><img id="mk-card" alt=""><div class="mk-side"><h3 id="mk-sh" tabindex="-1" autofocus>Share this cat</h3><label for="mk-name">Its name (optional)<input type="text" id="mk-name" maxlength="32" autocomplete="off" spellcheck="false" placeholder="My cat"></label>
+<div class="mk-dots" id="mk-dots" role="group" aria-label="Card color and pose">${[['Mint','#8fd6bd'],['Sun','#ffd23f'],['Pink','#ff9db0'],['Sky','#8cc8f5'],['Cream','#fff0cf'],['Night','#35313f']].map(([n,c])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('')}<button class="mk-pose">Change pose</button></div>
+<div class="mk-acts"><button class="hot" id="mk-send" hidden>Share…</button><button class="hot" id="mk-link">Copy link</button><button id="mk-save">Save picture</button></div><p class="mk-note" id="mk-note" aria-live="polite"></p><button class="mk-shut" id="mk-shut">Back to dressing up</button></div></dialog>`;
 const $=i=>document.getElementById('mk-'+i),st={pick:o.pick,look:o.look||{},tint:o.tint||{},pose:'sit'},small=()=>innerWidth<=820;
 if(!cat.all[st.pick])st.pick='orange';
 const look=()=>({...cat.look0,...st.look[st.pick]}),press=(b,v)=>b.setAttribute('aria-pressed',!!v);
@@ -683,8 +766,66 @@ function show(t){cat.portrait(big,st.pose,t,st.pick,turn,S,null,look())}
 let run=false;function loop(n){if(!run)return;turn+=(goal-turn)*.2;show(calm?1:(n-t0)/1000+.01);requestAnimationFrame(loop)}
 // turn the big cat so the new thing can be seen
 function aim(s){if(calm)return;if(s=='back'||s=='tip'){goal=.45;if(st.pose!='walk'){st.pose='walk';t0=performance.now()}}else if(s!='ears'){goal=1.05;if(st.pose=='nap'||st.pose=='roll'||st.pose=='run')st.pose='sit'}}
+// ---------- sharing: the whole cat is written into the link, so no server is needed ----------
+// cat-<check>-<coat>-<8 sliders>-<parts>. Parts: e ears, f face, h n s b t things worn + colour, c fur colours, 0 name (always last).
+// Things are written by name, never by number, so old links keep working when the list grows; what a page doesn't know is left off.
+const HOME='https://fish20031001.github.io/meow-cursor/',SITE='fish20031001.github.io/meow-cursor',DIG='0123456789abcdefghijklmnopqrstuvwxyzABCDE',WORN={h:'hat',n:'neck',s:'specs',b:'back',t:'tip'},HEX=/^[0-9a-f]{6}$/i;
+const sum=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h.toString(36).padStart(2,'0')};
+const tidy=s=>[...String(s).normalize().replace(/[\p{Cc}\p{Co}\p{Cs}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/gu,'').replace(/\s+/g,' ').trimStart()].slice(0,16).join('');
+function write(k,name){const v={...cat.look0,...st.look[k]},d=st.tint[k]||{},a=[k,SL.map(([s])=>DIG[Math.round((Math.max(-1,Math.min(1,+v[s]||0))+1)*20)]).join('')];
+  if(v.ears!='own')a.push('e'+v.ears);if(v.face!='own')a.push('f'+v.face);
+  for(const s in WORN)if(v[WORN[s]])a.push(s+v[WORN[s]]+v[WORN[s]+'c'].slice(1));
+  for(const[p]of cat.all[k].parts)if(HEX.test((d[p]||'').slice(1)))a.push('c'+p+d[p].slice(1));
+  if(name)a.push('0'+btoa(String.fromCharCode(...new TextEncoder().encode(name))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
+  const s=a.join('-');return'cat-'+sum(s)+'-'+s}
+// a cat from a link, or null. Everything in it is checked, since anybody can write a link
+function read(hash){try{const m=/^#?cat-(\w\w)-(.+)$/.exec(hash);if(!m||sum(m[2])!=m[1])return null;
+  const n=m[2].split('-'),k=n.shift(),sl=n.shift()||'',i=n.findIndex(q=>q[0]=='0'),code=i<0?'':n.splice(i).join('-').slice(1);if(!Object.hasOwn(cat.all,k)||sl.length!=SL.length)return null;
+  const look={},tint={},has=(s,id)=>SETS[s].some(q=>q[0]==id);let name='';
+  SL.forEach(([s],j)=>{const x=DIG.indexOf(sl[j]);if(x>=0)look[s]=+(x/20-1).toFixed(2)});
+  for(const q of n){const t=q[0],id=q.slice(1),c=q.slice(-6),w=q.slice(1,-6);if(t=='e'&&has('ears',id))look.ears=id;else if(t=='f'&&has('face',id))look.face=id;
+    else if(HEX.test(c)&&Object.hasOwn(WORN,t)&&has(WORN[t],w)){look[WORN[t]]=w;look[WORN[t]+'c']='#'+c.toLowerCase()}
+    else if(HEX.test(c)&&t=='c'&&cat.all[k].parts.some(p=>p[0]==w))tint[w]='#'+c.toLowerCase()}
+  if(code)name=tidy(new TextDecoder().decode(Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))).trim();
+  return{pick:k,look,tint,name}}catch(e){return null}}
+const link=()=>(location.protocol=='https:'&&!self.claude?location.href.split(/[?#]/)[0]:HOME)+'#'+write(st.pick,name());
+// the picture: the cat as it stands on the stage, under its name in letters it has already bumped into
+const BGS=[['Mint','#8fd6bd'],['Sun','#ffd23f'],['Pink','#ff9db0'],['Sky','#8cc8f5'],['Cream','#fff0cf'],['Night','#35313f']],STILL={sit:1,walk:.2,run:.02,meow:.6,roll:1.2,groom:1.5,nap:1};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),shade=(h,u)=>'rgb('+rgb(h).map(x=>Math.round(x*u))+')';
+let names={},bg='',bgOf='',file=null,url='',turnNo=0;try{names=JSON.parse(localStorage.getItem('meow-cursor-names'))||{}}catch(e){}
+const name=()=>$('name').value.trim();
+const bits=s=>/[\u0590-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s)?[s]:self.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):[...s];
+function backdrop(){const f=rgb((st.tint[st.pick]||{}).b||cat.all[st.pick].parts.find(p=>p[0]=='b')[2]),far=h=>{const c=rgb(h);return Math.hypot((c[0]-f[0])*.8,c[1]-f[1],(c[2]-f[2])*.8)};return BGS.slice(0,4).sort((a,b)=>far(b[1])-far(a[1]))[0][1]}
+function poster(cv){const W=1080,H=1350,g=cv.getContext('2d'),dark=bg=='#35313f',ink=dark?'#fff6e4':'#222026',font=z=>`${z}px Huninn,"Segoe UI","Microsoft JhengHei",sans-serif`;cv.width=W;cv.height=H;
+  g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=dark?'#28252f':shade(bg,.9);g.fillRect(0,960,W,H-960);g.fillStyle=ink;g.textBaseline='middle';
+  // name
+  const l=bits(name()||'My cat');g.font=font(200);const w=l.map(x=>g.measureText(x).width),z=Math.min(290,200*930/w.reduce((a,b)=>a+b)),r=z/200;g.font=font(z);g.textAlign='center';
+  let x=W/2-w.reduce((a,b)=>a+b)*r/2;l.forEach((c,i)=>{const fell=l.length>2&&i==l.length-1;g.save();g.translate(x+w[i]*r/2+(fell?z*.05:0),205+[-.03,.035,-.015,.03][i%4]*z+(fell?z*.05:0));g.rotate(fell?.3:l.length>1?[-.05,.04,-.02,.06][i%4]:0);g.fillText(c,0,0);g.restore();x+=w[i]*r});
+  // cat: measured first, so that a tall one with a balloon fits as well as a flat one
+  const t=document.createElement('canvas'),pose=st.pose,shot=s=>{t.width=250*s;t.height=240*s;cat.portrait(t,pose,STILL[pose],st.pick,goal==1.05&&(pose=='walk'||pose=='run')?.55:goal,s,null,look());return t};shot(2);
+  const d=t.getContext('2d',{willReadFrequently:true}).getImageData(0,0,500,480).data;let a=500,b=480,e=0,f=0;for(let y=0;y<480;y++)for(let x=0;x<500;x++)if(d[(y*500+x)*4+3]>60){if(x<a)a=x;if(x>e)e=x;if(y<b)b=y;if(y>f)f=y}
+  a/=2;b/=2;e=(e+1)/2;f=(f+1)/2;const s=Math.min(930/(e-a),750/(f-b),8.5);g.drawImage(shot(s),W/2-(a+e)/2*s,1100-f*s);
+  // words
+  const fit=(q,z,y)=>{g.font=font(z);const m=g.measureText(q).width;if(m>960)g.font=font(z*960/m);g.fillText(q,W/2,y)};g.fillStyle=ink;fit(cat.all[st.pick].n+': '+cat.all[st.pick].d,44,1178);fit('Make your own at '+SITE,36,1262)}
+const say=s=>$('note').textContent=s,TIP='Post the picture and the link together. The link opens your cat, but its preview only shows the general Meow Cursor picture.';
+async function print(){const my=++turnNo,need=(name()||'My cat')+'aM',F='200px Huninn';for(const b of $('dots').children)if(b.dataset.c)press(b,b.dataset.c==bg);
+  ink(my);if(!document.fonts.check(F,need)){try{await document.fonts.load(F,need)}catch(e){}if(my==turnNo)ink(my)}}
+function ink(my){const cv=document.createElement('canvas');poster(cv);
+  // not toBlob: it waits for a quiet moment, which a page full of running cats may not have
+  const b=new Blob([Uint8Array.from(atob(cv.toDataURL('image/png').split(',')[1]),c=>c.charCodeAt(0))],{type:'image/png'});file=new File([b],(name().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'my-cat')+'.png',{type:'image/png'});URL.revokeObjectURL(url);url=URL.createObjectURL(b);const i=$('card');i.src=url;i.alt=`Picture card of ${name()||'your cat'}: ${cat.all[st.pick].n}`;
+    $('send').hidden=!!self.claude||!(navigator.canShare&&navigator.canShare({files:[file]}))}
+let saver=self.claude&&self.claude.use?self.claude.use('downloads'):null;if(saver){$('save').hidden=true;saver.then(v=>{saver=v;$('save').hidden=!v},()=>{})}
+$('share').onclick=()=>{$('name').value=names[st.pick]||'';if(bgOf!=st.pick||!bg){bgOf=st.pick;bg=backdrop()}say(TIP);$('card').removeAttribute('src');$('sheet').showModal();print()};
+$('shut').onclick=()=>$('sheet').close();$('sheet').addEventListener('click',e=>{if(e.target==$('sheet'))$('sheet').close()});
+let typed=0;$('name').addEventListener('input',e=>{const v=tidy(e.target.value);if(v!=e.target.value&&!e.isComposing)e.target.value=v;names[st.pick]=name();try{localStorage.setItem('meow-cursor-names',JSON.stringify(names))}catch(e){}clearTimeout(typed);typed=setTimeout(print,180)});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)bg=b.dataset.c;else{st.pose=POSES[(POSES.findIndex(p=>p[0]==st.pose)+1)%POSES.length][0];t0=performance.now();for(const q of $('poses').children)press(q,q.dataset.k==st.pose);if(calm)show(1)}print()});
+$('link').onclick=async()=>{const u=link();try{await navigator.clipboard.writeText(u);say('Link copied. Whoever opens it meets your cat.')}catch(e){const n=$('note');n.textContent=u;getSelection().selectAllChildren(n)}};
+$('save').onclick=async()=>{if(!file)return;try{if(saver)await saver.save({filename:file.name,data:file});else{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}say('Picture saved. Copy the link to post with it.')}catch(e){say('The picture was not saved. You can also right-click it, or press and hold.')}};
+$('send').onclick=async()=>{if(!file)return;try{await navigator.share({files:[file],text:`Meet ${name()||'my cat'}! ${link()}`})}catch(e){if(e.name!='AbortError')say('Sharing did not open here. Save the picture and copy the link.')}};
 if(document.fonts)document.fonts.ready.then(later);size();sync(1);if(calm)show(1);
-return{stage:big.parentNode,panel:$('panel'),
+return{stage:big.parentNode,panel:$('panel'),read,bits,
+  // take over a cat from a link; Undo brings back what was there
+  adopt(q){mark();st.pick=q.pick;st.look={...st.look,[q.pick]:q.look};const{[q.pick]:_,...t}=st.tint;st.tint=Object.keys(q.tint).length?{...t,[q.pick]:q.tint}:t;sync()},
   // only drawn while it can be seen
   seen(v){if(v&&!awake){awake=true;later()}if(v&&!run&&!calm){run=true;size();requestAnimationFrame(loop)}else if(!v)run=false},
   // somebody else changed something: show it here too
@@ -694,15 +835,15 @@ return{stage:big.parentNode,panel:$('panel'),
 <script>{
 const $=i=>document.getElementById(i),KEY='meow-cursor-2',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<760;
 let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const opt={coats:Array.isArray(sv.coats)?sv.coats:['black','orange'],size:+sv.size||(small?.9:1.7),sound:!!sv.sound,tint:sv.tint&&typeof sv.tint=='object'?sv.tint:{},look:sv.look&&typeof sv.look=='object'?sv.look:{}};
+const opt={coats:Array.isArray(sv.coats)?sv.coats:['black','orange'],size:+sv.size||(small?.9:1.7),sound:!!sv.sound,party:sv.party!==false,tint:sv.tint&&typeof sv.tint=='object'?sv.tint:{},look:sv.look&&typeof sv.look=='object'?sv.look:{}};
 let room=null,inPanel=false; // while the pointer is on the dressing-room controls, the cats wait on its stage
-const cat=catCursor({...opt,keep:()=>{if(!inPanel||!room)return;const r=room.stage.getBoundingClientRect(),m=40*opt.size,t=r.top+r.height*.6;return[r.left+m,Math.max(80*opt.size,t),Math.max(r.left+m,r.right-m),Math.max(t,r.bottom-118)]},at:{black:[innerWidth*(small?.3:.72),innerHeight*(small?.53:.56)],orange:[innerWidth*(small?.7:.9),innerHeight*(small?.57:.62)]}});
-cat.ball.x=innerWidth*(small?.5:.81);cat.ball.y=innerHeight*(small?.46:.68);
+const cat=catCursor({...opt,sky:()=>{const h=innerHeight;if(small)return[innerWidth*.1,h*.12,innerWidth*.9,h*.42];const r=$('title').getBoundingClientRect(),l=r.bottom>0?Math.min(innerWidth*.62,20+Math.max(...[...$('title').querySelectorAll('i')].map(e=>e.offsetLeft+e.offsetWidth))):innerWidth*.08;return[l,h*.14,innerWidth*.93,h*.42]},keep:()=>{if(!inPanel||!room)return;const r=room.stage.getBoundingClientRect(),m=40*opt.size,t=r.top+r.height*.6;return[r.left+m,Math.max(80*opt.size,t),Math.max(r.left+m,r.right-m),Math.max(t,r.bottom-118)]},at:{black:[innerWidth*(small?.3:.72),innerHeight*(small?.53:.56)],orange:[innerWidth*(small?.7:.9),innerHeight*(small?.57:.62)]}});
+cat.ball.x=innerWidth*(small?cat.season()&&opt.party?.86:.5:.81);cat.ball.y=innerHeight*(small?.46:.68);
 // title letters: springy, and they can be knocked over
-const letters=[];for(const s of $('title').children){s.innerHTML=[...s.textContent].map(x=>x==' '?x:`<i>${x}</i>`).join('');for(const e of s.children)letters.push({e,x:0,y:0,r:0,vx:0,vy:0,vr:0,down:0})}
-const measure=()=>{for(const l of letters){const e=l.e;let x=e.offsetWidth/2,y=e.offsetHeight/2,n=e;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}l.cx=x;l.cy=y;l.w=e.offsetWidth}};measure();addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
+const letters=[];function spell(rows,cut=s=>[...s]){letters.length=0;$('title').setAttribute('aria-label',rows.join(' '));rows.forEach((q,i)=>{const s=$('title').children[i],l=cut(q);s.textContent='';
+  for(const x of l){if(x==' '){s.append(x);continue}const e=document.createElement('i');e.textContent=x;s.append(e);const o={e,x:0,y:0,r:0,vx:0,vy:0,vr:0,down:0};letters.push(o);e.onclick=v=>knock(o,v.clientX<o.cx?1:-1)}})}spell(['Cats chase','your cursor']);
+let guest=null;const measure=()=>{const h=$('title');h.style.fontSize='';if(guest){const w=Math.max(...[...h.children].map(s=>s.scrollWidth));if(w>h.clientWidth)h.style.fontSize=parseFloat(getComputedStyle(h).fontSize)*h.clientWidth/w*.98+'px'}for(const l of letters){const e=l.e;let x=e.offsetWidth/2,y=e.offsetHeight/2,n=e;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}l.cx=x;l.cy=y;l.w=e.offsetWidth}};measure();addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
 const knock=(l,d)=>{if(l.down>0)return;l.down=2.2;l.goal=d*1.45;l.vr=d*7;l.vy=-420;l.vx=d*160};
-letters.forEach(l=>l.e.onclick=e=>knock(l,e.clientX<l.cx?1:-1));
 function shake(dt){for(const l of letters){const x=l.cx,y=l.cy-scrollY;let fx=0,fr=0;
   if(l.down<=0)for(const c of cat.cats){const dx=x+l.x-c.x,dy=y-(c.y-25*opt.size),R=l.w*.62,d=Math.hypot(dx,dy*1.1),v=Math.hypot(c.vx,c.vy);if(d<R&&v>60){const g=(1-d/R)*Math.min(1,v/500);fx+=Math.sign(c.vx||1)*g*2600;fr+=Math.sign(c.vx||1)*g*38;if(v>820&&d<R*.45)knock(l,Math.sign(c.vx)||1)}}
   const b=cat.ball;if(b.fast>420&&Math.hypot(x+l.x-b.x,y-b.y)<l.w*.5&&(x+l.x-b.x)*b.vx>0){knock(l,Math.sign(b.vx)||1);b.vx*=-.5}
@@ -710,7 +851,7 @@ function shake(dt){for(const l of letters){const x=l.cx,y=l.cy-scrollY;let fx=0,
   l.vx+=(fx-(l.x-(fallen?l.goal*14:0))*k-l.vx*z)*dt;l.vy+=((ty-l.y)*k-l.vy*z)*dt;l.vr+=(fr+(tr-l.r)*k*.8-l.vr*z)*dt;l.x+=l.vx*dt;l.y+=l.vy*dt;l.r+=l.vr*dt;
   const s=Math.max(-.16,Math.min(.16,l.vy/2600));l.e.style.transform=`translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px) rotate(${l.r.toFixed(3)}rad) scale(${1-s*.6*-1},${1-s})`}}
 // dock
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(opt))}catch(e){}};
+const save=()=>{if(guest)return;try{localStorage.setItem(KEY,JSON.stringify(opt))}catch(e){}};
 $('coats').innerHTML=Object.entries(cat.all).map(([k,c])=>`<button data-k="${k}" aria-label="${c.n}" title="${c.n}: ${c.d}"><canvas width="168" height="168"></canvas></button>`).join('');
 const who=k=>$('who').textContent=cat.all[k].n+': '+cat.all[k].d;who(opt.coats[0]);
 const icon=k=>cat.icon($('coats').querySelector(`[data-k=${k}]`).firstChild.getContext('2d'),k,168);
@@ -726,6 +867,14 @@ const snippet=()=>`<script>\n(${catCursor})(${JSON.stringify(opt)});\n<\/script>
 function sync(){cat.set({...opt,coats:opt.coats.slice()});for(const b of $('coats').children)b.setAttribute('aria-pressed',opt.coats.includes(b.dataset.k));$('size').value=opt.size;$('sound').setAttribute('aria-pressed',opt.sound);$('sound').textContent='Sound: '+(opt.sound?'on':'off');$('code').textContent=snippet();save();if(rest)cat.pause(true)}
 let rest=false;const nap=v=>{rest=v;cat.pause(v);yarn();$('pause').setAttribute('aria-pressed',v);$('pause').textContent=v?'Call them back':'Rest the cats'};
 $('size').oninput=e=>{opt.size=+e.target.value;sync()};$('sound').onclick=()=>{opt.sound=!opt.sound;sync();if(opt.sound)cat.run('meow')};$('pause').onclick=()=>nap(!rest);
+// New Year: night falls over the page, a click on an empty spot sends up a firework, and a clock counts down
+const two=n=>String(n).padStart(2,'0');let eve=false,said='',born=performance.now(),hints=$('hint').textContent;const coarse=matchMedia('(pointer:coarse)').matches;
+function evening(){const s=cat.season(),v=s&&opt.party;$('party').hidden=!s;$('party').setAttribute('aria-pressed',v);if(v!=eve){eve=v;$('play').classList.toggle('night',v);$('eve').hidden=!v;hint();measure()}
+  if(v){const n=Math.ceil((cat.next()-Date.now())/1000),y=new Date,since=(y-new Date(y.getFullYear(),0,1))/1000;$('play').classList.toggle('hush',!rest&&(n<12||since<12&&since<(performance.now()-born)/1000));const t=new Date().getMonth()?`${two(n/3600|0)}:${two((n/60|0)%60)}:${two(n%60)} until ${cat.year()}`:`Happy New Year ${cat.year()}!`;if(t!=said)$('left').textContent=said=t}}
+setInterval(evening,200);
+$('party').onclick=()=>{opt.party=!opt.party;sync();evening();if(opt.party&&!rest)cat.fireworks(5)};
+$('boom').onclick=()=>{if(rest)nap(false);cat.fireworks(8,cat.year())};
+$('play').addEventListener('click',e=>{if(eve&&!rest&&!e.target.closest('a,button,input,label,.dock,h1 i'))cat.shoot(e.clientX,Math.max(110,e.clientY-150))});
 // tricks
 const A=[['run','Dash','Move the mouse faster','black',.25],['swat','Swat','Click once','orange',2.5],['roll','Roll','Double-click an empty spot','calico',.4],['purr','Purr','Wiggle the mouse gently','grey',.4],['dizzy','Dizzy','Shake the mouse hard','tux',.5],['meow','Meow','Whenever they feel like it','black',1.15],['groom','Groom','When there is nothing to do','white',.8],['nap','Nap','When ignored for a while','orange',.9],['hiss','Hiss','Poke one too many times','calico',.5],['startle','Startle','Woken up mid-nap','siamese',.6],['sad','Sad','Someone stole the ball','fold',1.1],['tilt','Tilt','Puzzled by what you are doing','tabby',1.2],['scratch','Scratch','Scroll the wheel','leopard',.7],['mill','Jog','Scroll the wheel','siamese',.3],['knead','Knead','Scroll the wheel','blue',.9],['tug','Tug','Hold the button and drag','cow',.35]];
 $('row').innerHTML=A.map(a=>`<button data-a="${a[0]}"><canvas width="600" height="456"></canvas><b>${a[1]}</b><span>${a[2]}</span></button>`).join('');
@@ -743,9 +892,19 @@ new IntersectionObserver(e=>room.seen(e[0].isIntersecting),{rootMargin:'200px'})
 let dressing=false;const yarn=()=>{const b=cat.ball;b.on=!dressing;b.held=false;b.own=null;b.hits=0;b.team=new Set;b.c.style.display=dressing||rest?'none':''};
 new IntersectionObserver(e=>{dressing=e[0].isIntersecting;yarn()},{threshold:.45}).observe(room.stage);
 addEventListener('pointermove',e=>{inPanel=room.panel.contains(e.target)},{passive:true,capture:true});
-$('dress').onclick=()=>{room.update({pick});$('make').scrollIntoView({behavior:calm?'auto':'smooth'})};
-sync();tint();show(null);if(calm)nap(true);else requestAnimationFrame(loop);
-if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='Tap anywhere and they come running. Knock the letters over, throw the yarn ball and watch them fight for it.';
+const dress=()=>{room.update({pick});$('make').scrollIntoView({behavior:calm?'auto':'smooth'})};$('dress').onclick=dress;
+// a cat that came with a link: it has the page to itself, and nothing of the visitor's own is touched until they choose
+let cutLink=false;const TITLE=document.title;
+function hint(){const tap=coarse?'Tap':'Click';$('hint').textContent=guest?`Somebody made this cat and sent it to you. ${coarse?'Tap anywhere':'Move the mouse'} and it comes running.${eve?` ${tap} the sky to send up a firework.`:''}`:(cutLink?'That cat link is incomplete, so here are the usual cats. ':'')+(eve?`The cats dressed up for tonight. ${tap} the sky to send up a firework.`:hints)}
+const face=()=>{const g=guest&&guest.q;document.body.classList.toggle('guest',!!g);$('visit').hidden=!g;$('dock').hidden=!!g;hint();document.title=g?(g.name||'A cat')+' | '+TITLE:TITLE;spell(g?['Say hi to',g.name||'my cat']:['Cats chase','your cursor'],room.bits);measure();if(document.fonts)document.fonts.ready.then(measure)};
+function arrive(){if(!location.hash.startsWith('#cat-'))return false;const q=room.read(location.hash);cutLink=!q;if(!q)return false;
+  const own=guest?guest.own:{...opt,coats:opt.coats.slice()};guest={q,own};pick=q.pick;Object.assign(opt,{bare:true,size:small?1.4:opt.size,coats:[pick],look:{[pick]:q.look},tint:Object.keys(q.tint).length?{[pick]:q.tint}:{}});
+  cat.set({bare:true,coats:[],size:opt.size,look:opt.look,tint:opt.tint});if(small){cat.ball.x=innerWidth*.84;cat.ball.y=innerHeight*.62}cat.set({coats:[pick],at:{[pick]:[innerWidth*(small?.5:.72),innerHeight*(small?.76:.56)]}});face();return true}
+function leave(take){const{q,own}=guest;guest=null;delete opt.bare;cat.set({bare:false});Object.assign(opt,own);pick=opt.coats[0];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}face();sync();room.update({pick,look:opt.look,tint:opt.tint});if(take)room.adopt(q);tint();for(const b of $('coats').children)icon(b.dataset.k);dress()}
+$('mine').onclick=()=>leave(false);$('remix').onclick=()=>leave(true);document.querySelector('nav a[href="#make"]').onclick=e=>{if(guest){e.preventDefault();leave(false)}};
+addEventListener('hashchange',()=>{if(arrive()){sync();tint();scrollTo(0,0)}else hint()});
+arrive();sync();tint();evening();show(null);if(eve&&!calm)setTimeout(()=>{if(!rest)cat.fireworks(6,new Date().getMonth()?'':cat.year())},900);if(calm)nap(true);else requestAnimationFrame(loop);
+if(coarse)hints='Tap anywhere and they come running. Knock the letters over, throw the yarn ball and watch them fight for it.';hint();
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(snippet())}catch(e){ok=false;const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r)}$('copy').textContent=ok?'Copied':'Selected. Press Ctrl or ⌘ + C';setTimeout(()=>$('copy').textContent='Copy code',2500)};
 }</script>
 </body></html>

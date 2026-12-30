@@ -212,6 +212,26 @@ All of this code is in [`windows/native/button.c`](windows/native/button.c), so 
 
 [點這裡打開](https://fish20031001.github.io/meow-cursor/)就能玩，不用安裝。貓跟桌面版是同一群。網頁上的大標題也可以撞倒，貓跑太快或球丟太大力，字就會被打翻。手機也能玩，點哪裡牠們就衝到哪裡。
 
+### New Year party 跨年派對
+
+![Cats in party hats under fireworks, with a countdown / 戴派對帽的貓、煙火和倒數](docs/newyear.png)
+
+From December 26 to January 3 the page turns to night and the cats put on party hats. Click the sky to send up a firework, including paw prints and cat faces. A clock counts down to midnight, and a show starts when the new year does. The New Year party button turns it off.
+
+每年 12 月 26 日到 1 月 3 日，網頁會變成夜晚，貓會戴上派對帽。點一下天空就會放煙火，還有貓掌和貓臉的形狀。畫面會倒數到午夜，新年一到就放一場煙火秀。不想要的話，按「New Year party」關掉。
+
+### Share your cat 分享你捏的貓
+
+![The share window with a picture card / 分享視窗和圖卡](docs/share.png)
+
+Press Dress up, make a cat, then press Share this cat. You can name it, save a picture card and copy a link. Whoever opens the link meets that very cat. The whole cat, name included, is written in the link itself, so nothing is uploaded.
+
+按「Dress up」捏好貓，再按「Share this cat」。可以幫牠取名字、存成圖卡、複製連結。別人打開連結，就會看到你捏的那隻貓。貓的樣子和名字都寫在連結裡，不會上傳到任何地方。
+
+These two are on the web version only for now. The Windows download does not have them yet.
+
+這兩個功能目前只有網頁版有，Windows 下載版還沒有。
+
 ### Put them on your own site 放到你的網站
 
 1. On the page, choose your cats, their looks, colors and size, and whether they make a sound.<br>在網頁上選好要哪幾隻貓、什麼造型和顏色、多大、要不要叫聲。
@@ -249,6 +269,10 @@ To change the cats, edit `COATS` (colors), `BUILD` (body shape) and `TEMPER` (pe
 
 想改貓的話，改 `index.html` 裡的 `COATS`（花色）、`BUILD`（體型）和 `TEMPER`（個性），再到 `windows` 執行 `npm run cat`，桌面版就會跟著更新。
 
+Right now `index.html` is one version ahead of the Windows app (1.10 and 1.9), so running that command also brings in features the app does not support yet.
+
+目前 `index.html` 比桌面版新一版（1.10 和 1.9），現在執行這個指令，會帶入桌面版還沒支援的功能。
+
 The cats use no image files. Each one is a small 3D skeleton drawn live as a flat silhouette, which is why it can turn in any direction. Their voices are synthesized live too.
 
 貓沒有用任何圖片。每一隻都是一副小小的立體骨架，即時畫成平面的剪影，所以可以轉向任何角度。叫聲也是程式即時合成的。
@@ -261,6 +285,7 @@ Ideas, bugs, or a cat you would like to see? Comments are very welcome: [leave m
 
 ## Changelog 更新紀錄
 
+- **1.10 (web only):** A New Year party with hats, fireworks and a countdown, and a link and picture card to share your own cat.<br>**1.10（只有網頁版）**：跨年派對帽、煙火和倒數，還可以用連結和圖卡分享自己捏的貓。
 - **1.9:** Reshape your cats and dress them up with 52 accessories, on the web and on Windows.<br>**1.9**：可以自己捏貓的體型，還有 52 種飾品，網頁版和桌面版都有。
 - **1.8:** On Windows, cats step aside while a video, game or slide show is in full screen, then come back.<br>**1.8**：桌面版在影片、遊戲或簡報全螢幕時，貓會自動躲起來，結束後再回來。
 - **1.7:** The whole interface is now in English, on the web and on Windows. Cats keep much closer to the pointer, and having many of them out at once is smoother.<br>**1.7**：網頁版和桌面版的介面都改成英文。貓跟游標跟得更緊，同時養很多隻也更順。
