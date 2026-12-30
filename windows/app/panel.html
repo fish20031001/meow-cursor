@@ -21,7 +21,7 @@ main{padding:18px 28px 12px;display:grid;gap:12px;align-content:start;flex:1;min
 button:disabled{opacity:.45;cursor:default}
 [aria-pressed=true]{background:var(--sun);color:var(--coal)}
 label{display:flex;align-items:center;gap:16px}input{flex:1;accent-color:var(--pink);height:44px;margin:0}
-.three{display:grid;grid-template-columns:.7fr .8fr 1.15fr 1.15fr 1.15fr;gap:8px}.seven{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.three button{font-size:15px}
+.three{display:grid;grid-template-columns:.62fr .72fr .95fr 1fr 1.2fr 1.1fr;gap:8px}.seven{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.three button{font-size:15px}
 h2{margin:0 0 6px;font-weight:400;font-size:16px}
 footer{flex:none;padding:8px 28px 20px;font-size:14px}
 footer div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:16px}
@@ -31,7 +31,7 @@ footer div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;fo
 <main>
 <div id="coats" role="group" aria-label="Which cats come out"></div>
 <label>Size<input type="range" id="size" min="0.7" max="2" step="0.1"></label>
-<div class="three"><button data-t="sound">Sound</button><button data-t="ball">Yarn ball</button><button data-t="react" title="Cats react when you scroll the wheel or drag something">Scroll and drag</button><button data-t="noshot" title="Cats stay visible to you but are left out of screenshots">Hide from screenshots</button><button data-t="auto">Start with Windows</button></div>
+<div class="three"><button data-t="sound">Sound</button><button data-t="ball">Yarn ball</button><button data-t="react" title="Cats react when you scroll the wheel or drag something">Scroll and drag</button><button data-t="full" title="Cats step aside while a video, game or slide show fills the screen, then come back">Hide in full screen</button><button data-t="noshot" title="Cats stay visible to you but are left out of screenshots">Hide from screenshots</button><button data-t="auto">Start with Windows</button></div>
 <div><h2>Ask for a trick</h2><div class="seven" id="tricks"></div></div>
 </main>
 <footer><span id="note"></span><div><button id="rest"></button><button id="quit">Quit Meow Cursor</button></div></footer>

@@ -137,6 +137,7 @@ Click the cat icon in the notification area at the bottom right to open the sett
 | Sound<br>叫聲 | Sound | Meows, purrs and hisses. Off by default<br>喵叫、呼嚕和哈氣聲，預設關閉 |
 | Ball of yarn<br>毛線球 | Yarn ball | Hide the ball if you don't want it around<br>不想看到球可以收起來 |
 | Scroll and drag reactions<br>滾輪和拖曳 | Scroll and drag | Whether cats react to scrolling and dragging. On by default<br>捲動和拖東西時，貓會不會跟著動。預設開啟 |
+| Hide in full screen<br>全螢幕時隱藏 | Hide in full screen | Cats step aside while a video, game or slide show fills the screen the pointer is on, and come back when it ends. On by default<br>影片、遊戲或簡報佔滿游標所在的螢幕時，貓會先躲起來，結束後再回來。預設開啟 |
 | Hide from screenshots<br>截圖隱藏 | Hide from screenshots | You see the cats, but screenshots and screen recordings don't. On by default. Needs Windows 10 version 2004 or later<br>你看得到貓，但截圖和螢幕錄影不會拍到。預設開啟，需要 Windows 10 2004 以上的版本 |
 | Start with Windows<br>自動啟動 | Start with Windows | Off by default<br>預設關閉 |
 | Tricks<br>表演 | Ask for a trick | 16 actions, such as a ball game, rolling, scratching and tug-of-war, on demand<br>搶球、打滾、磨爪、拔河等 16 種動作，按了馬上做 |
@@ -153,13 +154,14 @@ Click the cat icon in the notification area at the bottom right to open the sett
 
 ### Privacy 隱私
 
-Meow Cursor looks at three things only:
+Meow Cursor looks at four things only:
 
-喵標只看三件事：
+喵標只看四件事：
 
 - where the pointer is<br>游標在哪裡
 - whether the main mouse button is down<br>滑鼠主鍵有沒有按著
 - how far the wheel has turned<br>滾輪轉了多少
+- whether a full-screen window covers the screen the pointer is on<br>游標所在的螢幕有沒有被全螢幕視窗佔滿
 
 It doesn't read the keyboard or the contents of your screen, doesn't know what you are dragging or which window you are scrolling, and doesn't upload anything. Your settings stay on your computer.
 
@@ -169,9 +171,13 @@ It doesn't read the keyboard or the contents of your screen, doesn't know what y
 
 **關於滾輪偵測：** 為了在整個桌面都能感應滾輪，喵標會安裝一個 Windows 的低階滑鼠掛鉤（`WH_MOUSE_LL`）。它只把滾輪的轉動量加總，不記錄其他東西，也不會改變滑鼠的動作。防毒軟體可能會因此多問一次。
 
-**If you don't want it:** turn off Scroll and drag in the settings window, or right-click the cat icon in the notification area and untick React to scroll and drag. That removes the hook. It is also removed while the cats are resting.
+**If you don't want the wheel part:** turn off Scroll and drag in the settings window, or right-click the cat icon in the notification area and untick React to scroll and drag. That removes the hook. It is also removed while the cats are resting.
 
-**不想要的話：** 在設定視窗關掉「Scroll and drag」，或是右鍵點工作列的貓咪圖示，取消勾選「React to scroll and drag」，掛鉤就會移除。讓貓休息時也會移除。
+**不想要滾輪偵測的話：** 在設定視窗關掉「Scroll and drag」，或是右鍵點工作列的貓咪圖示，取消勾選「React to scroll and drag」，掛鉤就會移除。讓貓休息時也會移除。
+
+**About full screen:** the app checks the size and style of the windows on that screen, and the file name of the program behind a window that fills it, so it can ignore things like the Start menu. It never reads window titles or contents, and keeps no record. Turn off Hide in full screen to stop these checks.
+
+**關於全螢幕偵測：** 喵標會看那個螢幕上視窗的大小和樣式，以及佔滿螢幕的視窗屬於哪個程式檔，用來排除開始功能表之類的畫面。它不讀視窗的標題或內容，也不留紀錄。關掉「Hide in full screen」就不會再檢查。
 
 All of this code is in [`windows/native/button.c`](windows/native/button.c), so you can check it yourself.
 
@@ -214,7 +220,7 @@ npm run dist     # build the Windows installer / 打包 Windows 安裝檔
 | `windows/app/main.js` | Main program of the Windows app: see-through window, tray icon, shortcut<br>桌面版主程式：透明視窗、系統匣、快速鍵 |
 | `windows/app/panel.html`, `panel.js` | Settings window<br>設定視窗 |
 | `windows/app/cat.js` | Generated from `index.html`; please don't edit it directly<br>從 `index.html` 自動產生，請不要直接改 |
-| `windows/native/button.c` | Reads the main mouse button and the wheel<br>讀取滑鼠主鍵和滾輪 |
+| `windows/native/button.c` | Reads the main mouse button and the wheel, and spots full-screen windows<br>讀取滑鼠主鍵和滾輪，偵測全螢幕視窗 |
 | `windows/tools/` | Tools that generate `cat.js` and the icons<br>產生 `cat.js` 和圖示的工具 |
 
 To change the cats, edit `COATS` (colors), `BUILD` (body shape) and `TEMPER` (personality) in `index.html`, then run `npm run cat` in `windows` to update the Windows app.
@@ -233,6 +239,7 @@ Ideas, bugs, or a cat you would like to see? Comments are very welcome: [leave m
 
 ## Changelog 更新紀錄
 
+- **1.8:** On Windows, cats step aside while a video, game or slide show is in full screen, then come back.<br>**1.8**：桌面版在影片、遊戲或簡報全螢幕時，貓會自動躲起來，結束後再回來。
 - **1.7:** The whole interface is now in English, on the web and on Windows. Cats keep much closer to the pointer, and having many of them out at once is smoother.<br>**1.7**：網頁版和桌面版的介面都改成英文。貓跟游標跟得更緊，同時養很多隻也更順。
 - **1.5.1:** You can now grab the ball even if you click the moment the pointer reaches it. Fixed cats ignoring the ball if they were sent to rest while you were dragging it, and a cat sometimes freezing during a tug-of-war.<br>**1.5.1**：滑鼠一碰到毛線球就馬上按，也抓得到球了。修好拖著球時讓貓休息，貓回來後不追球的問題，以及拔河時貓可能定住不動的問題。
 - **1.5:** Cats react to scrolling and dragging, and you can change their colors.<br>**1.5**：貓會對滾輪和拖東西有反應，也可以換顏色。

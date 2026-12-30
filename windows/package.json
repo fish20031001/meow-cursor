@@ -1,7 +1,7 @@
 {
   "name": "meow-cursor",
   "productName": "Meow Cursor",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Cats that chase your cursor all over the Windows desktop",
   "author": "meow-cursor",
   "private": true,
@@ -11,7 +11,7 @@
     "cat": "node tools/make-cat.js ../index.html app/cat.js",
     "icons": "electron tools/icons.js",
     "dist": "electron-builder --win --x64",
-    "native": "x86_64-w64-mingw32-gcc -O2 -s -shared -static-libgcc -o app/button.node native/button.c -luser32"
+    "native": "x86_64-w64-mingw32-gcc -O2 -s -shared -static-libgcc -o app/button.node native/button.c -luser32 -ldwmapi"
   },
   "devDependencies": {
     "electron": "45.8.2",

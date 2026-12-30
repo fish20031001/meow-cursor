@@ -29,6 +29,7 @@ meow.on('state',n=>{s=n;
   for(const b of $('coats').children)b.setAttribute('aria-pressed',s.coats.includes(b.dataset.k));
   for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',!!s[b.dataset.t]);
   document.querySelector('[data-t=auto]').disabled=!s.canAuto;
+  document.querySelector('[data-t=full]').disabled=!s.canFull;
   {const b=document.querySelector('[data-t=noshot]');b.disabled=!s.canHide;if(!s.canHide){b.setAttribute('aria-pressed',false);b.title='Needs Windows 10 version 2004 or later'}}
   if(document.activeElement!==$('size'))$('size').value=s.size;
   who();tint();
