@@ -14,3 +14,10 @@ assert.deepStrictEqual(clean({names:{black:' Mo\nchi ',dog:'x',orange:5,white:' 
 for(const bad of[null,1,'x',[]])assert.ok(!Object.keys(clean({look:bad}).look||{}).length);
 assert.ok(!('look'in clean({coats:['black'],size:1})));
 console.log('ok',n,'accessories,',Object.keys(COATS).length,'cats');
+const mouse=new Function('WIN','require',grab('let isDown=','/* ---------- leave')+'return [isDown(),wheel(),wheelOn(),wheelOff(),isFull(),onText(),lastInput()]');
+assert.deepStrictEqual(mouse(true,()=>({wheel:()=>42,full:()=>true,onText:1})),[false,42,undefined,undefined,true,false,0]);
+const html=A('../../index.html'),embed=new Function('opt','cat',html.slice(html.indexOf('function embedOptions()'),html.indexOf('const snippet='))+'return embedOptions()');
+const name='</script>&\u2028\u2029',values={black:name,dog:'x'};
+const json=embed({names:values,tint:values,look:values,bond:{},bare:true},{all:COATS});
+assert.ok(!/[<>&\u2028\u2029]/.test(json));
+assert.deepStrictEqual(JSON.parse(json),{names:{black:name},tint:{black:name},look:{black:name}});
