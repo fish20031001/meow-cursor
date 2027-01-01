@@ -1054,7 +1054,13 @@ $('tint').onclick=e=>{const x=e.target.dataset.x;if(x=='undo'){const{[pick]:_,..
 $('coats').onpointerleave=()=>who(pick);
 for(const b of $('coats').children){icon(b.dataset.k);
   b.onpointerenter=()=>who(b.dataset.k);b.onclick=()=>{const k=b.dataset.k,i=opt.coats.indexOf(k);if(i<0){opt.coats.push(k);pick=k}else if(opt.coats.length>1){opt.coats.splice(i,1);if(pick==k)pick=opt.coats[0]}sync();tint()}}
-const snippet=()=>`<script>\n(${catCursor})(${JSON.stringify({...opt,bond:undefined})});\n<\/script>`;
+function embedOptions(){
+  const {coats,size,sound,party,polite,fun,night,names,tint,look}=opt;
+  const known=values=>Object.fromEntries(Object.entries(values).filter(([k])=>Object.hasOwn(cat.all,k)));
+  return JSON.stringify({coats,size,sound,party,polite,fun,night,names:known(names),tint:known(tint),look:known(look)})
+    .replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+}
+const snippet=()=>`<script>\n(${catCursor})(${embedOptions()});\n<\/script>`;
 function sync(){cat.set({...opt,coats:opt.coats.slice()});for(const b of $('coats').children)b.setAttribute('aria-pressed',opt.coats.includes(b.dataset.k));$('size').value=opt.size;$('sound').setAttribute('aria-pressed',opt.sound);$('sound').textContent='Sound: '+(opt.sound?'on':'off');$('code').textContent=snippet();save();for(const b of document.querySelectorAll('[data-o]'))b.setAttribute('aria-pressed',opt[b.dataset.o]);homes();clearTimeout(sync.t);sync.t=setTimeout(faces,120);if(rest)cat.pause(true)}
 // names, friendship and focus time
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C3 14.500 1.500 10.500 1.500 7.500A5.500 5.500 0 0 1 12 5a5.500 5.500 0 0 1 10.500 2.500C22.500 10.500 21 14.500 12 21z"/></svg>',BOND=['Keeping its distance','Just met','Getting along','Friends','Good friends','Inseparable'];

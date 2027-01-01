@@ -1,6 +1,7 @@
 const cat=catCursor({coats:[],ball:false});cat.pause(true); // only used to draw portraits
 let s=null,room=null,late=0,next=null,size=1;
 const push=()=>{late=0;meow.send('change',next)};
+addEventListener('beforeunload',()=>{if(late){clearTimeout(late);push()}});
 meow.on('state',n=>{s=n;size=n.size;
   if(!room){cat.set({tint:n.tint,look:n.look});
     room=catMaker(document.getElementById('make'),{cat,nameOf:k=>s.names[k],pick:n.pick||n.coats[0],look:n.look,tint:n.tint,title:'Make your own cat',hint:'Drag the big cat to turn it. Every cat you change comes out on your desktop.',

@@ -33,14 +33,49 @@ function clean(n){
 }
 // up to 1.6 the app had a Chinese name, and Windows kept its settings in a folder of that name
 const OLD=()=>path.join(app.getPath('appData'),'喵標','settings.json');
-const load=()=>{try{Object.assign(st,clean(JSON.parse(fs.readFileSync(fs.existsSync(file)?file:OLD(),'utf8'))),{rest:false})}catch{}};
-const save=()=>{try{fs.writeFileSync(file,JSON.stringify(st))}catch{}};
+function readSettings(){
+  let data;
+  try{data=fs.readFileSync(file,'utf8')}
+  catch(e){if(e.code==='ENOENT')return;throw e}
+  try{return {data,value:JSON.parse(data)}}
+  catch{fs.renameSync(file,file+'.corrupt')}
+}
+function load(){
+  try{
+    const current=readSettings();
+    if(current){Object.assign(st,clean(current.value),{rest:false});return}
+  }catch(e){console.error('Cannot read or preserve settings',e)}
+  for(const src of [file+'.bak',OLD()]){
+    try{Object.assign(st,clean(JSON.parse(fs.readFileSync(src,'utf8'))),{rest:false});return}
+    catch(e){if(e.code!=='ENOENT')console.error('Cannot load',src,e)}
+  }
+}
+function save(){
+  const tmp=file+'.tmp';
+  try{
+    fs.writeFileSync(tmp,JSON.stringify(st));
+    const old=readSettings();
+    if(old)fs.writeFileSync(file+'.bak',old.data);
+    fs.renameSync(tmp,file);
+  }catch(e){
+    console.error('Cannot save settings',e);
+    try{fs.rmSync(tmp,{force:true})}catch(err){console.error('Cannot remove settings temp file',err)}
+  }
+}
 const autoOn=()=>WIN&&app.isPackaged&&app.getLoginItemSettings({args:['--quiet']}).openAtLogin;
 const setAuto=v=>{if(WIN&&app.isPackaged)app.setLoginItemSettings({openAtLogin:v,args:['--quiet']})};
 
 /* ---------- mouse: is the main button down right now, and how far has the wheel turned since last time ---------- */
 let isDown=()=>false,wheel=()=>0,wheelOn=()=>{},wheelOff=()=>{},isFull=()=>false,onText=()=>false,lastInput=()=>0;
-if(WIN)try{({isDown,wheel,wheelOn,wheelOff,full:isFull,onText,lastInput}=require('./button.node'));
+if(WIN)try{
+  const native=require('./button.node');
+  if(typeof native.isDown==='function')isDown=native.isDown;
+  if(typeof native.wheel==='function')wheel=native.wheel;
+  if(typeof native.wheelOn==='function')wheelOn=native.wheelOn;
+  if(typeof native.wheelOff==='function')wheelOff=native.wheelOff;
+  if(typeof native.full==='function')isFull=native.full;
+  if(typeof native.onText==='function')onText=native.onText;
+  if(typeof native.lastInput==='function')lastInput=native.lastInput;
 }catch(e){console.error('mouse button unavailable',e)}
 
 /* ---------- leave the cats out of screenshots ---------- */
@@ -55,14 +90,25 @@ const send=(w,c,v)=>{if(w&&!w.isDestroyed())w.webContents.send(c,v)};
 const area=d=>({x:d.bounds.x,y:d.bounds.y,width:d.bounds.width,height:d.bounds.height-1});
 const inside=()=>{const b=home.bounds,w=home.workArea;send(overlay,'room',[w.x-b.x,w.y-b.y,w.x-b.x+w.width,w.y-b.y+w.height])}; // the part of the screen that is not taskbar
 function place(d){home=d;inside();overlay.setBounds(area(d));overlay.setBounds(area(d));overlay.setAlwaysOnTop(true,'screen-saver')} // twice: the first call can still use the old screen's scale
+let captureTimeout;
+function releaseMouse(){
+  clearTimeout(captureTimeout);
+  if(!taking)return;
+  taking=false;
+  if(!overlay.isDestroyed()){overlay.setIgnoreMouseEvents(true);guard()}
+}
 function makeOverlay(){
   home=screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
   overlay=new BrowserWindow({...area(home),transparent:true,backgroundColor:'#00000000',frame:false,thickFrame:false,hasShadow:false,resizable:false,movable:false,minimizable:false,maximizable:false,focusable:false,skipTaskbar:true,show:false,title:'Meow Cursor',
     webPreferences:{preload:path.join(__dirname,'preload.js'),backgroundThrottling:false,autoplayPolicy:'no-user-gesture-required'}});
   overlay.setIgnoreMouseEvents(true);
+  overlay.on('hide',releaseMouse);
+  overlay.on('closed',releaseMouse);
+  overlay.webContents.on('unresponsive',releaseMouse);
+  overlay.webContents.on('did-start-navigation',releaseMouse);
   overlay.loadFile(path.join(__dirname,'overlay.html'));
   overlay.once('ready-to-show',()=>{guard();place(home);if(!off())reveal()});
-  overlay.webContents.on('render-process-gone',()=>setTimeout(()=>{if(!overlay.isDestroyed()){taking=false;overlay.setIgnoreMouseEvents(true);overlay.reload()}},1000));
+  overlay.webContents.on('render-process-gone',()=>{releaseMouse();setTimeout(()=>{if(!overlay.isDestroyed())overlay.reload()},1000)});
 }
 function tick(){
   const p=screen.getCursorScreenPoint(),now=Date.now(),d=screen.getDisplayNearestPoint(p);let press=0;
@@ -111,7 +157,7 @@ const view=()=>({...st,season:holiday(),focus,auto:autoOn(),canAuto:WIN&&app.isP
 function apply(n,first){
   if(n){if(typeof n.auto==='boolean')setAuto(n.auto);Object.assign(st,clean(n));save()}
   send(overlay,'state',{...st,focus,rest:off()});send(panel,'state',view());send(maker,'state',{...view(),pick:wanted});wanted='';menu();
-  if(!first){if(off()){taking=false;overlay.setIgnoreMouseEvents(true);overlay.hide()}else if(!overlay.isVisible()){place(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()));reveal()}guard()}
+  if(!first){if(off()){releaseMouse();overlay.hide()}else if(!overlay.isVisible()){place(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()));reveal()}guard()}
   watch(!off());
 }
 function trick(n){if(!Object.hasOwn(TRICKS,n))return;if(focus)setFocus(0);if(st.rest||n==='ball'&&!st.ball)apply(n==='ball'?{rest:false,ball:true}:{rest:false});send(overlay,'trick',n)}
@@ -164,6 +210,21 @@ function stay(r){
   else send(overlay,'stay',null);
 }
 
+// Only accept fresh installer requests in this user's profile.
+function watchInstaller(){
+  const dir=app.getPath('userData'),name='installer-quit.request',request=path.join(dir,name);
+  try{
+    fs.rmSync(request,{force:true});
+    const watcher=fs.watch(dir,(_,entry)=>{
+      if(entry!==name||!fs.existsSync(request))return;
+      watcher.close();
+      app.quit();
+    });
+    watcher.on('error',e=>console.error('Installer watcher failed',e));
+    app.once('will-quit',()=>watcher.close());
+  }catch(e){console.error('Cannot watch for installer requests',e)}
+}
+
 /* ---------- start ---------- */
 if(!app.requestSingleInstanceLock())app.quit();
 else{
@@ -173,7 +234,16 @@ else{
   app.on('will-quit',()=>{wheelOff();globalShortcut.unregisterAll()});
   app.on('web-contents-created',(_,w)=>{w.on('will-navigate',e=>e.preventDefault());w.setWindowOpenHandler(()=>({action:'deny'}))});
   ipcMain.on('ready',e=>{if(overlay&&e.sender===overlay.webContents){inside();apply(null,true)}else if(maker&&e.sender===maker.webContents){send(maker,'state',{...view(),pick:wanted});wanted=''}else send(panel,'state',view())});
-  ipcMain.on('over-ball',(_,v)=>{if(overlay.isDestroyed()||v&&off()||!v&&!taking||v&&taking&&down)return;const was=taking;taking=!!v;overlay.setIgnoreMouseEvents(!v);if(was!==taking)guard()});
+  ipcMain.on('over-ball',(e,v)=>{
+    if(!overlay||overlay.isDestroyed()||e.sender!==overlay.webContents)return;
+    if(!v||off()||!overlay.isVisible())return releaseMouse();
+    // Renew even during a drag. A healthy renderer reports at least every ~700 ms.
+    clearTimeout(captureTimeout);
+    captureTimeout=setTimeout(releaseMouse,2000);
+    if(taking&&down)return;
+    overlay.setIgnoreMouseEvents(false);
+    if(!taking){taking=true;guard()}
+  });
   ipcMain.on('change',(_,n)=>{if(n&&typeof n==='object'){delete n.bond;apply(n)}});
   ipcMain.on('trick',(_,n)=>trick(n));
   ipcMain.on('focus',(_,m)=>{if(m===0)setFocus(0);else if(LENGTHS.includes(m)){st.focusMin=m;save();setFocus(m)}});
@@ -185,6 +255,7 @@ else{
   ipcMain.on('quit',()=>app.quit());
   app.whenReady().then(()=>{
     file=path.join(app.getPath('userData'),'settings.json');load();
+    if(WIN&&app.isPackaged)watchInstaller();
     try{hotkey=globalShortcut.register(HOTKEY,()=>apply({rest:!st.rest}))}catch{}
     tray=new Tray(nativeImage.createFromPath(path.join(__dirname,'tray.png')));tray.setToolTip('Meow Cursor');tray.on('click',openPanel);
     menu();makeOverlay();

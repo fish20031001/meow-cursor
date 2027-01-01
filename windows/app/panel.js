@@ -15,7 +15,8 @@ const val=(k,p,v)=>(mine[k]||{})[p]||v;
 function tint(){const k=now(),c=cat.all[k],T=$('tint');$('next').hidden=s.coats.length<2;
   if(shown!==k){shown=k;T.replaceChildren(...c.parts.map(([p,l,v])=>{const e=document.createElement('label'),i=document.createElement('input');i.type='color';i.dataset.p=p;i.dataset.v=v;i.setAttribute('aria-label',c.n+': '+l);e.append(l,i);return e}),Object.assign(document.createElement('button'),{textContent:'Reset',title:'Reset colors: '+c.n}))}
   for(const i of T.querySelectorAll('input'))if(!late)i.value=val(k,i.dataset.p,i.dataset.v);T.querySelector('button').hidden=!mine[k]}
-const paint=k=>{cat.set({tint:mine});icon(k);clearTimeout(late);late=setTimeout(()=>{late=0;meow.send('change',{tint:mine})},120)};
+const pushTint=()=>{clearTimeout(late);late=0;meow.send('change',{tint:mine})};
+const paint=k=>{cat.set({tint:mine});icon(k);clearTimeout(late);late=setTimeout(pushTint,120)};
 $('tint').oninput=e=>{const k=now();mine={...mine,[k]:{...mine[k],[e.target.dataset.p]:e.target.value}};paint(k);tint()};
 $('tint').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const k=now(),{[k]:_,...r}=mine;mine=r;paint(k);for(const i of $('tint').querySelectorAll('input'))i.value=i.dataset.v;e.target.hidden=true};
 $('next').onclick=()=>{front=s.coats[(s.coats.indexOf(now())+1)%s.coats.length];who();tint()};
@@ -23,7 +24,10 @@ $('next').onclick=()=>{front=s.coats[(s.coats.indexOf(now())+1)%s.coats.length];
 $('hearts').innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21C3 14.5 1.5 10.5 1.5 7.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10.500 2.5C22.5 10.5 21 14.5 12 21z"/></svg>'.repeat(5);
 const BOND=['Keeping its distance','Just met','Getting along','Friends','Good friends','Inseparable'];let naming=0;
 const pet=()=>{const k=now(),n=Math.max(0,Math.min(5,Math.floor(((s.bond[k]||{love:20}).love)/20))),i=$('name');[...$('hearts').children].forEach((e,j)=>e.classList.toggle('on',j<n));$('hearts').title=BOND[n]+'. Stroke it slowly with the pointer to win it over';$('hearts').setAttribute('aria-label',n+' of 5 hearts: '+BOND[n]);if(i.dataset.k!==k||!naming&&document.activeElement!==i){i.dataset.k=k;i.value=s.names[k]||'';i.setAttribute('aria-label','Name for the '+cat.all[k].n.toLowerCase())}};
-$('name').oninput=e=>{const k=e.target.dataset.k,v=e.target.value;clearTimeout(naming);naming=setTimeout(()=>{naming=0;meow.send('change',{names:{...s.names,[k]:v}})},250)};
+let pendingNames={};
+const pushNames=()=>{clearTimeout(naming);naming=0;meow.send('change',{names:{...s.names,...pendingNames}});pendingNames={}};
+$('name').oninput=e=>{pendingNames[e.target.dataset.k]=e.target.value;clearTimeout(naming);naming=setTimeout(pushNames,250)};
+addEventListener('beforeunload',()=>{if(late)pushTint();if(naming)pushNames()});
 for(const b of document.querySelectorAll('[data-f]'))b.onclick=()=>meow.send('focus',+b.dataset.f);
 const left=()=>{if(!s)return;const on=s.focus>Date.now();$('ft').textContent=on?'Focus: '+Math.ceil((s.focus-Date.now())/60000)+' min left':'Focus time';for(const b of document.querySelectorAll('[data-f]'))b.hidden=(b.dataset.f==='0')!==on};setInterval(left,1000);
 const who=()=>{pet();const k=now();$('who').textContent=cat.all[k].n+': '+cat.all[k].d};
